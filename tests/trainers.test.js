@@ -1,0 +1,24 @@
+// Проверяем, что список тренажёров заполнен правильно.
+// Эти тесты падают, если кто-то добавил тренажёр в src/trainers.js,
+// но забыл создать папку (или наоборот, ошибся в id).
+import { describe, it, expect } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { trainers } from '../src/trainers.js';
+
+const root = resolve(import.meta.dirname, '..');
+
+describe('список тренажёров (src/trainers.js)', () => {
+  it('у каждого тренажёра уникальный id', () => {
+    const ids = trainers.map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it.each(trainers.map((t) => [t.id, t]))('тренажёр "%s" заполнен правильно', (id, trainer) => {
+    expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    expect(trainer.title).toBeTruthy();
+    expect(trainer.description).toBeTruthy();
+    expect(trainer.icon).toBeTruthy();
+    expect(existsSync(resolve(root, 'trainers', id, 'index.html'))).toBe(true);
+  });
+});

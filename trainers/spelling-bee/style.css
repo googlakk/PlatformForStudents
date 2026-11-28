@@ -1,0 +1,109 @@
+.choice-group {
+  display: grid;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--color-muted) 30%, transparent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.choice > span {
+  display: grid;
+  gap: 2px;
+}
+
+.input {
+  font-size: 1.25rem;
+  padding: 10px 12px;
+  border: 1px solid var(--color-muted);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  min-width: 0;
+  flex: 1;
+}
+
+.input--small {
+  max-width: 100px;
+  flex: none;
+}
+
+.button--secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.button--success {
+  background: var(--color-success);
+}
+
+.button--error {
+  background: var(--color-error);
+}
+
+.listen-buttons,
+.jury-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.jury-buttons .button {
+  font-size: 1.25rem;
+  padding: 14px 28px;
+}
+
+.answer-form {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.feedback {
+  margin: 16px 0;
+  font-size: 1.1rem;
+}
+
+.feedback--ok {
+  color: var(--color-success);
+}
+
+.feedback--error {
+  color: var(--color-error);
+}
+
+.letters {
+  font-family: ui-monospace, monospace;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.letter--wrong {
+  color: var(--color-error);
+  text-decoration: underline;
+}
+
+.olympiad-word {
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 700;
+  text-align: center;
+  margin: 24px 0;
+  word-break: break-word;
+}
+
+.result-score {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.error {
+  color: var(--color-error);
+}

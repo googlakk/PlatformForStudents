@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpellingBee</title>
+    <link rel="stylesheet" href="../../src/shared/styles.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <a class="back-link" href="../../">← Все тренажёры</a>
+      <h1>🐝 SpellingBee</h1>
+
+      <!-- Экран 1: выбор режима и уровня -->
+      <section id="setup-screen" class="card">
+        <p id="speech-warning" class="error" hidden>
+          Этот браузер не умеет озвучивать слова. Открой тренажёр в Chrome или Edge.
+        </p>
+
+        <h2>Режим</h2>
+        <div class="choice-group">
+          <label class="choice">
+            <input type="radio" name="mode" value="training" checked />
+            <span>
+              <strong>Тренировка</strong>
+              <span class="muted">Слушаешь слово и печатаешь его.</span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="mode" value="olympiad" />
+            <span>
+              <strong>Олимпиада</strong>
+              <span class="muted"
+                >Ученик произносит слово по буквам вслух, жюри отмечает ответ.</span
+              >
+            </span>
+          </label>
+        </div>
+
+        <h2>Уровень</h2>
+        <div id="level-group" class="choice-group"></div>
+
+        <h2>Сколько слов</h2>
+        <input id="word-count" type="number" min="1" value="10" class="input input--small" />
+
+        <p><button id="start-button" class="button">Начать</button></p>
+      </section>
+
+      <!-- Экран 2: режим тренировки -->
+      <section id="training-screen" class="card" hidden>
+        <p class="progress muted" data-progress></p>
+        <div class="listen-buttons">
+          <button class="button" data-action="speak">🔊 Послушать</button>
+          <button class="button button--secondary" data-action="speak-slow">🐢 Медленно</button>
+        </div>
+        <form id="answer-form" class="answer-form">
+          <input
+            id="answer-input"
+            class="input"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Напечатай слово"
+          />
+          <button class="button" type="submit">Проверить</button>
+        </form>
+        <div id="feedback" class="feedback" hidden></div>
+        <button id="next-button" class="button" hidden>Дальше →</button>
+      </section>
+
+      <!-- Экран 3: режим олимпиады (для жюри) -->
+      <section id="olympiad-screen" class="card" hidden>
+        <p class="progress muted" data-progress></p>
+        <p id="olympiad-word" class="olympiad-word"></p>
+        <div class="listen-buttons">
+          <button class="button button--secondary" data-action="speak">🔊 Произнести слово</button>
+        </div>
+        <div class="jury-buttons">
+          <button class="button button--success" data-verdict="correct">✓ Верно</button>
+          <button class="button button--error" data-verdict="wrong">✗ Неверно</button>
+        </div>
+      </section>
+
+      <!-- Экран 4: итоги -->
+      <section id="result-screen" class="card" hidden>
+        <h2>Итоги</h2>
+        <p id="result-score" class="result-score"></p>
+        <div id="result-mistakes"></div>
+        <button id="restart-button" class="button">Ещё раз</button>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
