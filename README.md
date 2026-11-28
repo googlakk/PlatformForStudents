@@ -48,3 +48,8 @@ tests/                тесты
 ## Как добавить тренажёр
 
 Смотри [trainers/\_template/README.md](trainers/_template/README.md).
+
+## Для тех, кто развивает проект
+
+- [CONTRIBUTING.md](CONTRIBUTING.md) — пошаговая инструкция: как взять задачу и отправить изменения
+- [ROADMAP.md](ROADMAP.md) — что делаем дальше
