@@ -10,4 +10,11 @@
 //   title       — название на карточке
 //   description — одно-два предложения: чему учит тренажёр
 //   icon        — эмодзи для карточки
-export const trainers = [];
+export const trainers = [
+  {
+    id: 'spelling-bee',
+    title: 'SpellingBee',
+    description: 'Правописание английских слов: тренировка и режим олимпиады с жюри.',
+    icon: '🐝',
+  },
+];
