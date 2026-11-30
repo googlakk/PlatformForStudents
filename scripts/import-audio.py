@@ -1,0 +1,256 @@
+"""Импорт озвучки слов SpellingBee, сгенерированной в ElevenLabs.
+
+Как это работает:
+  1. Слова озвучиваются пачками (~100 слов) через коннектор ElevenLabs:
+     «word. <break time="1s"/> word. …».
+  2. Ссылки на готовые mp3 пачек записываются в scripts/audio-import/batches.json.
+  3. Workflow «Import audio» запускает этот скрипт. Для каждой пачки он:
+     - распознаёт запись моделью Whisper и получает время каждого слова;
+     - сопоставляет услышанное со списком слов пачки (по буквам);
+     - режет запись в самых тихих местах между соседними словами;
+     - сохраняет mp3 каждого слова и обновляет manifest.json.
+  Слово, которое не удалось уверенно найти в записи, пропускается
+  (его озвучит голос браузера) и попадает в отчёт report.json.
+
+Почему не просто «по паузам»: ElevenLabs не всегда выдерживает паузу между
+словами, а внутри слова бывают тихие места (abroad = «a» + «broad»).
+Нарезка по паузам из-за этого сдвигалась и резала слова пополам.
+
+Нужны ffmpeg и faster-whisper. Запуск: python scripts/import-audio.py
+"""
+
+import difflib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import unicodedata
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+from faster_whisper import WhisperModel
+
+ROOT = Path(__file__).resolve().parent.parent
+BATCHES = ROOT / "scripts/audio-import/batches.json"
+REPORT = ROOT / "scripts/audio-import/report.json"
+OUT = ROOT / "public/audio/spelling-bee"
+MANIFEST = OUT / "manifest.json"
+
+RATE = 44100
+FRAME = 0.01  # шаг анализа громкости, секунды
+MIN_COVERAGE = 0.7  # какая доля букв слова должна совпасть с услышанным
+
+
+def letters(text):
+    text = unicodedata.normalize("NFD", text)
+    return re.sub(r"[^a-z]", "", text.lower())
+
+
+def file_name(word):
+    """Как wordToFileName в src/shared/audio.js: "café" → "cafe.mp3"."""
+    slug = unicodedata.normalize("NFD", word)
+    slug = "".join(c for c in slug if not unicodedata.combining(c)).lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", slug).strip("-")
+    return f"{slug}.mp3"
+
+
+def decode(path, rate):
+    raw = subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(rate), "-"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def encode(samples, path):
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
+         "-b:a", "64k", str(path)],
+        input=samples.astype(np.float32).tobytes(),
+        check=True,
+    )
+
+
+def loudness(samples):
+    """Громкость (дБ относительно пика) по кадрам FRAME секунд."""
+    step = int(RATE * FRAME)
+    frames = samples[: len(samples) // step * step].reshape(-1, step)
+    rms = np.sqrt((frames**2).mean(axis=1)) + 1e-9
+    return 20 * np.log10(rms / rms.max())
+
+
+def recognise(model, audio16k, words):
+    segments, _ = model.transcribe(
+        audio16k,
+        language="en",
+        beam_size=5,
+        word_timestamps=True,
+        condition_on_previous_text=False,
+        vad_filter=False,
+        initial_prompt=", ".join(words[:40]),
+    )
+    tokens = []
+    for segment in segments:
+        for w in segment.words or []:
+            if letters(w.word):
+                tokens.append((letters(w.word), w.start, w.end))
+    return tokens
+
+
+def align(words, tokens):
+    """Для каждого слова списка — (начало, конец) в записи или None.
+
+    Сравниваем две строки из одних букв: ожидаемую (слова списка подряд) и
+    услышанную (слова Whisper подряд). Совпавшие куски показывают, какие
+    услышанные слова относятся к какому слову списка.
+    """
+    expected, owner = "", []
+    for i, word in enumerate(words):
+        expected += letters(word)
+        owner += [i] * len(letters(word))
+    heard, token_of = "", []
+    for t, (text, _, _) in enumerate(tokens):
+        heard += text
+        token_of += [t] * len(text)
+
+    hits = [[] for _ in words]  # номера совпавших услышанных букв для каждого слова
+    matcher = difflib.SequenceMatcher(None, expected, heard, autojunk=False)
+    for a, b, size in matcher.get_matching_blocks():
+        for k in range(size):
+            hits[owner[a + k]].append(b + k)
+
+    spans = []
+    for i, word in enumerate(words):
+        need = len(letters(word))
+        per_token = {}
+        for pos in hits[i]:
+            per_token[token_of[pos]] = per_token.get(token_of[pos], 0) + 1
+        # Услышанные слова, которые в основном состоят из букв этого слова.
+        chosen = [t for t, n in per_token.items() if n >= len(tokens[t][0]) / 2]
+        if not chosen and per_token:
+            chosen = [max(per_token, key=per_token.get)]
+        got = sum(per_token[t] for t in chosen)
+        size = sum(len(tokens[t][0]) for t in chosen)
+        # Мало букв слова услышано или услышано много лишнего — пропускаем.
+        if need == 0 or not chosen or got / need < MIN_COVERAGE or got / size < 0.6:
+            spans.append(None)
+            continue
+        spans.append((tokens[min(chosen)][1], tokens[max(chosen)][2]))
+    return spans
+
+
+def cut_points(spans, level, total):
+    """Границы между словами — самый тихий кадр между концом одного и началом следующего."""
+    def quietest(a, b):
+        lo, hi = max(0, int(a / FRAME)), min(len(level) - 1, int(b / FRAME))
+        if hi <= lo:
+            return (a + b) / 2
+        return (lo + int(np.argmin(level[lo : hi + 1]))) * FRAME
+
+    known = [(i, s) for i, s in enumerate(spans) if s]
+    bounds = {}
+    for k, (i, (start, end)) in enumerate(known):
+        prev_end = known[k - 1][1][1] if k > 0 else 0.0
+        next_start = known[k + 1][1][0] if k + 1 < len(known) else total
+        left = quietest(max(min(prev_end, start - 0.05), start - 0.6), start + 0.05)
+        right = quietest(end - 0.05, min(max(next_start, end + 0.05), end + 0.6))
+        bounds[i] = (max(0.0, left), min(total, right))
+    return bounds
+
+
+def trim(samples):
+    """Убираем тишину по краям, оставляя короткий запас."""
+    level = loudness(samples) if len(samples) > RATE * FRAME * 3 else None
+    if level is None:
+        return samples
+    loud = np.where(level > -35)[0]
+    if len(loud) == 0:
+        return samples
+    step = int(RATE * FRAME)
+    start = max(0, (loud[0] - 8) * step)
+    end = min(len(samples), (loud[-1] + 13) * step)
+    return samples[start:end]
+
+
+def plausible(word, seconds):
+    """Отсекаем явно неверные куски: слишком короткие или слишком длинные."""
+    n = len(letters(word))
+    return 0.2 + 0.03 * n <= seconds <= 1.0 + 0.16 * n
+
+
+def import_batch(model, batch, work, index):
+    source = work / f"batch-{index}.mp3"
+    with urllib.request.urlopen(batch["url"], timeout=120) as response:
+        source.write_bytes(response.read())
+    audio = decode(source, RATE)
+    total = len(audio) / RATE
+    tokens = recognise(model, decode(source, 16000), batch["words"])
+    spans = align(batch["words"], tokens)
+    bounds = cut_points(spans, loudness(audio), total)
+
+    files, skipped = {}, []
+    for i, word in enumerate(batch["words"]):
+        if i not in bounds:
+            skipped.append({"word": word, "reason": "не найдено в записи"})
+            continue
+        a, b = bounds[i]
+        piece = trim(audio[int(a * RATE) : int(b * RATE)])
+        seconds = len(piece) / RATE
+        if not plausible(word, seconds):
+            skipped.append({"word": word, "reason": f"странная длина {seconds:.2f} с"})
+            continue
+        encode(piece, OUT / file_name(word))
+        files[word.lower()] = file_name(word)
+    print(f"✓ пачка {index + 1} ({batch['words'][0]}…): {len(files)} из {len(batch['words'])}")
+    return files, skipped
+
+
+def main():
+    config = json.loads(BATCHES.read_text())
+    OUT.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {"files": {}}
+    if "--fresh" in sys.argv or config.get("fresh"):
+        for old in OUT.glob("*.mp3"):
+            old.unlink()
+        manifest["files"] = {}
+
+    model = WhisperModel("small.en", device="cpu", compute_type="int8")
+    imported, skipped, failed, errors = [], [], [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        for index, batch in enumerate(config["batches"]):
+            try:
+                files, missed = import_batch(model, batch, Path(tmp), index)
+            except Exception as error:  # noqa: BLE001 — пачку покажем в отчёте
+                failed.append(batch)
+                errors.append({"first": batch["words"][0], "error": str(error)})
+                print(f"✗ пачка {index + 1}: {error}")
+                continue
+            manifest["files"].update(files)
+            imported += list(files)
+            skipped += missed
+
+    manifest["voice"] = config.get("voice", manifest.get("voice"))
+    manifest["model"] = config.get("model", manifest.get("model"))
+    manifest["files"] = dict(sorted(manifest["files"].items()))
+    MANIFEST.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+
+    # Неудачные пачки остаются в файле, чтобы их можно было повторить.
+    config["batches"] = failed
+    config.pop("fresh", None)
+    BATCHES.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
+    REPORT.write_text(
+        json.dumps(
+            {"imported": len(imported), "skipped": skipped, "failedBatches": len(failed), "errors": errors},
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n"
+    )
+    print(f"Готово: {len(imported)} слов, пропущено {len(skipped)}, в манифесте {len(manifest['files'])}.")
+
+
+if __name__ == "__main__":
+    main()

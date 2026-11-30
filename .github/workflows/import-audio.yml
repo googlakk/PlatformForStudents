@@ -1,4 +1,4 @@
-# Импорт озвучки слов SpellingBee из ElevenLabs (см. scripts/import-audio.mjs).
+# Импорт озвучки слов SpellingBee из ElevenLabs (см. scripts/import-audio.py).
 # Запускается сам, когда в ветку пушат новый scripts/audio-import/batches.json.
 # Готовые mp3 и manifest.json коммитятся обратно в ту же ветку.
 name: Import audio
@@ -18,20 +18,16 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: node scripts/import-audio.mjs
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - name: Check audio for extra words (Whisper)
-        run: |
-          pip install -q faster-whisper
-          python scripts/check-audio.py
+      - run: pip install -q faster-whisper
+      - name: Cut batches into words (Whisper word timestamps)
+        run: python scripts/import-audio.py
       - name: Commit audio
         run: |
           git config user.name "github-actions[bot]"
