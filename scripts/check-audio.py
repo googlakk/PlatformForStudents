@@ -32,7 +32,8 @@ def main():
     if "--all" in sys.argv:
         targets = list(manifest["files"])
     else:
-        report = json.loads((ROOT / "scripts/audio-import/report.json").read_text())
+        report_path = ROOT / "scripts/audio-import/report.json"
+        report = json.loads(report_path.read_text()) if report_path.exists() else {}
         targets = [w.lower() for w in report.get("imported", [])]
     model = WhisperModel("base.en", device="cpu", compute_type="int8")
 

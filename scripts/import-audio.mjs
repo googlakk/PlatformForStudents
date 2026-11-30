@@ -39,13 +39,13 @@ async function duration(file) {
   return Number(stdout.trim());
 }
 
-async function detect(file, minSilence) {
+async function detect(file, noise, minSilence) {
   const { stderr } = await run('ffmpeg', [
     '-hide_banner',
     '-i',
     file,
     '-af',
-    `silencedetect=noise=-40dB:d=${minSilence}`,
+    `silencedetect=noise=${noise}dB:d=${minSilence}`,
     '-f',
     'null',
     '-',
@@ -60,10 +60,26 @@ async function importBatch(batch, workDir, index) {
   await writeFile(source, Buffer.from(await response.arrayBuffer()));
 
   const total = await duration(source);
-  const silences = parseSilences(await detect(source, 0.12), total);
-  const segments = splitByLongestGaps(silences, total, batch.words.length);
+  // Подбираем чувствительность: нужно найти хотя бы (слов − 1) пауз между словами.
+  let segments = null;
+  let found = 0;
+  for (const [noise, minSilence] of [
+    [-40, 0.12],
+    [-35, 0.12],
+    [-35, 0.08],
+    [-30, 0.08],
+    [-45, 0.08],
+  ]) {
+    const silences = parseSilences(await detect(source, noise, minSilence), total);
+    found = Math.max(found, silences.length);
+    segments = splitByLongestGaps(silences, total, batch.words.length);
+    if (segments) {
+      console.log(`  паузы: ${noise} dB, ${minSilence} с → ${silences.length}`);
+      break;
+    }
+  }
   if (!segments) {
-    throw new Error(`пауз меньше, чем слов (${silences.length} на ${batch.words.length})`);
+    throw new Error(`пауз меньше, чем слов (максимум ${found} на ${batch.words.length})`);
   }
 
   const files = {};
@@ -138,6 +154,11 @@ await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 // Неудачные пачки остаются в файле, чтобы их было видно и можно было переделать.
 config.batches = failed;
 await writeFile(batchesPath, JSON.stringify(config, null, 2) + '\n');
+await writeFile(
+  join(root, 'scripts/audio-import/report.json'),
+  JSON.stringify({ imported, suspicious, failedBatches: failed.length }, null, 2) + '\n',
+);
+if (suspicious.length > 0) console.warn('Подозрительные слова:', suspicious);
 console.log(
   `Готово: ${ok} слов. Неудачных пачек: ${failed.length}. В манифесте: ${Object.keys(manifest.files).length}.`,
 );
