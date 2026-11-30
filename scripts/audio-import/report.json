@@ -1,5 +1,5 @@
 {
-  "imported": 1665,
+  "imported": 1648,
   "skipped": [
     {
       "word": "day",
@@ -403,7 +403,7 @@
     },
     {
       "word": "bridge",
-      "reason": "странная длина 0.35 с"
+      "reason": "странная длина 0.36 с"
     },
     {
       "word": "bright",
@@ -498,11 +498,19 @@
       "reason": "не найдено в записи"
     },
     {
+      "word": "dark",
+      "reason": "не найдено в записи"
+    },
+    {
       "word": "dinner",
-      "reason": "странная длина 0.35 с"
+      "reason": "странная длина 0.34 с"
     },
     {
       "word": "doctor",
+      "reason": "не найдено в записи"
+    },
+    {
+      "word": "eleven",
       "reason": "не найдено в записи"
     },
     {
@@ -538,24 +546,16 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "goose",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "Greece",
-      "reason": "не найдено в записи"
-    },
-    {
       "word": "help",
-      "reason": "странная длина 0.30 с"
+      "reason": "странная длина 0.24 с"
     },
     {
       "word": "plate",
-      "reason": "странная длина 0.32 с"
+      "reason": "странная длина 0.30 с"
     },
     {
       "word": "printer",
-      "reason": "странная длина 0.32 с"
+      "reason": "странная длина 0.35 с"
     },
     {
       "word": "puppy",
@@ -567,7 +567,7 @@
     },
     {
       "word": "river",
-      "reason": "странная длина 0.33 с"
+      "reason": "странная длина 0.32 с"
     },
     {
       "word": "rocket",
@@ -582,10 +582,6 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "teach",
-      "reason": "не найдено в записи"
-    },
-    {
       "word": "whale",
       "reason": "не найдено в записи"
     },
@@ -594,24 +590,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "youthful",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "person",
-      "reason": "странная длина 0.37 с"
-    },
-    {
       "word": "acrobat",
       "reason": "не найдено в записи"
     },
     {
       "word": "activity",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "apartment",
-      "reason": "странная длина 0.47 с"
     },
     {
       "word": "almost",
@@ -631,39 +615,51 @@
     },
     {
       "word": "beautiful",
-      "reason": "странная длина 0.44 с"
+      "reason": "странная длина 0.46 с"
     },
     {
       "word": "blizzard",
       "reason": "странная длина 0.41 с"
     },
     {
+      "word": "dolphin",
+      "reason": "странная длина 0.41 с"
+    },
+    {
+      "word": "drizzle",
+      "reason": "странная длина 0.41 с"
+    },
+    {
       "word": "gorilla",
-      "reason": "странная длина 0.40 с"
+      "reason": "странная длина 0.38 с"
     },
     {
       "word": "grandmother",
-      "reason": "странная длина 0.46 с"
+      "reason": "странная длина 0.45 с"
     },
     {
       "word": "important",
       "reason": "не найдено в записи"
     },
     {
+      "word": "jellyfish",
+      "reason": "странная длина 0.47 с"
+    },
+    {
       "word": "ketchup",
-      "reason": "странная длина 0.40 с"
+      "reason": "странная длина 0.39 с"
     },
     {
       "word": "learning",
-      "reason": "странная длина 0.42 с"
-    },
-    {
-      "word": "married",
       "reason": "странная длина 0.41 с"
     },
     {
-      "word": "monkey",
-      "reason": "не найдено в записи"
+      "word": "married",
+      "reason": "странная длина 0.40 с"
+    },
+    {
+      "word": "negative",
+      "reason": "странная длина 0.43 с"
     },
     {
       "word": "original",
@@ -671,10 +667,14 @@
     },
     {
       "word": "running",
-      "reason": "странная длина 0.40 с"
+      "reason": "странная длина 0.38 с"
     },
     {
-      "word": "legerdemain",
+      "word": "sunrise",
+      "reason": "не найдено в записи"
+    },
+    {
+      "word": "emollient",
       "reason": "не найдено в записи"
     },
     {
@@ -691,6 +691,14 @@
     },
     {
       "word": "bath",
+      "reason": "не найдено в записи"
+    },
+    {
+      "word": "bean",
+      "reason": "не найдено в записи"
+    },
+    {
+      "word": "bed",
       "reason": "не найдено в записи"
     },
     {
@@ -711,7 +719,7 @@
     },
     {
       "word": "closet",
-      "reason": "странная длина 0.37 с"
+      "reason": "не найдено в записи"
     },
     {
       "word": "flower",
@@ -834,6 +842,10 @@
       "reason": "не найдено в записи"
     },
     {
+      "word": "adventure",
+      "reason": "странная длина 0.45 с"
+    },
+    {
       "word": "advice",
       "reason": "не найдено в записи"
     },
@@ -846,8 +858,12 @@
       "reason": "странная длина 0.40 с"
     },
     {
+      "word": "confident",
+      "reason": "странная длина 0.46 с"
+    },
+    {
       "word": "deliberately",
-      "reason": "странная длина 0.55 с"
+      "reason": "странная длина 0.54 с"
     },
     {
       "word": "drawer",
@@ -863,11 +879,15 @@
     },
     {
       "word": "neighbour",
-      "reason": "странная длина 0.43 с"
+      "reason": "странная длина 0.42 с"
     },
     {
       "word": "responsible",
       "reason": "странная длина 0.52 с"
+    },
+    {
+      "word": "speedometer",
+      "reason": "не найдено в записи"
     },
     {
       "word": "woman",
@@ -879,7 +899,7 @@
     },
     {
       "word": "accountable",
-      "reason": "странная длина 0.51 с"
+      "reason": "странная длина 0.50 с"
     },
     {
       "word": "acquittal",
@@ -894,32 +914,40 @@
       "reason": "странная длина 0.59 с"
     },
     {
+      "word": "aubergine",
+      "reason": "не найдено в записи"
+    },
+    {
       "word": "barrier",
       "reason": "странная длина 0.40 с"
     },
     {
-      "word": "consciousness",
+      "word": "feign",
       "reason": "не найдено в записи"
     },
     {
       "word": "government",
-      "reason": "странная длина 0.47 с"
+      "reason": "странная длина 0.43 с"
     },
     {
       "word": "jewellery",
-      "reason": "странная длина 0.44 с"
+      "reason": "странная длина 0.43 с"
     },
     {
       "word": "layman",
       "reason": "не найдено в записи"
     },
     {
+      "word": "odometer",
+      "reason": "не найдено в записи"
+    },
+    {
       "word": "passionate",
-      "reason": "странная длина 0.39 с"
+      "reason": "странная длина 0.41 с"
     },
     {
       "word": "patterned",
-      "reason": "не найдено в записи"
+      "reason": "странная длина 0.46 с"
     },
     {
       "word": "propose",
@@ -927,39 +955,19 @@
     },
     {
       "word": "reference",
-      "reason": "странная длина 0.47 с"
-    },
-    {
-      "word": "reliant",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "remedy",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "ruins",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "signal",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "situation",
-      "reason": "не найдено в записи"
-    },
-    {
-      "word": "supervisor",
       "reason": "не найдено в записи"
     },
     {
       "word": "supplement",
+      "reason": "странная длина 0.46 с"
+    },
+    {
+      "word": "thoughtful",
       "reason": "странная длина 0.48 с"
     },
     {
       "word": "block",
-      "reason": "странная длина 0.26 с"
+      "reason": "странная длина 0.27 с"
     },
     {
       "word": "blonde",
@@ -968,6 +976,10 @@
     {
       "word": "blueberry",
       "reason": "странная длина 0.41 с"
+    },
+    {
+      "word": "boring",
+      "reason": "странная длина 0.37 с"
     },
     {
       "word": "bother",
@@ -987,11 +999,11 @@
     },
     {
       "word": "British",
-      "reason": "странная длина 0.41 с"
+      "reason": "странная длина 0.40 с"
     },
     {
       "word": "builder",
-      "reason": "странная длина 0.38 с"
+      "reason": "странная длина 0.37 с"
     },
     {
       "word": "cameraman",
@@ -1011,23 +1023,31 @@
     },
     {
       "word": "courier",
-      "reason": "странная длина 0.41 с"
+      "reason": "не найдено в записи"
     },
     {
       "word": "disagree",
       "reason": "странная длина 0.42 с"
     },
     {
-      "word": "freezer",
+      "word": "feeling",
       "reason": "странная длина 0.41 с"
     },
     {
-      "word": "friendly",
-      "reason": "странная длина 0.42 с"
+      "word": "figure",
+      "reason": "странная длина 0.37 с"
     },
     {
-      "word": "greedy",
-      "reason": "странная длина 2.01 с"
+      "word": "follow",
+      "reason": "странная длина 0.37 с"
+    },
+    {
+      "word": "forehead",
+      "reason": "странная длина 0.43 с"
+    },
+    {
+      "word": "friendly",
+      "reason": "странная длина 0.41 с"
     },
     {
       "word": "hockey",
@@ -1039,7 +1059,7 @@
     },
     {
       "word": "protect",
-      "reason": "странная длина 0.41 с"
+      "reason": "странная длина 0.40 с"
     },
     {
       "word": "repair",
@@ -1055,14 +1075,14 @@
     },
     {
       "word": "abolition",
-      "reason": "странная длина 0.47 с"
+      "reason": "не найдено в записи"
     },
     {
       "word": "abruptly",
       "reason": "не найдено в записи"
     },
     {
-      "word": "absorbent",
+      "word": "accomplish",
       "reason": "не найдено в записи"
     },
     {
@@ -1082,24 +1102,44 @@
       "reason": "не найдено в записи"
     },
     {
+      "word": "fortunate",
+      "reason": "странная длина 0.44 с"
+    },
+    {
       "word": "guard",
       "reason": "не найдено в записи"
     },
     {
+      "word": "heading",
+      "reason": "странная длина 0.41 с"
+    },
+    {
+      "word": "injustice",
+      "reason": "не найдено в записи"
+    },
+    {
       "word": "knowledgeable",
-      "reason": "странная длина 0.57 с"
+      "reason": "странная длина 0.55 с"
     },
     {
       "word": "magnificent",
-      "reason": "странная длина 0.50 с"
+      "reason": "странная длина 0.51 с"
+    },
+    {
+      "word": "meaningful",
+      "reason": "странная длина 0.48 с"
+    },
+    {
+      "word": "measure",
+      "reason": "странная длина 0.39 с"
     },
     {
       "word": "memorable",
-      "reason": "странная длина 0.47 с"
+      "reason": "странная длина 0.46 с"
     },
     {
       "word": "neighbor",
-      "reason": "странная длина 0.40 с"
+      "reason": "странная длина 0.39 с"
     },
     {
       "word": "oppose",
@@ -1111,7 +1151,15 @@
     },
     {
       "word": "shelter",
-      "reason": "странная длина 0.40 с"
+      "reason": "странная длина 0.38 с"
+    },
+    {
+      "word": "thriller",
+      "reason": "странная длина 0.42 с"
+    },
+    {
+      "word": "trailer",
+      "reason": "странная длина 0.38 с"
     },
     {
       "word": "walnut",
@@ -1122,20 +1170,36 @@
       "reason": "не найдено в записи"
     },
     {
+      "word": "evaluation",
+      "reason": "не найдено в записи"
+    },
+    {
+      "word": "gripping",
+      "reason": "странная длина 0.43 с"
+    },
+    {
+      "word": "haversack",
+      "reason": "не найдено в записи"
+    },
+    {
       "word": "mediocre",
       "reason": "не найдено в записи"
     },
     {
       "word": "millennium",
-      "reason": "не найдено в записи"
+      "reason": "странная длина 0.48 с"
     },
     {
       "word": "neither",
-      "reason": "странная длина 0.41 с"
+      "reason": "странная длина 0.39 с"
     },
     {
       "word": "opposition",
       "reason": "странная длина 0.45 с"
+    },
+    {
+      "word": "prescription",
+      "reason": "странная длина 0.55 с"
     },
     {
       "word": "refugee",
@@ -1166,20 +1230,24 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "audacious",
-      "reason": "не найдено в записи"
-    },
-    {
       "word": "corroborate",
-      "reason": "странная длина 0.49 с"
+      "reason": "странная длина 0.47 с"
     },
     {
-      "word": "dilatory",
-      "reason": "не найдено в записи"
+      "word": "denouement",
+      "reason": "странная длина 0.48 с"
+    },
+    {
+      "word": "discernible",
+      "reason": "странная длина 0.52 с"
     },
     {
       "word": "ebullient",
       "reason": "не найдено в записи"
+    },
+    {
+      "word": "eclectic",
+      "reason": "странная длина 0.42 с"
     },
     {
       "word": "enervate",
@@ -1187,6 +1255,10 @@
     },
     {
       "word": "inchoate",
+      "reason": "не найдено в записи"
+    },
+    {
+      "word": "ingenuous",
       "reason": "не найдено в записи"
     },
     {
@@ -1204,10 +1276,6 @@
     {
       "word": "fissiparous",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "floccinaucinihilipilification",
-      "reason": "не найдено в записи"
     }
   ],
   "failedBatches": 0,
@@ -1220,7 +1288,7 @@
     },
     {
       "first": "sun",
-      "heard": "sun tap tell there tea time tree true use was well wet when wig will when with wood bout buff agent angry arm australian bridge candle chair cheese cheese cheek dark dinner dress drink drive elbow eleven easy razor family father finger fire first flight floor foggy forest forget fruit garage garden ",
+      "heard": "sun tap tell there tea time tree true use was well wet when wig will when with wood bout buff agent angry arm australian bridge candle chair cheese eyes cheek duck dinner dress drink drive elbow easy razor family father finger fire first flight floor foggy forest forget fruit garage garden goat goos",
       "seconds": 77.5
     },
     {
@@ -1235,7 +1303,7 @@
     },
     {
       "first": "running",
-      "heard": "running scared scream shelf shoulder skillful source sparrow special stapler station steel stream strict subscribe success sunrise sunshine super market television thought toothbrush toothpaste translator trousers understand uniform vacation victory village volcano waterfall window wishing without y",
+      "heard": "running scared scream shelf shoulder skillful source sparrow special stapler station steel stream strict subscribe success sunshine supermarket television thought toothbrush toothpaste translator trousers understand uniform vacation victory village volcano waterfall window pushing without yesterday ",
       "seconds": 111.5
     },
     {
@@ -1245,7 +1313,7 @@
     },
     {
       "first": "sleep",
-      "heard": "sleep snow soap soft spoon start stone student table take talk tall ugly wall wash right couch bathtub broad academic accident chief acquaintance plantage adventure vice loud ready ambiguous ambition ambulance anarchist answer pendix arbitrator autobiography beetroot behave believe beneficiary bibli",
+      "heard": "sleep snow soap soft spoon start stone student table take talk tall ugly wall wash right couch bathtub broad academic accident chief acquaintance plantage venture vice loud ready ambiguous ambition ambulance anarchist answer pendix arbitrator autobiography beetroot behave believe beneficiary bibliog",
       "seconds": 96.8
     },
     {
@@ -1255,7 +1323,7 @@
     },
     {
       "first": "ambiguity",
-      "heard": "ambiguity amuse anachronism analogy animation annotation antibiotic anticipated anxious apparently peel apprenticeship arithmetic articulate aspiration astronaut aubergine auction autonomy bargaining barrier behavior benefit biochemistry blend boarding bracelet brilliance bureaucracy cathedral cardi",
+      "heard": "ambiguity amuse anachronism analogy animation annotation antibiotic anticipated anxious apparently peel apprenticeship arithmetic articulate aspiration astronaut obagene auction autonomy bargaining barrier behavior benefit biochemistry blend boarding bracelet brilliance bureaucracy cathedral cardiga",
       "seconds": 101.6
     },
     {
@@ -1270,7 +1338,7 @@
     },
     {
       "first": "hockey",
-      "heard": "okie income italian jacket judge jumper kettle kitchen laptop lead lemon lend limit list lunch lung manager mobile movie history north notebook october officer paint passport pair point power present protect purse quiet rainy reason pair ply result roast rugby safety sandals sandbox scales scissors ",
+      "heard": "okie income italian jacket judge jumper kettle kitchen laptop lead lemon lend limit list lunch lung manager mobile movie history north notebook october officer paint passport pair point power present protect purse quiet rainy reason pair play result roast rugby safety sandals sandbox scales scissors",
       "seconds": 91.5
     },
     {
@@ -1290,17 +1358,17 @@
     },
     {
       "first": "disposition",
-      "heard": "disposition dissemination dissolution distinction distinguish documentary donation earnestness earthquake ecstatic efficiency elasticity elated eloquence embodiment empathy emphasis enclosure endeavour endorse enduring enlightenment enterprise eradication escapade establishment eternity valuation ev",
+      "heard": "disposition dissemination dissolution distinction distinguish documentary donation earnestness earthquake ecstatic efficiency elasticity elated eloquence embodiment empathy emphasis enclosure endeavor endorse enduring enlightenment enterprise eradication escapade establishment eternity valueable evo",
       "seconds": 112.7
     },
     {
       "first": "maturity",
-      "heard": "maturity mechanism videoga meditation metaphor migration minority minuscule miracle modification monotonous morality mutation negligence neither nostalgia nuclear obligation occurrence position optimism orchestra originality ostensibly outbreak outcome outrage outraged outsider ownership parameter p",
+      "heard": "maturity mechanism videoga meditation metaphor migration millennium minority minuscule miracle modification monotonous morality mutation negligence neither nostalgia nuclear obligation occurrence position optimism orchestra originality ostensibly outbreak outcome outrage outraged outsider ownership ",
       "seconds": 113.0
     },
     {
       "first": "unconcern",
-      "heard": "unconcerned undermine unleash variation abjuration afflatus spruce cuchrumon acumen agulation grand eyes alacrity amalgamate ambrosial anathema antipathy apocryphal postate appellation arbiter architect aquiline arduous artifice ascendancy assiduous stringent audacious obitious auspicious avarice be",
+      "heard": "unconcerned undermine unleash variation abjuration afflatus spruce cootramon acumen agulation grand eyes alacrity amalgamate ambrosial anathema antipathy apocryphal postate appellation arbiter architect aquiline arduous artifice ascendancy assiduous stringent audacious auspicious avarice belligerent",
       "seconds": 112.9
     },
     {
@@ -1310,7 +1378,7 @@
     },
     {
       "first": "avuncularity",
-      "heard": "avuncularity bifurcation subcontra octave bombination bromtide polysaccharide caliginosity catafalque overintellectualizes chthonic circumspection coivality complaisance consummationness coprolalia coruscation crepuscularity defenestration transdisciplinarity desritude diaphanousness diffidence dila",
+      "heard": "avuncularity bifurcation subcontra octave bombination bromtide polysaccharide calligenosity catafalk overintellectualizes chthonic circumspection coivality complaisance consummationness coprolalia coruscation crepuscularity defenestration transdisciplinarity deswitude diaphanousness diffidence dilat",
       "seconds": 96.1
     }
   ]
