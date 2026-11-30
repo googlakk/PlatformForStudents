@@ -16,9 +16,9 @@ export const trainers = [
   {
     id: 'spelling-bee',
     title: 'Spelling Bee',
-    description: 'Слова олимпиады 2026–27. Слушай, пиши, соревнуйся в режиме жюри.',
+    description: 'Слова олимпиады 2026–27: слушай, пиши, выступай перед жюри.',
     icon: '🐝',
-    tag: '🎧 Британская озвучка',
+    tag: 'Британское произношение',
     facts: [
       { value: '1 967', label: 'слов' },
       { value: '4', label: 'уровня' },

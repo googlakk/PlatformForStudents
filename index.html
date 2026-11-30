@@ -3,50 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Тренажёры Intellect Pro School для учеников." />
-    <meta name="theme-color" content="#070e2b" />
-    <title>Тренажёры · Intellect Pro School</title>
+    <meta name="description" content="Тренажёры Intellect School для учеников." />
+    <meta name="theme-color" content="#201b43" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>Тренажёры · Intellect School</title>
     <link rel="stylesheet" href="./src/shared/styles.css" />
     <link rel="stylesheet" href="./src/home.css" />
   </head>
   <body>
-    <header class="hero">
-      <div class="hero__grid" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="topbar__inner">
+    <header class="masthead">
+      <div class="masthead__inner">
         <a class="brand" href="./">
-          <span class="brand__mark">IP</span>
-          <span>INTELLECT PRO<small>Тренажёры</small></span>
+          <img src="./brand/crest-96.png" alt="" width="48" height="48" />
+          <span class="brand__name">Intellect School<small>Тренажёры</small></span>
         </a>
         <nav class="nav" aria-label="Разделы">
           <a href="./" aria-current="page">Тренажёры</a>
           <a href="#progress">Мой прогресс</a>
         </nav>
       </div>
-
-      <div class="hero__body">
-        <div>
-          <span class="eyebrow"><b aria-hidden="true"></b> Школа нового поколения</span>
-          <h1 class="hero__title">Тренируйся<br />как <em>чемпион</em></h1>
-          <p class="hero__lead">
-            Тренажёры Intellect Pro School: олимпиадные слова, британское произношение и честный
-            счёт.
-          </p>
-        </div>
-        <aside class="streak" aria-labelledby="streak-title">
-          <h2 id="streak-title" class="streak__title">Серия занятий</h2>
-          <p class="streak__value">
-            <span id="streak-count">0</span> <small id="streak-unit">дней подряд</small>
-          </p>
-          <ol id="streak-week" class="streak__week"></ol>
-        </aside>
-      </div>
     </header>
 
+    <section class="intro">
+      <div class="intro__inner">
+        <div class="intro__text">
+          <p class="intro__kicker">Школа нового поколения · с 2016 года</p>
+          <h1 class="intro__title">Тренируйся каждый день — <em>понемногу и всерьёз</em></h1>
+          <p class="intro__lead">
+            Олимпиадные слова с британским произношением, режим жюри и честный счёт. Твой прогресс
+            сохраняется на этом устройстве.
+          </p>
+        </div>
+
+        <aside class="register" aria-labelledby="register-title">
+          <h2 id="register-title" class="register__title">Журнал занятий</h2>
+          <ol id="streak-week" class="register__week"></ol>
+          <p class="register__note">
+            Серия: <strong id="streak-count">0</strong> <span id="streak-unit">дней подряд</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
     <main class="container home">
-      <h2 class="visually-hidden">Тренажёры</h2>
+      <h2 class="section-title ornament">Тренажёры</h2>
       <div id="trainer-list" class="home-grid"></div>
     </main>
+
+    <footer class="colophon">
+      <img src="./brand/crest-96.png" alt="" width="28" height="28" />
+      <span>Intellect School · Бишкек</span>
+    </footer>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

@@ -14,10 +14,10 @@ import champion from './champion.json';
  * badge — буква на значке уровня. Цвет уровня задан в src/shared/styles.css (--kids, --junior…).
  */
 const meta = {
-  kids: { badge: 'K', icon: '🐣', subtitle: 'Для младших школьников' },
-  junior: { badge: 'J', icon: '🐝', subtitle: 'Средний уровень' },
-  senior: { badge: 'S', icon: '🦉', subtitle: 'Старшие школьники' },
-  champion: { badge: '★', icon: '🏆', subtitle: 'Абсолютный чемпион' },
+  kids: { badge: 'K', icon: '🐣', subtitle: 'Начальная школа' },
+  junior: { badge: 'J', icon: '🐝', subtitle: 'Средние классы' },
+  senior: { badge: 'S', icon: '🦉', subtitle: 'Старшие классы' },
+  champion: { badge: 'A', icon: '🏆', subtitle: 'Финал сильнейших' },
 };
 
 export const levels = [kids, junior, senior, champion].map((level) => ({

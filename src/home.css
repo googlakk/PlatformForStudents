@@ -1,363 +1,388 @@
 /* Главная страница. Общие стили — в src/shared/styles.css. */
 
-/* ---------- Тёмная шапка ---------- */
-.hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--navy-950);
-  color: #ffffff;
-  padding-bottom: 120px;
+/* ---------- Вступление ---------- */
+.intro {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
 }
 
-.hero__grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
-}
-
-.hero__glow {
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  right: -60px;
-  top: -160px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(52 97 255 / 55%), transparent 65%);
-}
-
-.hero .topbar__inner,
-.hero__body {
-  position: relative;
-}
-
-.hero__body {
-  max-width: 1200px;
+.intro__inner {
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 32px 24px 0;
+  padding: 56px 24px 48px;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.eyebrow {
-  display: inline-flex;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 8%);
-  border: 1px solid rgb(255 255 255 / 12%);
-  font-size: 0.8rem;
+}
+
+.intro__kicker {
+  margin: 0 0 18px;
+  font-size: 0.75rem;
   font-weight: 600;
-}
-
-.eyebrow b {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.hero__title {
-  margin: 20px 0 14px;
-  font-size: clamp(2.2rem, 5vw, 3rem);
-  font-weight: 700;
-  line-height: 1.08;
-}
-
-.hero__title em {
-  font-style: normal;
-  color: var(--gold);
-}
-
-.hero__lead {
-  max-width: 520px;
-  margin: 0;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  opacity: 0.75;
-}
-
-/* ---------- Серия занятий ---------- */
-.streak {
-  padding: 24px;
-  border-radius: 24px;
-  background: rgb(255 255 255 / 6%);
-  border: 1px solid rgb(255 255 255 / 10%);
-  backdrop-filter: blur(10px);
-}
-
-.streak__title {
-  margin: 0 0 12px;
-  font-family: var(--font-text);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  opacity: 0.6;
+  color: var(--bronze-ink);
 }
 
-.streak__value {
+.intro__title {
+  max-width: 17ch;
+  font-size: clamp(2.4rem, 5vw, 3.7rem);
+  font-weight: 500;
+  line-height: 1.02;
+  color: var(--navy);
+}
+
+.intro__title em {
+  font-style: italic;
+  color: var(--bronze-ink);
+}
+
+.intro__lead {
+  max-width: 46ch;
+  margin: 22px 0 0;
+  font-size: 1.05rem;
+  color: var(--ink-2);
+}
+
+/* Журнал занятий — как страница классного журнала */
+.register {
+  padding: 22px 24px 18px;
+  background: var(--ivory);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+}
+
+.register__title {
+  margin-bottom: 16px;
+  font-size: 1.35rem;
+  color: var(--navy);
+}
+
+.register__week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 2.75rem;
-  font-weight: 700;
-}
-
-.streak__value small {
-  margin-left: 4px;
-  font-family: var(--font-text);
-  font-size: 1rem;
-  font-weight: 600;
-  opacity: 0.6;
-}
-
-.streak__week {
-  display: flex;
-  gap: 8px;
-  margin: 16px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
 }
 
-.streak__day {
-  flex: 1;
-  height: 44px;
-  border-radius: 12px;
+.register__day {
+  display: grid;
+  grid-template-rows: auto 44px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+
+.register__label {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+
+.register__day[aria-current='date'] .register__label {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+.register__mark {
   display: grid;
   place-items: center;
-  background: rgb(255 255 255 / 8%);
-  font-size: 0.75rem;
-  font-weight: 700;
-  opacity: 0.8;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  color: var(--bronze-ink);
 }
 
-.streak__day.is-done {
-  background: var(--gold);
-  color: var(--gold-ink);
-  opacity: 1;
+.register__note {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
 }
 
-.streak__day[aria-current='date'] {
-  outline: 2px solid rgb(255 255 255 / 50%);
-  outline-offset: 2px;
+.register__note strong {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--navy);
 }
 
-/* ---------- Карточки ---------- */
+/* ---------- Раздел «Тренажёры» ---------- */
 .home {
-  position: relative;
-  margin-top: -96px;
-  padding-top: 0;
+  padding-top: 44px;
+}
+
+.section-title {
+  margin-bottom: 28px;
+  font-size: 1.6rem;
+  color: var(--navy);
 }
 
 .home-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 24px;
 }
 
-.trainer {
-  position: relative;
-  overflow: hidden;
+/* Карточка тренажёра — как переплёт книги: синяя ткань, бронзовая рамка */
+.volume {
+  display: block;
+  grid-row: span 2;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--ivory);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+a.volume:hover {
+  transform: translateY(-2px);
+}
+
+a.volume:hover .volume__go {
+  color: var(--ivory);
+}
+
+.volume__frame {
   display: flex;
   flex-direction: column;
-  min-height: 300px;
-  padding: 28px;
-  border-radius: 26px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  text-decoration: none;
-  transition: transform 0.15s ease;
+  height: 100%;
+  min-height: 380px;
+  padding: 32px 34px 30px;
+  border: 1px solid rgb(181 127 78 / 70%);
+  outline: 1px solid rgb(181 127 78 / 35%);
+  outline-offset: -6px;
+  border-radius: 3px;
 }
 
-a.trainer:hover {
-  transform: translateY(-3px);
+.volume__number {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--bronze);
 }
 
-.trainer--featured {
-  border: none;
-  background: linear-gradient(150deg, #ffd15c, #ffb020);
-  color: #3a2600;
-  box-shadow: 0 20px 50px rgb(245 167 0 / 35%);
-}
-
-.trainer__comb {
-  position: absolute;
-  right: -30px;
-  bottom: -40px;
-  width: 300px;
-  opacity: 0.2;
-}
-
-.trainer__tag {
-  align-self: flex-start;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgb(58 38 0 / 10%);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.trainer__title {
-  margin: 18px 0 10px;
-  font-size: 1.25rem;
-}
-
-.trainer--featured .trainer__title {
-  font-size: clamp(1.8rem, 4vw, 2.3rem);
-}
-
-.trainer__text {
-  max-width: 380px;
-  margin: 0;
-  line-height: 1.5;
-  opacity: 0.85;
-}
-
-.trainer__facts {
-  display: flex;
-  gap: 26px;
-  margin: 22px 0 0;
-}
-
-.trainer__facts div {
-  display: flex;
-  flex-direction: column-reverse;
-  font-size: 0.8rem;
+.volume__tag {
+  margin-top: 26px;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze);
 }
 
-.trainer__facts dt {
-  opacity: 0.8;
+.volume__title {
+  margin-top: 8px;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
 }
 
-.trainer__facts dd {
+.volume__text {
+  max-width: 36ch;
+  margin: 14px 0 0;
+  color: rgb(246 242 234 / 78%);
+}
+
+.volume__facts {
+  display: flex;
+  margin: auto 0 0;
+  padding-top: 32px;
+}
+
+.volume__facts div {
+  padding: 0 26px;
+  border-left: 1px solid rgb(181 127 78 / 45%);
+}
+
+.volume__facts div:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+.volume__facts dd {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
 }
 
-.trainer__go {
-  position: relative;
-  align-self: flex-end;
-  margin-top: auto;
+.volume__facts dt {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: rgb(246 242 234 / 65%);
 }
 
-.trainer--soon {
-  justify-content: flex-end;
+.volume__go {
+  align-self: flex-start;
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid rgb(181 127 78 / 45%);
+  font-weight: 600;
+  color: var(--bronze);
+  transition: color 0.15s ease;
+}
+
+.volume--soon {
+  grid-row: auto;
   background: transparent;
-  border: 2px dashed var(--line);
   color: var(--ink-2);
+  padding: 0;
 }
 
-.trainer--soon .trainer__title {
+.volume--soon .volume__frame {
+  min-height: 0;
+  padding: 24px 26px;
+  border: 1px dashed var(--rule);
+  outline: none;
+  border-radius: var(--radius);
+}
+
+.volume--soon .volume__number {
+  color: var(--bronze-ink);
+}
+
+.volume--soon .volume__title {
+  margin-top: 6px;
+  font-size: 1.5rem;
   color: var(--ink);
 }
 
-.trainer__icon {
-  width: 54px;
-  height: 54px;
-  margin-bottom: auto;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  font-size: 1.6rem;
+.volume--soon .volume__text {
+  color: var(--ink-2);
+  font-size: 0.92rem;
 }
 
-/* ---------- Мой прогресс ---------- */
-.progress-card {
-  border-radius: 26px;
-  padding: 28px;
+/* ---------- Мой прогресс — как страница ведомости ---------- */
+.ledger {
+  padding: 24px 26px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
   scroll-margin-top: 24px;
 }
 
-.progress-card__title {
-  margin: 0 0 18px;
-  font-size: 1.1rem;
+.ledger__title {
+  font-size: 1.5rem;
+  color: var(--navy);
 }
 
-.level-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-  font-weight: 700;
-  font-size: 0.875rem;
-}
-
-.level-row__dot {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  background: var(--level);
-}
-
-.level-row__name {
-  width: 84px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.level-row__track {
-  flex: 1;
-  height: 8px;
-  border-radius: 9px;
-  background: var(--paper);
-  overflow: hidden;
-}
-
-.level-row__fill {
-  display: block;
-  height: 100%;
-  border-radius: 9px;
-  background: var(--level);
-}
-
-.level-row__value {
-  width: 40px;
-  font-style: normal;
-  font-weight: 600;
-  text-align: right;
+.ledger__caption {
+  margin: 2px 0 18px;
+  font-size: 0.85rem;
   color: var(--ink-2);
 }
 
-.level-row--kids {
+.ledger__empty {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+
+.ledger__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger__row {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ledger__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.ledger__name {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.ledger__value {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger__track {
+  display: block;
+  height: 4px;
+  background: var(--rule);
+}
+
+.ledger__fill {
+  display: block;
+  height: 100%;
+  background: var(--level, var(--navy));
+}
+
+.level-kids {
   --level: var(--kids);
 }
 
-.level-row--junior {
+.level-junior {
   --level: var(--junior);
 }
 
-.level-row--senior {
+.level-senior {
   --level: var(--senior);
 }
 
-.level-row--champion {
+.level-champion {
   --level: var(--champion);
 }
 
+/* ---------- Подвал ---------- */
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px 40px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
 /* ---------- Узкие экраны ---------- */
-@media (width <= 960px) {
-  .hero__body,
+@media (width <= 900px) {
+  .intro__inner,
   .home-grid {
     grid-template-columns: 1fr;
   }
 
-  .trainer {
-    min-height: 0;
+  .intro__inner {
+    gap: 32px;
+    padding-top: 36px;
   }
 
-  .trainer--featured {
-    min-height: 300px;
+  .volume {
+    grid-row: auto;
+  }
+
+  .volume__frame {
+    min-height: 0;
+    padding: 26px 22px;
+  }
+
+  .volume__facts div {
+    padding: 0 16px;
   }
 }

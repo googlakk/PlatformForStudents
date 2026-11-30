@@ -1,4 +1,4 @@
-// Главная страница: серия занятий, карточки тренажёров и прогресс ученика.
+// Главная страница: журнал занятий, карточки тренажёров и прогресс ученика.
 import { trainers } from './trainers.js';
 import { loadProgress, streak, week, levelPercent } from './shared/progress.js';
 
@@ -13,7 +13,7 @@ function el(tag, className, text) {
   return element;
 }
 
-/** «1 день», «3 дня», «5 дней». */
+/** «1 день», «3 дня», «5 дней» подряд. */
 function daysWord(n) {
   const last = n % 10;
   const lastTwo = n % 100;
@@ -22,80 +22,91 @@ function daysWord(n) {
   return 'дней подряд';
 }
 
-// ---------- Серия занятий ----------
+// ---------- Журнал занятий ----------
 const days = streak(progress);
 document.querySelector('#streak-count').textContent = String(days);
 document.querySelector('#streak-unit').textContent = daysWord(days);
 const weekList = document.querySelector('#streak-week');
 for (const day of week(progress)) {
-  const item = el('li', 'streak__day', day.label);
-  if (day.done) item.classList.add('is-done');
+  const item = el('li', 'register__day');
+  item.append(el('span', 'register__label', day.label));
+  const mark = el('span', 'register__mark', day.done ? '✓' : '');
+  mark.setAttribute('aria-label', day.done ? 'занимался' : 'не занимался');
+  item.append(mark);
   if (day.today) item.setAttribute('aria-current', 'date');
-  item.title = day.done ? 'Занимался' : 'Не занимался';
   weekList.append(item);
 }
 
 // ---------- Карточки тренажёров ----------
-trainers.forEach((trainer, index) => {
-  const card = el('a', index === 0 ? 'trainer trainer--featured' : 'trainer');
-  card.href = `./trainers/${trainer.id}/`;
+const number = (n) => `№ ${String(n).padStart(2, '0')}`;
 
-  if (index === 0) {
-    card.insertAdjacentHTML(
-      'beforeend',
-      `<svg class="trainer__comb" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6"><path d="M60 20l30 17v35l-30 17-30-17V37z"/><path d="M120 20l30 17v35l-30 17-30-17V37z"/><path d="M90 72l30 17v35l-30 17-30-17V89z"/><path d="M150 72l30 17v35l-30 17-30-17V89z"/><path d="M120 124l30 17v35l-30 17-30-17v-35z"/></g></svg>`,
-    );
-  }
-  card.append(el('span', 'trainer__tag', trainer.tag ?? trainer.icon));
-  card.append(el('h3', 'trainer__title', trainer.title));
-  card.append(el('p', 'trainer__text', trainer.description));
+trainers.forEach((trainer, index) => {
+  const card = el('a', 'volume');
+  card.href = `./trainers/${trainer.id}/`;
+  const frame = el('div', 'volume__frame');
+  frame.append(el('span', 'volume__number', number(index + 1)));
+  if (trainer.tag) frame.append(el('span', 'volume__tag', trainer.tag));
+  frame.append(el('h3', 'volume__title', trainer.title));
+  frame.append(el('p', 'volume__text', trainer.description));
   if (trainer.facts) {
-    const facts = el('dl', 'trainer__facts');
+    const facts = el('dl', 'volume__facts');
     for (const fact of trainer.facts) {
       const item = el('div');
-      item.append(el('dt', '', fact.label), el('dd', '', fact.value));
+      item.append(el('dd', '', fact.value), el('dt', '', fact.label));
       facts.append(item);
     }
-    card.append(facts);
+    frame.append(facts);
   }
-  card.append(el('span', 'button button--dark trainer__go', 'Начать →'));
+  const go = el('span', 'volume__go', 'Открыть тренажёр ');
+  go.append(el('span', 'arrow', '→'));
+  frame.append(go);
+  card.append(frame);
   list.append(card);
 });
 
 // ---------- Мой прогресс ----------
-const progressCard = el('section', 'card progress-card');
-progressCard.id = 'progress';
-progressCard.append(el('h3', 'progress-card__title', 'Мой прогресс'));
+const ledger = el('section', 'ledger');
+ledger.id = 'progress';
+ledger.append(el('h3', 'ledger__title', 'Мой прогресс'));
+ledger.append(el('p', 'ledger__caption', 'Слова, написанные без ошибки'));
 const levelIds = Object.keys(progress.levels);
 if (levelIds.length === 0) {
-  progressCard.append(
-    el('p', 'muted', 'Здесь появится, сколько слов каждого уровня ты уже написал без ошибок.'),
+  ledger.append(
+    el(
+      'p',
+      'ledger__empty',
+      'Пока пусто. Пройди первую тренировку — здесь появится, сколько слов каждого уровня ты уже знаешь.',
+    ),
   );
 } else {
+  const table = el('ul', 'ledger__rows');
   for (const id of levelIds) {
+    const entry = progress.levels[id];
     const percent = levelPercent(progress, id);
-    const row = el('div', `level-row level-row--${id}`);
-    const track = el('span', 'level-row__track');
-    const fill = el('span', 'level-row__fill');
+    const row = el('li', `ledger__row level-${id}`);
+    const head = el('div', 'ledger__head');
+    head.append(
+      el('span', 'ledger__name', entry.title),
+      el('span', 'ledger__value', `${entry.learned.length} / ${entry.total}`),
+    );
+    const track = el('span', 'ledger__track');
+    const fill = el('span', 'ledger__fill');
     fill.style.width = `${percent}%`;
     track.append(fill);
-    row.append(
-      el('i', 'level-row__dot'),
-      el('span', 'level-row__name', progress.levels[id].title),
-      track,
-      el('em', 'level-row__value', `${percent}%`),
-    );
-    progressCard.append(row);
+    row.append(head, track);
+    table.append(row);
   }
+  ledger.append(table);
 }
-progressCard.append(el('p', 'muted small', 'Прогресс хранится только в этом браузере.'));
-list.append(progressCard);
+list.append(ledger);
 
 // ---------- Скоро ----------
-const soon = el('section', 'trainer trainer--soon');
-soon.append(
-  el('span', 'trainer__icon', '✦'),
-  el('h3', 'trainer__title', 'Скоро новые тренажёры'),
-  el('p', 'trainer__text', 'Их делают ученики школы. Следи за обновлениями.'),
+const soon = el('section', 'volume volume--soon');
+const soonFrame = el('div', 'volume__frame');
+soonFrame.append(
+  el('span', 'volume__number', number(trainers.length + 1)),
+  el('h3', 'volume__title', 'Следующий тренажёр'),
+  el('p', 'volume__text', 'Новые тренажёры делают ученики школы. Здесь появится следующий.'),
 );
+soon.append(soonFrame);
 list.append(soon);

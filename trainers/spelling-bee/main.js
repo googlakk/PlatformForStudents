@@ -84,8 +84,8 @@ async function setupSound() {
   const status = $('#audio-status');
   status.textContent =
     library.size > 0
-      ? `🎧 Британская озвучка ElevenLabs: ${library.size} из ${total} слов. Остальные озвучит браузер.`
-      : '🎧 Готовые аудиофайлы ещё не загружены — слова озвучивает голос браузера (en-GB).';
+      ? `Записи голоса Mark (ElevenLabs): ${library.size} из ${total} слов. Остальные читает голос браузера.`
+      : 'Записи слов ещё не загружены — слова читает британский голос браузера.';
 
   const select = $('#voice-select');
   if (!isSpeechSupported()) {
@@ -125,8 +125,9 @@ function renderLevels() {
     label.className = `level level--${level.id}`;
     label.innerHTML = `
       <input type="radio" name="level" value="${level.id}" />
-      <span class="level__badge" aria-hidden="true">${level.badge}</span>
+      <span class="level__seal" aria-hidden="true">${level.badge}</span>
       <strong class="level__title">${level.title}</strong>
+      <span class="level__subtitle">${level.subtitle}</span>
       <span class="level__count">${total} слов</span>
     `;
     label.querySelector('input').checked = level.id === settings.level;
@@ -152,7 +153,7 @@ function renderRounds() {
   group.innerHTML = '';
   for (const round of level.rounds) {
     const label = document.createElement('label');
-    label.className = 'chip';
+    label.className = 'round';
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.value = round.id;
@@ -341,7 +342,7 @@ function updateProgress() {
   if (fire) {
     const streakNow = combo();
     fire.hidden = streakNow < 2;
-    fire.textContent = `🔥 ${streakNow} подряд`;
+    fire.textContent = `${streakNow} подряд без ошибок`;
   }
   updateProgressBar();
 }
@@ -539,7 +540,8 @@ function renderList() {
     button.className = 'icon-button';
     button.dataset.word = word;
     button.setAttribute('aria-label', `Произнести ${word}`);
-    button.textContent = '🔊';
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
     const text = document.createElement('span');
     text.className = 'word-list__word';
     text.textContent = word;
@@ -570,7 +572,7 @@ function showResult() {
   block.innerHTML = '';
   $('#retry-mistakes').hidden = mistakes.length === 0;
   if (mistakes.length === 0) {
-    if (total > 0) block.append(paragraph('🎉 Ни одной ошибки!'));
+    if (total > 0) block.append(paragraph('Ни одной ошибки. Так держать!'));
     return;
   }
   block.append(paragraph('Слова, которые стоит повторить:'));
