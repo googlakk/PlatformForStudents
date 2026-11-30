@@ -272,6 +272,34 @@ def import_by_pauses(model, batch, audio, index):
     return files, skipped
 
 
+def import_single(model, batch, audio):
+    """Запись одного слова: обрезаем тишину по краям.
+
+    Если внутри есть пауза длиннее 0,4 с, значит голос добавил что-то лишнее
+    (такое бывает у ElevenLabs с одиночными словами) — слово пропускаем.
+    Короткие слова Whisper часто слышит неточно (bag → back), поэтому его ответ
+    только записываем в отчёт, а решают длина и паузы.
+    """
+    word = batch["words"][0]
+    spans = split_by_pauses(audio, 1)
+    level = np.convolve(loudness(audio), np.ones(5) / 5, mode="same")
+    sound = np.flatnonzero(level > -40)
+    if spans is None or len(sound) == 0:
+        return {}, [{"word": word, "reason": "тишина"}]
+    gaps = np.diff(sound)
+    if gaps.size and gaps.max() > 40:
+        return {}, [{"word": word, "reason": "в записи больше одного слова"}]
+    a, b = spans[0]
+    piece = audio[int(a * RATE) : int(b * RATE)]
+    if not plausible(word, len(piece) / RATE):
+        return {}, [{"word": word, "reason": f"странная длина {len(piece) / RATE:.2f} с"}]
+    segments, _ = model.transcribe(resample16k(piece), language="en", beam_size=5)
+    heard = letters(" ".join(seg.text for seg in segments))
+    encode(piece, OUT / file_name(word))
+    print(f"✓ {word} (Whisper слышит «{heard}»)")
+    return {word.lower(): file_name(word)}, []
+
+
 def resample16k(piece):
     """Перевод куска в 16 кГц для Whisper (через ffmpeg)."""
     raw = subprocess.run(
@@ -289,6 +317,9 @@ def import_batch(model, batch, work, index):
     with urllib.request.urlopen(batch["url"], timeout=120) as response:
         source.write_bytes(response.read())
     audio = decode(source, RATE)
+    if batch.get("method") == "single":
+        files, skipped = import_single(model, batch, audio)
+        return files, skipped, {"first": batch["words"][0], "method": "single", "seconds": round(len(audio) / RATE, 1)}
     if batch.get("method") == "pauses":
         files, skipped = import_by_pauses(model, batch, audio, index)
         return files, skipped, {"first": batch["words"][0], "method": "pauses", "seconds": round(len(audio) / RATE, 1)}
