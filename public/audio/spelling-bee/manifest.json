@@ -1,0 +1,11 @@
+{
+  "files": {
+    "abjuration": "abjuration.mp3",
+    "abscond": "abscond.mp3",
+    "afflatus": "afflatus.mp3",
+    "necessary": "necessary.mp3",
+    "polar bear": "polar-bear.mp3"
+  },
+  "voice": "Xb7hH8MSUJpSbSDYk0k2",
+  "model": "eleven_multilingual_v2"
+}

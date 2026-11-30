@@ -1,10 +1,5 @@
 {
   "voice": "Xb7hH8MSUJpSbSDYk0k2",
   "model": "eleven_multilingual_v2",
-  "batches": [
-    {
-      "url": "https://elevenlabsusercontent.com/database/workspace/9cad4c3c8e724dbabb96dff3e514cc22/content_generation/MreoX4f29Eac0iIjAFQ6/VSLxSX7E5nqI5QFmOsJQ/content.mp3?Expires=1796029200&KeyName=assets-cdn-key-1&Signature=9YbHk4O9auP-jCKbjI3AaS6s_Vc=",
-      "words": ["abjuration", "afflatus", "abscond", "polar bear", "necessary"]
-    }
-  ]
+  "batches": []
 }
