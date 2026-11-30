@@ -1,5 +1,5 @@
 {
-  "imported": 1648,
+  "imported": 1715,
   "skipped": [
     {
       "word": "day",
@@ -402,10 +402,6 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "bridge",
-      "reason": "странная длина 0.36 с"
-    },
-    {
       "word": "bright",
       "reason": "не найдено в записи"
     },
@@ -502,10 +498,6 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "dinner",
-      "reason": "странная длина 0.34 с"
-    },
-    {
       "word": "doctor",
       "reason": "не найдено в записи"
     },
@@ -546,28 +538,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "help",
-      "reason": "странная длина 0.24 с"
-    },
-    {
-      "word": "plate",
-      "reason": "странная длина 0.30 с"
-    },
-    {
       "word": "printer",
-      "reason": "странная длина 0.35 с"
+      "reason": "странная длина 0.40 с"
     },
     {
       "word": "puppy",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "puzzle",
-      "reason": "странная длина 0.33 с"
-    },
-    {
-      "word": "river",
-      "reason": "странная длина 0.32 с"
     },
     {
       "word": "rocket",
@@ -614,60 +590,8 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "beautiful",
-      "reason": "странная длина 0.46 с"
-    },
-    {
-      "word": "blizzard",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "dolphin",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "drizzle",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "gorilla",
-      "reason": "странная длина 0.38 с"
-    },
-    {
-      "word": "grandmother",
-      "reason": "странная длина 0.45 с"
-    },
-    {
       "word": "important",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "jellyfish",
-      "reason": "странная длина 0.47 с"
-    },
-    {
-      "word": "ketchup",
-      "reason": "странная длина 0.39 с"
-    },
-    {
-      "word": "learning",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "married",
-      "reason": "странная длина 0.40 с"
-    },
-    {
-      "word": "negative",
-      "reason": "странная длина 0.43 с"
-    },
-    {
-      "word": "original",
-      "reason": "странная длина 0.43 с"
-    },
-    {
-      "word": "running",
-      "reason": "странная длина 0.38 с"
     },
     {
       "word": "sunrise",
@@ -714,16 +638,8 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "cleaner",
-      "reason": "странная длина 0.38 с"
-    },
-    {
       "word": "closet",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "flower",
-      "reason": "странная длина 0.37 с"
     },
     {
       "word": "free",
@@ -842,10 +758,6 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "adventure",
-      "reason": "странная длина 0.45 с"
-    },
-    {
       "word": "advice",
       "reason": "не найдено в записи"
     },
@@ -854,36 +766,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "already",
-      "reason": "странная длина 0.40 с"
-    },
-    {
-      "word": "confident",
-      "reason": "странная длина 0.46 с"
-    },
-    {
-      "word": "deliberately",
-      "reason": "странная длина 0.54 с"
-    },
-    {
       "word": "drawer",
       "reason": "не найдено в записи"
     },
     {
-      "word": "mirror",
-      "reason": "странная длина 0.37 с"
-    },
-    {
       "word": "mistake",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "neighbour",
-      "reason": "странная длина 0.42 с"
-    },
-    {
-      "word": "responsible",
-      "reason": "странная длина 0.52 с"
     },
     {
       "word": "speedometer",
@@ -898,10 +786,6 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "accountable",
-      "reason": "странная длина 0.50 с"
-    },
-    {
       "word": "acquittal",
       "reason": "не найдено в записи"
     },
@@ -910,28 +794,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "apprenticeship",
-      "reason": "странная длина 0.59 с"
-    },
-    {
       "word": "aubergine",
       "reason": "не найдено в записи"
     },
     {
-      "word": "barrier",
-      "reason": "странная длина 0.40 с"
-    },
-    {
       "word": "feign",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "government",
-      "reason": "странная длина 0.43 с"
-    },
-    {
-      "word": "jewellery",
-      "reason": "странная длина 0.43 с"
     },
     {
       "word": "layman",
@@ -943,11 +811,7 @@
     },
     {
       "word": "passionate",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "patterned",
-      "reason": "странная длина 0.46 с"
+      "reason": "странная длина 0.42 с"
     },
     {
       "word": "propose",
@@ -959,27 +823,15 @@
     },
     {
       "word": "supplement",
-      "reason": "странная длина 0.46 с"
-    },
-    {
-      "word": "thoughtful",
-      "reason": "странная длина 0.48 с"
+      "reason": "странная длина 0.49 с"
     },
     {
       "word": "block",
-      "reason": "странная длина 0.27 с"
-    },
-    {
-      "word": "blonde",
-      "reason": "странная длина 0.37 с"
+      "reason": "странная длина 0.33 с"
     },
     {
       "word": "blueberry",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "boring",
-      "reason": "странная длина 0.37 с"
+      "reason": "странная длина 0.47 с"
     },
     {
       "word": "bother",
@@ -996,14 +848,6 @@
     {
       "word": "brake",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "British",
-      "reason": "странная длина 0.40 с"
-    },
-    {
-      "word": "builder",
-      "reason": "странная длина 0.37 с"
     },
     {
       "word": "cameraman",
@@ -1026,30 +870,6 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "disagree",
-      "reason": "странная длина 0.42 с"
-    },
-    {
-      "word": "feeling",
-      "reason": "странная длина 0.41 с"
-    },
-    {
-      "word": "figure",
-      "reason": "странная длина 0.37 с"
-    },
-    {
-      "word": "follow",
-      "reason": "странная длина 0.37 с"
-    },
-    {
-      "word": "forehead",
-      "reason": "странная длина 0.43 с"
-    },
-    {
-      "word": "friendly",
-      "reason": "странная длина 0.41 с"
-    },
-    {
       "word": "hockey",
       "reason": "не найдено в записи"
     },
@@ -1058,20 +878,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "protect",
-      "reason": "странная длина 0.40 с"
-    },
-    {
       "word": "repair",
       "reason": "не найдено в записи"
     },
     {
       "word": "reply",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "trainer",
-      "reason": "странная длина 0.41 с"
     },
     {
       "word": "abolition",
@@ -1102,44 +914,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "fortunate",
-      "reason": "странная длина 0.44 с"
-    },
-    {
       "word": "guard",
       "reason": "не найдено в записи"
     },
     {
-      "word": "heading",
-      "reason": "странная длина 0.41 с"
-    },
-    {
       "word": "injustice",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "knowledgeable",
-      "reason": "странная длина 0.55 с"
-    },
-    {
-      "word": "magnificent",
-      "reason": "странная длина 0.51 с"
-    },
-    {
-      "word": "meaningful",
-      "reason": "странная длина 0.48 с"
-    },
-    {
-      "word": "measure",
-      "reason": "странная длина 0.39 с"
-    },
-    {
-      "word": "memorable",
-      "reason": "странная длина 0.46 с"
-    },
-    {
-      "word": "neighbor",
-      "reason": "странная длина 0.39 с"
     },
     {
       "word": "oppose",
@@ -1148,18 +928,6 @@
     {
       "word": "papaya",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "shelter",
-      "reason": "странная длина 0.38 с"
-    },
-    {
-      "word": "thriller",
-      "reason": "странная длина 0.42 с"
-    },
-    {
-      "word": "trailer",
-      "reason": "странная длина 0.38 с"
     },
     {
       "word": "walnut",
@@ -1174,32 +942,12 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "gripping",
-      "reason": "странная длина 0.43 с"
-    },
-    {
       "word": "haversack",
       "reason": "не найдено в записи"
     },
     {
       "word": "mediocre",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "millennium",
-      "reason": "странная длина 0.48 с"
-    },
-    {
-      "word": "neither",
-      "reason": "странная длина 0.39 с"
-    },
-    {
-      "word": "opposition",
-      "reason": "странная длина 0.45 с"
-    },
-    {
-      "word": "prescription",
-      "reason": "странная длина 0.55 с"
     },
     {
       "word": "refugee",
@@ -1230,24 +978,8 @@
       "reason": "не найдено в записи"
     },
     {
-      "word": "corroborate",
-      "reason": "странная длина 0.47 с"
-    },
-    {
-      "word": "denouement",
-      "reason": "странная длина 0.48 с"
-    },
-    {
-      "word": "discernible",
-      "reason": "странная длина 0.52 с"
-    },
-    {
       "word": "ebullient",
       "reason": "не найдено в записи"
-    },
-    {
-      "word": "eclectic",
-      "reason": "странная длина 0.42 с"
     },
     {
       "word": "enervate",
