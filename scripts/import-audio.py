@@ -9,6 +9,8 @@
      - сопоставляет услышанное со списком слов пачки (по буквам);
      - режет запись в самых тихих местах между соседними словами;
      - сохраняет mp3 каждого слова и обновляет manifest.json.
+  Пачка с "method": "pauses" (короткие слова, которые Whisper пропускает)
+  режется по самым длинным паузам, а каждый кусок проверяется Whisper.
   Слово, которое не удалось уверенно найти в записи, пропускается
   (его озвучит голос браузера) и попадает в отчёт report.json.
 
@@ -218,11 +220,78 @@ def plausible(word, seconds):
     return 0.2 + 0.03 * n <= seconds <= 1.0 + 0.16 * n
 
 
+def split_by_pauses(audio, count):
+    """Режет запись на count кусков по самым длинным паузам.
+
+    Подходит для небольших пачек коротких слов (day, cat, dog…): Whisper их
+    часто пропускает, а паузы между ними длинные и надёжные.
+    Возвращает [(начало, конец), ...] или None, если кусков не столько.
+    """
+    level = np.convolve(loudness(audio), np.ones(5) / 5, mode="same")
+    sound = level > -40
+    islands = []
+    for k, on in enumerate(sound):
+        if not on:
+            continue
+        if islands and k - islands[-1][1] <= 8:  # паузы короче 0,08 с — внутри слова
+            islands[-1][1] = k
+        else:
+            islands.append([k, k])
+    islands = [i for i in islands if i[1] - i[0] >= 5]  # щелчки короче 0,05 с не слова
+    if len(islands) < count:
+        return None
+    gaps = sorted(range(len(islands) - 1), key=lambda g: islands[g + 1][0] - islands[g][1])
+    cuts = sorted(gaps[len(gaps) - (count - 1) :]) if count > 1 else []
+    spans, start = [], 0
+    for g in cuts + [len(islands) - 1]:
+        spans.append((max(0, islands[start][0] - 10) * FRAME, (islands[g][1] + 15) * FRAME))
+        start = g + 1
+    return spans
+
+
+def import_by_pauses(model, batch, audio, index):
+    words = batch["words"]
+    spans = split_by_pauses(audio, len(words))
+    files, skipped = {}, []
+    if spans is None:
+        print(f"✗ пачка {index + 1}: не удалось разделить на {len(words)} слов")
+        return files, [{"word": w, "reason": "пачка не разделилась"} for w in words]
+    for word, (a, b) in zip(words, spans):
+        piece = audio[int(a * RATE) : int(b * RATE)]
+        # Проверка Whisper: в куске должно звучать именно это слово.
+        clip16 = resample16k(piece)
+        segments, _ = model.transcribe(clip16, language="en", beam_size=5, condition_on_previous_text=False)
+        heard = letters(" ".join(seg.text for seg in segments))
+        score = difflib.SequenceMatcher(None, heard, letters(word)).ratio()
+        if score < 0.6 or not plausible(word, len(piece) / RATE):
+            skipped.append({"word": word, "reason": f"услышано «{heard}»"})
+            continue
+        encode(piece, OUT / file_name(word))
+        files[word.lower()] = file_name(word)
+    print(f"✓ пачка {index + 1} ({words[0]}…, по паузам): {len(files)} из {len(words)}")
+    return files, skipped
+
+
+def resample16k(piece):
+    """Перевод куска в 16 кГц для Whisper (через ffmpeg)."""
+    raw = subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-",
+         "-f", "f32le", "-ar", "16000", "-ac", "1", "-"],
+        input=piece.astype(np.float32).tobytes(),
+        check=True,
+        capture_output=True,
+    ).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
 def import_batch(model, batch, work, index):
     source = work / f"batch-{index}.mp3"
     with urllib.request.urlopen(batch["url"], timeout=120) as response:
         source.write_bytes(response.read())
     audio = decode(source, RATE)
+    if batch.get("method") == "pauses":
+        files, skipped = import_by_pauses(model, batch, audio, index)
+        return files, skipped, {"first": batch["words"][0], "method": "pauses", "seconds": round(len(audio) / RATE, 1)}
     total = len(audio) / RATE
     tokens = recognise(model, decode(source, 16000), batch["words"])
     spans = align(batch["words"], tokens)
