@@ -1,222 +1,193 @@
 {
-  "imported": 215,
-  "skipped": [
-    {
-      "word": "abjure",
-      "reason": "услышано «imjoe»"
-    },
-    {
-      "word": "above",
-      "reason": "услышано «buff»"
-    },
-    {
-      "word": "abruptly",
-      "reason": "услышано «properly»"
-    },
-    {
-      "word": "abstruse",
-      "reason": "услышано «strews»"
-    },
-    {
-      "word": "accoutrement",
-      "reason": "услышано «kuchima»"
-    },
-    {
-      "word": "acquittal",
-      "reason": "услышано «whittle»"
-    },
-    {
-      "word": "all",
-      "reason": "услышано «oh»"
-    },
-    {
-      "word": "argillaceous",
-      "reason": "услышано «ogulations»"
-    },
-    {
-      "word": "arm",
-      "reason": "услышано «um»"
-    },
-    {
-      "word": "bag",
-      "reason": "услышано «back»"
-    },
-    {
-      "word": "baker",
-      "reason": "услышано «likea»"
-    },
-    {
-      "word": "bean",
-      "reason": "услышано «bing»"
-    },
-    {
-      "word": "call",
-      "reason": "услышано «cool»"
-    },
-    {
-      "word": "care",
-      "reason": "услышано «k»"
-    },
-    {
-      "word": "chop",
-      "reason": "услышано «ciao»"
-    },
-    {
-      "word": "courier",
-      "reason": "услышано «korea»"
-    },
-    {
-      "word": "dark",
-      "reason": "услышано «doc»"
-    },
-    {
-      "word": "dog",
-      "reason": "услышано «dont»"
-    },
-    {
-      "word": "door",
-      "reason": "услышано «tool»"
-    },
-    {
-      "word": "eleven",
-      "reason": "услышано «»"
-    },
-    {
-      "word": "fence",
-      "reason": "услышано «thanks»"
-    },
-    {
-      "word": "guard",
-      "reason": "услышано «god»"
-    },
-    {
-      "word": "hall",
-      "reason": "услышано «oh»"
-    },
-    {
-      "word": "him",
-      "reason": "услышано «in»"
-    },
-    {
-      "word": "inchoate",
-      "reason": "услышано «encode»"
-    },
-    {
-      "word": "odometer",
-      "reason": "услышано «automata»"
-    },
-    {
-      "word": "opprobrium",
-      "reason": "услышано «program»"
-    },
-    {
-      "word": "pea",
-      "reason": "услышано «p»"
-    },
-    {
-      "word": "pig",
-      "reason": "услышано «pick»"
-    },
-    {
-      "word": "pit",
-      "reason": "услышано «p»"
-    },
-    {
-      "word": "reference",
-      "reason": "услышано «thanks»"
-    },
-    {
-      "word": "refugee",
-      "reason": "услышано «fuji»"
-    },
-    {
-      "word": "repair",
-      "reason": "услышано «peh»"
-    },
-    {
-      "word": "rug",
-      "reason": "услышано «rock»"
-    },
-    {
-      "word": "sell",
-      "reason": "услышано «so»"
-    },
-    {
-      "word": "seller",
-      "reason": "услышано «salah»"
-    },
-    {
-      "word": "shy",
-      "reason": "услышано «shine»"
-    }
-  ],
+  "imported": 37,
+  "skipped": [],
   "failedBatches": 0,
   "errors": [],
   "batches": [
     {
       "first": "abjure",
-      "method": "pauses",
-      "seconds": 23.7
+      "method": "single",
+      "seconds": 1.1
     },
     {
-      "first": "alpenglow",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "above",
+      "method": "single",
+      "seconds": 1.0
     },
     {
-      "first": "bath",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "abruptly",
+      "method": "single",
+      "seconds": 1.1
     },
     {
-      "first": "build",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "abstruse",
+      "method": "single",
+      "seconds": 1.3
     },
     {
-      "first": "clean",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "accoutrement",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "acquittal",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "all",
+      "method": "single",
+      "seconds": 0.7
+    },
+    {
+      "first": "argillaceous",
+      "method": "single",
+      "seconds": 1.4
+    },
+    {
+      "first": "arm",
+      "method": "single",
+      "seconds": 0.7
+    },
+    {
+      "first": "bag",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "baker",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "bean",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "call",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "care",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "chop",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "courier",
+      "method": "single",
+      "seconds": 1.0
+    },
+    {
+      "first": "dark",
+      "method": "single",
+      "seconds": 0.9
     },
     {
       "first": "dog",
-      "method": "pauses",
-      "seconds": 23.7
+      "method": "single",
+      "seconds": 0.8
     },
     {
-      "first": "feign",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "door",
+      "method": "single",
+      "seconds": 0.9
     },
     {
-      "first": "head",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "eleven",
+      "method": "single",
+      "seconds": 1.0
     },
     {
-      "first": "leaf",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "fence",
+      "method": "single",
+      "seconds": 1.1
     },
     {
-      "first": "nail",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "guard",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "hall",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "him",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "inchoate",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "odometer",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "opprobrium",
+      "method": "single",
+      "seconds": 1.3
+    },
+    {
+      "first": "pea",
+      "method": "single",
+      "seconds": 0.9
     },
     {
       "first": "pig",
-      "method": "pauses",
-      "seconds": 23.7
+      "method": "single",
+      "seconds": 0.8
     },
     {
-      "first": "rose",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "pit",
+      "method": "single",
+      "seconds": 0.8
     },
     {
-      "first": "vicissitude",
-      "method": "pauses",
-      "seconds": 23.7
+      "first": "reference",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "refugee",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "repair",
+      "method": "single",
+      "seconds": 1.0
+    },
+    {
+      "first": "rug",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "sell",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "seller",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "shy",
+      "method": "single",
+      "seconds": 0.9
     }
   ]
 }
