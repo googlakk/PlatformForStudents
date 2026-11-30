@@ -5,9 +5,11 @@
      «word. <break time="1s"/> word. …».
   2. Ссылки на готовые mp3 пачек записываются в scripts/audio-import/batches.json.
   3. Workflow «Import audio» запускает этот скрипт. Для каждой пачки он:
-     - распознаёт запись моделью Whisper и получает время каждого слова;
-     - сопоставляет услышанное со списком слов пачки (по буквам);
-     - режет запись в самых тихих местах между соседними словами;
+     - находит участки звука (между ними тишина);
+     - распознаёт каждый участок моделью Whisper;
+     - сопоставляет услышанное со списком слов пачки по порядку;
+     - режет запись по границам участков (внутри общего участка — в самом
+       тихом месте между словами);
      - сохраняет mp3 каждого слова и обновляет manifest.json.
   Слово, которое не удалось уверенно найти в записи, пропускается
   (его озвучит голос браузера) и попадает в отчёт report.json.
@@ -40,7 +42,6 @@ MANIFEST = OUT / "manifest.json"
 
 RATE = 44100
 FRAME = 0.01  # шаг анализа громкости, секунды
-MIN_COVERAGE = 0.7  # какая доля букв слова должна совпасть с услышанным
 
 
 def letters(text):
@@ -82,78 +83,128 @@ def loudness(samples):
     return 20 * np.log10(rms / rms.max())
 
 
-def recognise(model, audio16k, words):
-    segments, _ = model.transcribe(
-        audio16k,
-        language="en",
-        beam_size=5,
-        word_timestamps=True,
-        condition_on_previous_text=False,
-        # Без подсказки со списком слов: с ней Whisper иногда пропускает
-        # первые 30 секунд записи. VAD убирает длинные паузы и не даёт
-        # модели «досочинять» текст в тишине.
-        vad_filter=True,
-        vad_parameters={"min_silence_duration_ms": 300},
-    )
+def islands(level, quiet=-45.0, bridge=0.06, shortest=0.04):
+    """Участки звука: кадры громче quiet дБ; очень короткие паузы склеиваем
+    (тишина перед «p» в «backpack» — ещё внутри слова), щелчки убираем."""
+    loud = level > quiet
+    parts, start = [], None
+    for k, on in enumerate(loud):
+        if on and start is None:
+            start = k
+        elif not on and start is not None:
+            parts.append([start * FRAME, k * FRAME])
+            start = None
+    if start is not None:
+        parts.append([start * FRAME, len(loud) * FRAME])
+    merged = []
+    for part in parts:
+        if merged and part[0] - merged[-1][1] < bridge:
+            merged[-1][1] = part[1]
+        else:
+            merged.append(part)
+    return [p for p in merged if p[1] - p[0] >= shortest]
+
+
+def listen(model, audio16k, parts):
+    """Распознаём каждый участок звука отдельно.
+
+    Возвращает «услышанные слова» по порядку: (буквы, начало, конец, участок).
+    Если в участке ничего не распознано, он всё равно попадает в список
+    с пустым текстом — его место в последовательности тоже подсказка.
+    """
+    pad = np.zeros(8000, dtype=np.float32)
     tokens = []
-    for segment in segments:
-        for w in segment.words or []:
-            if letters(w.word):
-                tokens.append((letters(w.word), w.start, w.end))
+    for n, (start, end) in enumerate(parts):
+        clip = audio16k[int(start * 16000) : int(end * 16000)]
+        segments, _ = model.transcribe(
+            np.concatenate([pad, clip, pad]),
+            language="en",
+            beam_size=5,
+            word_timestamps=True,
+            condition_on_previous_text=False,
+            without_timestamps=False,
+        )
+        words = [w for seg in segments for w in (seg.words or []) if letters(w.word)]
+        if not words:
+            tokens.append(("", start, end, n))
+            continue
+        for w in words:
+            a = min(max(start, start + w.start - 0.5), end)
+            b = min(max(a, start + w.end - 0.5), end)
+            tokens.append((letters(w.word), a, b, n))
     return tokens
 
 
+def similarity(a, b):
+    if not a or not b:
+        return 0.0
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+
 def align(words, tokens):
-    """Для каждого слова списка — (начало, конец) в записи или None.
+    """Сопоставляем слова списка с услышанным по порядку (динамическое программирование).
 
-    Сравниваем две строки из одних букв: ожидаемую (слова списка подряд) и
-    услышанную (слова Whisper подряд). Совпавшие куски показывают, какие
-    услышанные слова относятся к какому слову списка.
+    Слово может занять 1–3 услышанных куска (длинное слово Whisper иногда
+    делит на части), кусок может оказаться лишним (вдох, «додуманные» слова),
+    слово может не найтись. Порядок слов в записи тот же, что в списке, поэтому
+    даже плохо распознанный кусок между двумя уверенно найденными словами
+    почти наверняка и есть пропущенное слово.
+    Возвращает для каждого слова (первый кусок, последний кусок, похожесть) или None.
     """
-    expected, owner = "", []
-    for i, word in enumerate(words):
-        expected += letters(word)
-        owner += [i] * len(letters(word))
-    heard, token_of = "", []
-    for t, (text, _, _) in enumerate(tokens):
-        heard += text
-        token_of += [t] * len(text)
+    m, n = len(words), len(tokens)
+    skip_token, skip_word = -0.35, -0.6
+    best = np.full((m + 1, n + 1), -1e9)
+    back = {}
+    best[0][0] = 0.0
+    for i in range(m + 1):
+        for j in range(n + 1):
+            here = best[i][j]
+            if here <= -1e9:
+                continue
+            if j < n and here + skip_token > best[i][j + 1]:
+                best[i][j + 1] = here + skip_token
+                back[(i, j + 1)] = (i, j, None)
+            if i < m and here + skip_word > best[i + 1][j]:
+                best[i + 1][j] = here + skip_word
+                back[(i + 1, j)] = (i, j, None)
+            if i < m:
+                target = letters(words[i])
+                for k in (1, 2, 3):
+                    if j + k > n:
+                        break
+                    heard = "".join(t[0] for t in tokens[j : j + k])
+                    sim = similarity(target, heard)
+                    score = here + sim - 0.3 - 0.1 * (k - 1)
+                    if score > best[i + 1][j + k]:
+                        best[i + 1][j + k] = score
+                        back[(i + 1, j + k)] = (i, j, (j, j + k - 1, sim))
+    result = [None] * m
+    i, j = m, n
+    while (i, j) != (0, 0):
+        pi, pj, match = back[(i, j)]
+        if match and pi == i - 1:
+            result[pi] = match
+        i, j = pi, pj
+    return result
 
-    hits = [[] for _ in words]  # номера совпавших услышанных букв для каждого слова
-    matcher = difflib.SequenceMatcher(None, expected, heard, autojunk=False)
-    for a, b, size in matcher.get_matching_blocks():
-        for k in range(size):
-            hits[owner[a + k]].append(b + k)
 
-    spans = []
-    for i, word in enumerate(words):
-        need = len(letters(word))
-        per_token = {}
-        for pos in hits[i]:
-            per_token[token_of[pos]] = per_token.get(token_of[pos], 0) + 1
-        # Услышанные слова, которые в основном состоят из букв этого слова.
-        chosen = [t for t, n in per_token.items() if n >= len(tokens[t][0]) / 2]
-        if not chosen and per_token:
-            chosen = [max(per_token, key=per_token.get)]
-        got = sum(per_token[t] for t in chosen)
-        size = sum(len(tokens[t][0]) for t in chosen)
-        # Мало букв слова услышано или услышано много лишнего — пропускаем.
-        if need == 0 or not chosen or got / need < MIN_COVERAGE or got / size < 0.6:
-            spans.append(None)
+def accepted(matches):
+    """Какие сопоставления оставить: похожее слово или «зажатое» между уверенными соседями."""
+    keep = {}
+    for i, match in enumerate(matches):
+        if not match:
             continue
-        spans.append((tokens[min(chosen)][1], tokens[max(chosen)][2]))
-    return spans
+        sure = match[2] >= 0.55
+        prev_ok = i > 0 and matches[i - 1] and matches[i - 1][2] >= 0.55
+        next_ok = i + 1 < len(matches) and matches[i + 1] and matches[i + 1][2] >= 0.55
+        if sure or (prev_ok and next_ok and match[1] - match[0] == 0):
+            keep[i] = match
+    return keep
 
 
-def cut_points(spans, level, total):
-    """Границы слов.
-
-    Между серединами двух соседних найденных слов ищем самое тихое место,
-    сглаживая громкость окном ~0,15 с: настоящая пауза между словами длиннее
-    короткой тишины внутри слова (например, перед «p» в «backpack»).
-    Если сосед не найден, ищем не дальше разумной длины слова.
-    """
-    smooth = np.convolve(level, np.ones(15) / 15, mode="same")
+def cut_points(keep, tokens, level, total):
+    """Границы слов: целые участки звука, а внутри общего участка — самое тихое место."""
+    smooth = np.convolve(level, np.ones(5) / 5, mode="same")
 
     def quietest(a, b):
         lo, hi = max(0, int(a / FRAME)), min(len(smooth) - 1, int(b / FRAME))
@@ -161,28 +212,31 @@ def cut_points(spans, level, total):
             return (a + b) / 2
         return (lo + int(np.argmin(smooth[lo : hi + 1]))) * FRAME
 
-    centre = {i: (s[0] + s[1]) / 2 for i, s in enumerate(spans) if s}
+    def piece_start(j):
+        t = tokens[j]
+        if j > 0 and tokens[j - 1][3] == t[3]:  # тот же участок: делим между кусками
+            return quietest(tokens[j - 1][2] - 0.05, t[1] + 0.05)
+        return island_bounds[t[3]][0]
+
+    def piece_end(j):
+        t = tokens[j]
+        if j + 1 < len(tokens) and tokens[j + 1][3] == t[3]:
+            return quietest(t[2] - 0.05, tokens[j + 1][1] + 0.05)
+        return island_bounds[t[3]][1]
+
+    island_bounds = {}
+    for _, a, b, n in tokens:
+        lo, hi = island_bounds.get(n, (a, b))
+        island_bounds[n] = (min(lo, a), max(hi, b))
+
+    raw = {i: (piece_start(first), piece_end(last)) for i, (first, last, _) in keep.items()}
+    ordered = sorted(raw.items(), key=lambda kv: kv[1][0])
     bounds = {}
-    for i, c in centre.items():
-        reach = 0.6
-        left_edge = centre[i - 1] if i - 1 in centre else max(0.0, spans[i][0] - reach)
-        right_edge = centre[i + 1] if i + 1 in centre else min(total, spans[i][1] + reach)
-        bounds[i] = (quietest(left_edge, spans[i][0]), quietest(spans[i][1], right_edge))
+    for k, (i, (a, b)) in enumerate(ordered):
+        prev_end = ordered[k - 1][1][1] if k > 0 else 0.0
+        next_start = ordered[k + 1][1][0] if k + 1 < len(ordered) else total
+        bounds[i] = (max(a - 0.08, (prev_end + a) / 2, 0.0), min(b + 0.12, (b + next_start) / 2, total))
     return bounds
-
-
-def trim(samples):
-    """Убираем тишину по краям, оставляя короткий запас."""
-    level = loudness(samples) if len(samples) > RATE * FRAME * 3 else None
-    if level is None:
-        return samples
-    loud = np.where(level > -35)[0]
-    if len(loud) == 0:
-        return samples
-    step = int(RATE * FRAME)
-    start = max(0, (loud[0] - 8) * step)
-    end = min(len(samples), (loud[-1] + 13) * step)
-    return samples[start:end]
 
 
 def plausible(word, seconds):
@@ -197,9 +251,11 @@ def import_batch(model, batch, work, index):
         source.write_bytes(response.read())
     audio = decode(source, RATE)
     total = len(audio) / RATE
-    tokens = recognise(model, decode(source, 16000), batch["words"])
-    spans = align(batch["words"], tokens)
-    bounds = cut_points(spans, loudness(audio), total)
+    level = loudness(audio)
+    parts = islands(level)
+    tokens = listen(model, decode(source, 16000), parts)
+    keep = accepted(align(batch["words"], tokens))
+    bounds = cut_points(keep, tokens, level, total)
 
     files, skipped = {}, []
     for i, word in enumerate(batch["words"]):
@@ -207,7 +263,7 @@ def import_batch(model, batch, work, index):
             skipped.append({"word": word, "reason": "не найдено в записи"})
             continue
         a, b = bounds[i]
-        piece = trim(audio[int(a * RATE) : int(b * RATE)])
+        piece = audio[int(a * RATE) : int(b * RATE)]
         seconds = len(piece) / RATE
         if not plausible(word, seconds):
             skipped.append({"word": word, "reason": f"странная длина {seconds:.2f} с"})
@@ -228,7 +284,7 @@ def main():
             old.unlink()
         manifest["files"] = {}
 
-    model = WhisperModel("small.en", device="cpu", compute_type="int8")
+    model = WhisperModel("base.en", device="cpu", compute_type="int8")
     imported, skipped, failed, errors, batches_info = [], [], [], [], []
     with tempfile.TemporaryDirectory() as tmp:
         for index, batch in enumerate(config["batches"]):
