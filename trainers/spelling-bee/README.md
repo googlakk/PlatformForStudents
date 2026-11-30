@@ -22,23 +22,22 @@
 
 ## Озвучка
 
-1. **Готовые mp3 (основной вариант).** Британский голос ElevenLabs (Alice).
-   Файлы лежат в `public/audio/spelling-bee/`, список — в `manifest.json`.
+1. **Готовые mp3 (основной вариант).** Спокойный мужской британский голос
+   ElevenLabs. Файлы лежат в `public/audio/spelling-bee/`, список — в `manifest.json`.
 2. **Голос браузера (запасной).** Если для слова нет mp3, слово произносит
    браузер голосом en-GB. Лучше всего — Microsoft Edge (голоса Sonia, Ryan)
    или Chrome (Google UK English).
 
-### Как сгенерировать mp3
+### Как появляются mp3
 
-Ключ ElevenLabs никогда не пишем в код и в чат — только в секреты GitHub.
+Ключ API не нужен: слова озвучиваются через коннектор ElevenLabs в Claude.
 
-1. Settings → Secrets and variables → Actions → **New repository secret**,
-   имя `ELEVENLABS_API_KEY`, значение — ключ из elevenlabs.io → API Keys.
-2. Actions → **Generate audio** → Run workflow → выбрать ветку.
-3. Workflow озвучит недостающие слова и сам закоммитит mp3 в эту ветку.
-
-Скрипт озвучивает только новые слова, поэтому после правки списков его
-достаточно запустить ещё раз. Локально: `ELEVENLABS_API_KEY=... node scripts/generate-audio.mjs`.
+1. Слова озвучиваются пачками по ~100 штук с паузой между словами.
+2. Ссылки на пачки записываются в `scripts/audio-import/batches.json`
+   (формат: `{ "voice", "model", "batches": [{ "url", "words": [...] }] }`).
+3. После пуша этого файла workflow **Import audio** скачивает пачки,
+   режет их по паузам на отдельные слова (`scripts/import-audio.mjs`, ffmpeg)
+   и сам коммитит mp3 в ветку. Неудачные пачки остаются в `batches.json`.
 
 ## Файлы
 
