@@ -12,15 +12,27 @@ ElevenLabs иногда «додумывает» контекст к одино�
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 from faster_whisper import WhisperModel
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO = ROOT / "public/audio/spelling-bee"
 MANIFEST = AUDIO / "manifest.json"
 REPORT = ROOT / "scripts/audio-import/check-report.json"
+
+
+def load(path):
+    """mp3 → 16 кГц моно float32 через ffmpeg (без лишних библиотек)."""
+    raw = subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+        check=True,
+        capture_output=True,
+    ).stdout
+    return np.frombuffer(raw, dtype=np.float32)
 
 
 def words(text):
@@ -43,7 +55,7 @@ def main():
         if not file:
             continue
         segments, _ = model.transcribe(
-            str(AUDIO / file),
+            load(AUDIO / file),
             language="en",
             beam_size=1,
             condition_on_previous_text=False,
