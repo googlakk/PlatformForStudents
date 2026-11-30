@@ -25,6 +25,13 @@ jobs:
           node-version-file: .nvmrc
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: node scripts/import-audio.mjs
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Check audio for extra words (Whisper)
+        run: |
+          pip install -q faster-whisper
+          python scripts/check-audio.py
       - name: Commit audio
         run: |
           git config user.name "github-actions[bot]"

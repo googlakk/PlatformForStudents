@@ -18,7 +18,7 @@ import { promisify } from 'node:util';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { wordToFileName } from '../src/shared/audio.js';
-import { speechSegments } from './audio-segments.js';
+import { parseSilences, splitByLongestGaps, isSuspiciousLength } from './audio-segments.js';
 
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
@@ -45,7 +45,7 @@ async function detect(file, minSilence) {
     '-i',
     file,
     '-af',
-    `silencedetect=noise=-45dB:d=${minSilence}`,
+    `silencedetect=noise=-40dB:d=${minSilence}`,
     '-f',
     'null',
     '-',
@@ -60,29 +60,32 @@ async function importBatch(batch, workDir, index) {
   await writeFile(source, Buffer.from(await response.arrayBuffer()));
 
   const total = await duration(source);
-  // Пробуем несколько порогов паузы: внутри слова пауз длиннее 0.5 с не бывает.
-  let segments = [];
-  for (const minSilence of [0.7, 0.6, 0.8, 0.5, 0.9]) {
-    segments = speechSegments(await detect(source, minSilence), total);
-    if (segments.length === batch.words.length) break;
-  }
-  if (segments.length !== batch.words.length) {
-    throw new Error(`нашлось ${segments.length} слов вместо ${batch.words.length}`);
+  const silences = parseSilences(await detect(source, 0.12), total);
+  const segments = splitByLongestGaps(silences, total, batch.words.length);
+  if (!segments) {
+    throw new Error(`пауз меньше, чем слов (${silences.length} на ${batch.words.length})`);
   }
 
   const files = {};
   for (const [i, word] of batch.words.entries()) {
     const { start, end } = segments[i];
+    // Запас по краям, но не больше половины паузы до соседнего слова.
+    const before = Math.min(0.1, (start - (segments[i - 1]?.end ?? 0)) / 2);
+    const after = Math.min(0.15, ((segments[i + 1]?.start ?? total) - end) / 2);
     const file = wordToFileName(word);
+    if (isSuspiciousLength(word, end - start)) {
+      suspicious.push({ word, seconds: Number((end - start).toFixed(2)) });
+      continue; // такое слово озвучит браузер, а в отчёте оно будет видно
+    }
     await run('ffmpeg', [
       '-hide_banner',
       '-loglevel',
       'error',
       '-y',
       '-ss',
-      String(Math.max(0, start - 0.1)),
+      String(Math.max(0, start - before)),
       '-to',
-      String(Math.min(total, end + 0.15)),
+      String(Math.min(total, end + after)),
       '-i',
       source,
       '-ac',
@@ -108,12 +111,15 @@ try {
 }
 
 const workDir = await mkdtemp(join(tmpdir(), 'audio-'));
+const suspicious = [];
+const imported = [];
 let ok = 0;
 const failed = [];
 for (const [index, batch] of config.batches.entries()) {
   try {
     const files = await importBatch(batch, workDir, index);
     Object.assign(manifest.files, files);
+    imported.push(...Object.keys(files));
     ok += Object.keys(files).length;
     console.log(`✓ пачка ${index + 1}: ${batch.words.length} слов`);
   } catch (error) {
