@@ -3,6 +3,7 @@
 import { speak, isSpeechSupported, loadVoices, rankVoices } from '../../src/shared/speech.js';
 import { createAudioLibrary } from '../../src/shared/audio.js';
 import { levels } from './words/levels.js';
+import { loadProgress, saveProgress, markDay, markLearned } from '../../src/shared/progress.js';
 import {
   collectWords,
   createRound,
@@ -121,12 +122,12 @@ function renderLevels() {
   for (const level of levels) {
     const total = collectWords(level).length;
     const label = document.createElement('label');
-    label.className = 'tile';
+    label.className = `level level--${level.id}`;
     label.innerHTML = `
       <input type="radio" name="level" value="${level.id}" />
-      <span class="tile__icon" aria-hidden="true">${level.icon}</span>
-      <strong>${level.title}</strong>
-      <span class="muted">${total} слов</span>
+      <span class="level__badge" aria-hidden="true">${level.badge}</span>
+      <strong class="level__title">${level.title}</strong>
+      <span class="level__count">${total} слов</span>
     `;
     label.querySelector('input').checked = level.id === settings.level;
     group.append(label);
@@ -157,18 +158,48 @@ function renderRounds() {
     input.value = round.id;
     input.checked = chosen.includes(round.id);
     const text = document.createElement('span');
-    text.textContent = `${round.title} · ${round.words.length}`;
-    label.append(input, text);
+    text.textContent = round.title;
+    const count = document.createElement('em');
+    count.textContent = String(round.words.length);
+    label.append(input, text, count);
     group.append(label);
   }
   updateRoundSummary();
 }
 
-function updateRoundSummary() {
-  const count = collectWords(selectedLevel(), selectedRoundIds()).length;
-  $('#round-summary').textContent = `Выбрано слов: ${count}`;
-  $('#word-count').max = String(count);
+/** «1 слово», «3 слова», «20 слов». */
+function wordsLabel(n) {
+  const last = n % 10;
+  const lastTwo = n % 100;
+  if (last === 1 && lastTwo !== 11) return `${n} слово`;
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return `${n} слова`;
+  return `${n} слов`;
 }
+
+function updateRoundSummary() {
+  const level = selectedLevel();
+  const roundIds = selectedRoundIds();
+  const available = collectWords(level, roundIds).length;
+  const inRound =
+    settings.mode === 'list' || settings.all ? available : Math.min(settings.count, available);
+  const rounds =
+    roundIds.length === level.rounds.length ? 'все раунды' : wordsRounds(roundIds.length);
+  $('#summary-caption').textContent = settings.mode === 'list' ? 'В списке' : 'В раунде';
+  $('#summary-count').textContent = wordsLabel(inRound);
+  $('#round-summary').textContent = `из ${available} · ${level.title} · ${rounds}`;
+  $('#word-count').max = String(available);
+}
+
+function wordsRounds(n) {
+  if (n === 1) return '1 раунд';
+  return n >= 2 && n <= 4 ? `${n} раунда` : `${n} раундов`;
+}
+
+const modeHints = {
+  training: 'Слушаешь слово и печатаешь его. Ошибки подсветятся по буквам.',
+  olympiad: 'Ученик говорит слово по буквам, жюри отмечает ответ. Слово видит только жюри.',
+  list: 'Все слова раунда с переводом и произношением — чтобы учить.',
+};
 
 function renderSetup() {
   document.querySelector(`input[name="mode"][value="${settings.mode}"]`).checked = true;
@@ -181,9 +212,27 @@ function renderSetup() {
 }
 
 function updateModeOptions() {
+  document.body.dataset.level = settings.level;
   $('#round-options').hidden = settings.mode === 'list';
   $('#word-count').disabled = settings.all;
-  $('#start-button').textContent = settings.mode === 'list' ? 'Открыть список' : 'Начать';
+  for (const button of document.querySelectorAll('[data-step]')) button.disabled = settings.all;
+  $('#mode-hint').textContent = modeHints[settings.mode];
+  $('#start-button').textContent = {
+    training: 'Начать тренировку',
+    olympiad: 'Начать олимпиаду',
+    list: 'Открыть список',
+  }[settings.mode];
+  updateRoundSummary();
+}
+
+for (const button of document.querySelectorAll('[data-step]')) {
+  button.addEventListener('click', () => {
+    const max = Number($('#word-count').max) || Infinity;
+    settings.count = Math.min(max, Math.max(1, settings.count + Number(button.dataset.step)));
+    $('#word-count').value = String(settings.count);
+    updateRoundSummary();
+    saveSettings();
+  });
 }
 
 screens.setup.addEventListener('change', (event) => {
@@ -226,6 +275,9 @@ function showScreen(name) {
   for (const [key, element] of Object.entries(screens)) {
     element.hidden = key !== name;
   }
+  // Во время тренировки и олимпиады страница становится тёмной «сценой».
+  document.body.classList.toggle('is-playing', name === 'training' || name === 'olympiad');
+  window.scrollTo(0, 0);
 }
 
 for (const button of document.querySelectorAll('[data-action="stop"]')) {
@@ -244,8 +296,35 @@ function startRound(words, options) {
   lastRoundWords = words;
   lastRoundOptions = options;
   round = createRound(words, options);
+  progress = markDay(loadProgress());
+  saveProgress(progress);
+  const level = selectedLevel();
+  for (const pill of document.querySelectorAll('[data-level-pill]')) {
+    pill.textContent = `${level.title} · ${settings.mode === 'training' ? 'Тренировка' : 'Олимпиада'}`;
+  }
   showScreen(settings.mode);
   showWord();
+}
+
+// ---------- Прогресс ученика (хранится в браузере) ----------
+let progress = loadProgress();
+
+/** Запоминает слово, написанное без ошибки. */
+function rememberCorrect(word) {
+  const level = selectedLevel();
+  markLearned(
+    progress,
+    { id: level.id, title: level.title, total: collectWords(level).length },
+    word,
+  );
+  saveProgress(progress);
+}
+
+/** Сколько ответов подряд верны (с конца раунда). */
+function combo() {
+  let count = 0;
+  for (let i = round.results.length - 1; i >= 0 && round.results[i].correct; i -= 1) count += 1;
+  return count;
 }
 
 /** Полоска прогресса показывает, сколько слов уже отвечено. */
@@ -257,8 +336,13 @@ function updateProgressBar() {
 function updateProgress() {
   const total = round.words.length;
   const index = Math.min(round.index + 1, total);
-  screens[settings.mode].querySelector('[data-progress]').textContent =
-    `Слово ${index} из ${total}`;
+  screens[settings.mode].querySelector('[data-progress]').textContent = `${index} / ${total}`;
+  const fire = screens[settings.mode].querySelector('[data-combo]');
+  if (fire) {
+    const streakNow = combo();
+    fire.hidden = streakNow < 2;
+    fire.textContent = `🔥 ${streakNow} подряд`;
+  }
   updateProgressBar();
 }
 
@@ -277,6 +361,8 @@ function showWord() {
     $('#feedback').hidden = true;
     $('#next-button').hidden = true;
     $('#hint').hidden = true;
+    $('#hint-button').hidden = false;
+    screens.training.querySelector('.stage__tools').hidden = false;
     $('#hint').textContent = entry.translation || 'Перевода нет';
     $('#answer-input').focus();
     sayText(entry.word);
@@ -315,26 +401,38 @@ $('#answer-form').addEventListener('submit', (event) => {
   const { word, translation } = currentWord(round);
   const correct = isCorrect(answer, word);
   recordResult(round, correct, answer.trim());
-  updateProgressBar();
+  if (correct) rememberCorrect(word);
+  updateProgress();
+  // Счётчик слов показывает уже следующее слово — оставим текущее до «Дальше».
+  screens.training.querySelector('[data-progress]').textContent =
+    `${round.results.length} / ${round.words.length}`;
 
   $('#answer-input').disabled = true;
   $('#answer-form').hidden = true;
+  $('#hint').hidden = true;
+  screens.training.querySelector('.stage__tools').hidden = true;
   const feedback = $('#feedback');
   feedback.hidden = false;
   feedback.innerHTML = '';
-  if (correct) {
-    feedback.className = 'feedback feedback--ok';
-    feedback.append(`✓ Верно! `, strong(word));
-  } else {
-    feedback.className = 'feedback feedback--error';
-    feedback.append(`✗ Ты написал «${answer.trim()}». Правильно: `, renderLetters(answer, word));
-  }
+  feedback.className = correct ? 'feedback feedback--ok' : 'feedback feedback--error';
+  feedback.append(renderLetters(answer, word));
+
+  const verdictCard = document.createElement('div');
+  verdictCard.className = 'verdict';
+  const icon = document.createElement('span');
+  icon.className = 'verdict__icon';
+  icon.textContent = correct ? '✓' : '✕';
+  const text = document.createElement('div');
+  const caption = document.createElement('small');
+  caption.textContent = correct ? 'Верно!' : `Ты написал «${answer.trim()}». Правильно пишется`;
+  text.append(caption, strong(word));
   if (translation) {
-    const note = document.createElement('p');
-    note.className = 'muted';
+    const note = document.createElement('small');
     note.textContent = translation;
-    feedback.append(note);
+    text.append(note);
   }
+  verdictCard.append(icon, text);
+  feedback.append(verdictCard);
   $('#next-button').hidden = false;
   $('#next-button').focus();
 });
@@ -349,21 +447,29 @@ function strong(text) {
 
 /** Слово, в котором ошибочные буквы подсвечены. */
 function renderLetters(answer, word) {
-  const span = document.createElement('span');
-  span.className = 'letters';
+  const row = document.createElement('div');
+  row.className = 'letters';
+  row.setAttribute('aria-hidden', 'true');
+  if (word.length > 12) row.classList.add('letters--long');
   for (const { letter, ok } of compareLetters(answer, word)) {
-    const letterSpan = document.createElement('span');
-    letterSpan.textContent = letter;
-    if (!ok) letterSpan.className = 'letter--wrong';
-    span.append(letterSpan);
+    const tile = document.createElement('span');
+    if (letter === ' ') {
+      tile.className = 'letter letter--space';
+    } else {
+      tile.className = ok ? 'letter letter--ok' : 'letter letter--wrong';
+      tile.textContent = letter;
+    }
+    row.append(tile);
   }
-  return span;
+  return row;
 }
 
 // ---------- Режим олимпиады ----------
 function verdict(correct) {
-  if (!currentWord(round)) return;
+  const entry = currentWord(round);
+  if (!entry) return;
   recordResult(round, correct);
+  if (correct) rememberCorrect(entry.word);
   showWord();
 }
 
@@ -457,6 +563,7 @@ function showResult() {
   const { correct, total, percent, mistakes } = summary(round);
   showScreen('result');
   $('#result-score').textContent = `${correct} из ${total}`;
+  $('#result-meter').style.width = `${percent}%`;
   $('#result-percent').textContent = total > 0 ? `${percent}% верных ответов` : '';
 
   const block = $('#result-mistakes');

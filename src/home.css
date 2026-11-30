@@ -1,25 +1,363 @@
-.trainer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
-  margin-top: 24px;
+/* Главная страница. Общие стили — в src/shared/styles.css. */
+
+/* ---------- Тёмная шапка ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-950);
+  color: #ffffff;
+  padding-bottom: 120px;
 }
 
-.trainer-card {
-  display: block;
-  color: inherit;
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
+}
+
+.hero__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -60px;
+  top: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(52 97 255 / 55%), transparent 65%);
+}
+
+.hero .topbar__inner,
+.hero__body {
+  position: relative;
+}
+
+.hero__body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.eyebrow b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero__title {
+  margin: 20px 0 14px;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hero__lead {
+  max-width: 520px;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* ---------- Серия занятий ---------- */
+.streak {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  backdrop-filter: blur(10px);
+}
+
+.streak__title {
+  margin: 0 0 12px;
+  font-family: var(--font-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.streak__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+}
+
+.streak__value small {
+  margin-left: 4px;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.streak__week {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.streak__day {
+  flex: 1;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 8%);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.streak__day.is-done {
+  background: var(--gold);
+  color: var(--gold-ink);
+  opacity: 1;
+}
+
+.streak__day[aria-current='date'] {
+  outline: 2px solid rgb(255 255 255 / 50%);
+  outline-offset: 2px;
+}
+
+/* ---------- Карточки ---------- */
+.home {
+  position: relative;
+  margin-top: -96px;
+  padding-top: 0;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 20px;
+}
+
+.trainer {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 300px;
+  padding: 28px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
   text-decoration: none;
   transition: transform 0.15s ease;
 }
 
-.trainer-card:hover {
-  transform: translateY(-2px);
+a.trainer:hover {
+  transform: translateY(-3px);
 }
 
-.trainer-card__icon {
-  font-size: 2.5rem;
+.trainer--featured {
+  border: none;
+  background: linear-gradient(150deg, #ffd15c, #ffb020);
+  color: #3a2600;
+  box-shadow: 0 20px 50px rgb(245 167 0 / 35%);
 }
 
-.trainer-card__title {
-  margin: 8px 0 4px;
+.trainer__comb {
+  position: absolute;
+  right: -30px;
+  bottom: -40px;
+  width: 300px;
+  opacity: 0.2;
+}
+
+.trainer__tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgb(58 38 0 / 10%);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.trainer__title {
+  margin: 18px 0 10px;
+  font-size: 1.25rem;
+}
+
+.trainer--featured .trainer__title {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+}
+
+.trainer__text {
+  max-width: 380px;
+  margin: 0;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.trainer__facts {
+  display: flex;
+  gap: 26px;
+  margin: 22px 0 0;
+}
+
+.trainer__facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.trainer__facts dt {
+  opacity: 0.8;
+}
+
+.trainer__facts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.trainer__go {
+  position: relative;
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+.trainer--soon {
+  justify-content: flex-end;
+  background: transparent;
+  border: 2px dashed var(--line);
+  color: var(--ink-2);
+}
+
+.trainer--soon .trainer__title {
+  color: var(--ink);
+}
+
+.trainer__icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: auto;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  font-size: 1.6rem;
+}
+
+/* ---------- Мой прогресс ---------- */
+.progress-card {
+  border-radius: 26px;
+  padding: 28px;
+  scroll-margin-top: 24px;
+}
+
+.progress-card__title {
+  margin: 0 0 18px;
+  font-size: 1.1rem;
+}
+
+.level-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.level-row__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--level);
+}
+
+.level-row__name {
+  width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.level-row__track {
+  flex: 1;
+  height: 8px;
+  border-radius: 9px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.level-row__fill {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--level);
+}
+
+.level-row__value {
+  width: 40px;
+  font-style: normal;
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink-2);
+}
+
+.level-row--kids {
+  --level: var(--kids);
+}
+
+.level-row--junior {
+  --level: var(--junior);
+}
+
+.level-row--senior {
+  --level: var(--senior);
+}
+
+.level-row--champion {
+  --level: var(--champion);
+}
+
+/* ---------- Узкие экраны ---------- */
+@media (width <= 960px) {
+  .hero__body,
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer {
+    min-height: 0;
+  }
+
+  .trainer--featured {
+    min-height: 300px;
+  }
 }

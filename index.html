@@ -3,15 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Платформа тренажёров</title>
+    <meta name="description" content="Тренажёры Intellect Pro School для учеников." />
+    <meta name="theme-color" content="#070e2b" />
+    <title>Тренажёры · Intellect Pro School</title>
     <link rel="stylesheet" href="./src/shared/styles.css" />
     <link rel="stylesheet" href="./src/home.css" />
   </head>
   <body>
-    <main class="container">
-      <h1>Платформа тренажёров</h1>
-      <p class="muted">Выбери тренажёр и начинай заниматься.</p>
-      <div id="trainer-list" class="trainer-grid"></div>
+    <header class="hero">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="topbar__inner">
+        <a class="brand" href="./">
+          <span class="brand__mark">IP</span>
+          <span>INTELLECT PRO<small>Тренажёры</small></span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="./" aria-current="page">Тренажёры</a>
+          <a href="#progress">Мой прогресс</a>
+        </nav>
+      </div>
+
+      <div class="hero__body">
+        <div>
+          <span class="eyebrow"><b aria-hidden="true"></b> Школа нового поколения</span>
+          <h1 class="hero__title">Тренируйся<br />как <em>чемпион</em></h1>
+          <p class="hero__lead">
+            Тренажёры Intellect Pro School: олимпиадные слова, британское произношение и честный
+            счёт.
+          </p>
+        </div>
+        <aside class="streak" aria-labelledby="streak-title">
+          <h2 id="streak-title" class="streak__title">Серия занятий</h2>
+          <p class="streak__value">
+            <span id="streak-count">0</span> <small id="streak-unit">дней подряд</small>
+          </p>
+          <ol id="streak-week" class="streak__week"></ol>
+        </aside>
+      </div>
+    </header>
+
+    <main class="container home">
+      <h2 class="visually-hidden">Тренажёры</h2>
+      <div id="trainer-list" class="home-grid"></div>
     </main>
     <script type="module" src="./src/main.js"></script>
   </body>

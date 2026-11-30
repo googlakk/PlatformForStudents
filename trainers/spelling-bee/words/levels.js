@@ -9,12 +9,15 @@ import junior from './junior.json';
 import senior from './senior.json';
 import champion from './champion.json';
 
-/** Подписи и цвета уровней для экрана выбора. */
+/**
+ * Подписи уровней для экрана выбора.
+ * badge — буква на значке уровня. Цвет уровня задан в src/shared/styles.css (--kids, --junior…).
+ */
 const meta = {
-  kids: { icon: '🐣', subtitle: 'Для младших школьников' },
-  junior: { icon: '🐝', subtitle: 'Средний уровень' },
-  senior: { icon: '🦉', subtitle: 'Старшие школьники' },
-  champion: { icon: '🏆', subtitle: 'Абсолютный чемпион' },
+  kids: { badge: 'K', icon: '🐣', subtitle: 'Для младших школьников' },
+  junior: { badge: 'J', icon: '🐝', subtitle: 'Средний уровень' },
+  senior: { badge: 'S', icon: '🦉', subtitle: 'Старшие школьники' },
+  champion: { badge: '★', icon: '🏆', subtitle: 'Абсолютный чемпион' },
 };
 
 export const levels = [kids, junior, senior, champion].map((level) => ({
