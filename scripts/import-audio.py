@@ -171,18 +171,45 @@ def cut_points(spans, level, total):
     return bounds
 
 
-def trim(samples):
-    """Убираем тишину по краям, оставляя короткий запас."""
-    level = loudness(samples) if len(samples) > RATE * FRAME * 3 else None
-    if level is None:
-        return samples
-    loud = np.where(level > -35)[0]
-    if len(loud) == 0:
-        return samples
-    step = int(RATE * FRAME)
-    start = max(0, (loud[0] - 8) * step)
-    end = min(len(samples), (loud[-1] + 13) * step)
-    return samples[start:end]
+def refine(a, b, span, level):
+    """Уточняем границы куска по громкости всей пачки.
+
+    1. Если граница режет звук (слово начинается раньше, чем думал Whisper),
+       сдвигаем её наружу до ближайшей тишины, но не дальше 0,35 с.
+    2. Если внутри куска есть пауза длиннее 0,2 с, в нём два слова
+       (обычно хвост соседнего). Оставляем ту часть, что совпадает со временем
+       нашего слова по Whisper.
+    """
+    smooth = np.convolve(level, np.ones(5) / 5, mode="same")
+    quiet = smooth < -38
+    last = len(quiet) - 1
+    lo, hi = max(0, int(a / FRAME)), min(last, int(b / FRAME))
+    limit = max(0, lo - 35)
+    while lo > limit and not quiet[lo]:
+        lo -= 1
+    limit = min(last, hi + 35)
+    while hi < limit and not quiet[hi]:
+        hi += 1
+
+    parts = []
+    for k in range(lo, hi + 1):
+        if quiet[k]:
+            continue
+        if parts and k - parts[-1][1] <= 20:
+            parts[-1][1] = k
+        else:
+            parts.append([k, k])
+    if not parts:
+        return None
+    s0, s1 = span[0] / FRAME, span[1] / FRAME
+
+    def overlap(part):
+        return min(part[1], s1) - max(part[0], s0)
+
+    best = max(parts, key=lambda p: (overlap(p), -abs((p[0] + p[1]) / 2 - (s0 + s1) / 2)))
+    start = max(lo, best[0] - 10) * FRAME
+    end = min(hi, best[1] + 12) * FRAME
+    return start, end
 
 
 def plausible(word, seconds):
@@ -199,15 +226,20 @@ def import_batch(model, batch, work, index):
     total = len(audio) / RATE
     tokens = recognise(model, decode(source, 16000), batch["words"])
     spans = align(batch["words"], tokens)
-    bounds = cut_points(spans, loudness(audio), total)
+    level = loudness(audio)
+    bounds = cut_points(spans, level, total)
 
     files, skipped = {}, []
     for i, word in enumerate(batch["words"]):
         if i not in bounds:
             skipped.append({"word": word, "reason": "не найдено в записи"})
             continue
-        a, b = bounds[i]
-        piece = trim(audio[int(a * RATE) : int(b * RATE)])
+        refined = refine(*bounds[i], spans[i], level)
+        if refined is None:
+            skipped.append({"word": word, "reason": "тишина вместо слова"})
+            continue
+        a, b = refined
+        piece = audio[int(a * RATE) : int(b * RATE)]
         seconds = len(piece) / RATE
         if not plausible(word, seconds):
             skipped.append({"word": word, "reason": f"странная длина {seconds:.2f} с"})
