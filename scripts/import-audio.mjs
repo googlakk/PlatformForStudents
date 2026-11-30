@@ -131,6 +131,7 @@ const suspicious = [];
 const imported = [];
 let ok = 0;
 const failed = [];
+const errors = [];
 for (const [index, batch] of config.batches.entries()) {
   try {
     const files = await importBatch(batch, workDir, index);
@@ -140,6 +141,7 @@ for (const [index, batch] of config.batches.entries()) {
     console.log(`✓ пачка ${index + 1}: ${batch.words.length} слов`);
   } catch (error) {
     failed.push(batch);
+    errors.push({ first: batch.words[0], error: error.message });
     console.warn(`✗ пачка ${index + 1} (${batch.words[0]}…): ${error.message}`);
   }
 }
@@ -156,7 +158,7 @@ config.batches = failed;
 await writeFile(batchesPath, JSON.stringify(config, null, 2) + '\n');
 await writeFile(
   join(root, 'scripts/audio-import/report.json'),
-  JSON.stringify({ imported, suspicious, failedBatches: failed.length }, null, 2) + '\n',
+  JSON.stringify({ imported, suspicious, failedBatches: failed.length, errors }, null, 2) + '\n',
 );
 if (suspicious.length > 0) console.warn('Подозрительные слова:', suspicious);
 console.log(
