@@ -89,8 +89,11 @@ def recognise(model, audio16k, words):
         beam_size=5,
         word_timestamps=True,
         condition_on_previous_text=False,
-        vad_filter=False,
-        initial_prompt=", ".join(words[:40]),
+        # Без подсказки со списком слов: с ней Whisper иногда пропускает
+        # первые 30 секунд записи. VAD убирает длинные паузы и не даёт
+        # модели «досочинять» текст в тишине.
+        vad_filter=True,
+        vad_parameters={"min_silence_duration_ms": 300},
     )
     tokens = []
     for segment in segments:
