@@ -143,21 +143,28 @@ def align(words, tokens):
 
 
 def cut_points(spans, level, total):
-    """Границы между словами — самый тихий кадр между концом одного и началом следующего."""
+    """Границы слов.
+
+    Между серединами двух соседних найденных слов ищем самое тихое место,
+    сглаживая громкость окном ~0,15 с: настоящая пауза между словами длиннее
+    короткой тишины внутри слова (например, перед «p» в «backpack»).
+    Если сосед не найден, ищем не дальше разумной длины слова.
+    """
+    smooth = np.convolve(level, np.ones(15) / 15, mode="same")
+
     def quietest(a, b):
-        lo, hi = max(0, int(a / FRAME)), min(len(level) - 1, int(b / FRAME))
+        lo, hi = max(0, int(a / FRAME)), min(len(smooth) - 1, int(b / FRAME))
         if hi <= lo:
             return (a + b) / 2
-        return (lo + int(np.argmin(level[lo : hi + 1]))) * FRAME
+        return (lo + int(np.argmin(smooth[lo : hi + 1]))) * FRAME
 
-    known = [(i, s) for i, s in enumerate(spans) if s]
+    centre = {i: (s[0] + s[1]) / 2 for i, s in enumerate(spans) if s}
     bounds = {}
-    for k, (i, (start, end)) in enumerate(known):
-        prev_end = known[k - 1][1][1] if k > 0 else 0.0
-        next_start = known[k + 1][1][0] if k + 1 < len(known) else total
-        left = quietest(max(min(prev_end, start - 0.05), start - 0.6), start + 0.05)
-        right = quietest(end - 0.05, min(max(next_start, end + 0.05), end + 0.6))
-        bounds[i] = (max(0.0, left), min(total, right))
+    for i, c in centre.items():
+        reach = 0.6
+        left_edge = centre[i - 1] if i - 1 in centre else max(0.0, spans[i][0] - reach)
+        right_edge = centre[i + 1] if i + 1 in centre else min(total, spans[i][1] + reach)
+        bounds[i] = (quietest(left_edge, spans[i][0]), quietest(spans[i][1], right_edge))
     return bounds
 
 
@@ -205,7 +212,8 @@ def import_batch(model, batch, work, index):
         encode(piece, OUT / file_name(word))
         files[word.lower()] = file_name(word)
     print(f"✓ пачка {index + 1} ({batch['words'][0]}…): {len(files)} из {len(batch['words'])}")
-    return files, skipped
+    heard = " ".join(t[0] for t in tokens)
+    return files, skipped, {"first": batch["words"][0], "heard": heard[:300], "seconds": round(total, 1)}
 
 
 def main():
@@ -218,11 +226,12 @@ def main():
         manifest["files"] = {}
 
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    imported, skipped, failed, errors = [], [], [], []
+    imported, skipped, failed, errors, batches_info = [], [], [], [], []
     with tempfile.TemporaryDirectory() as tmp:
         for index, batch in enumerate(config["batches"]):
             try:
-                files, missed = import_batch(model, batch, Path(tmp), index)
+                files, missed, info = import_batch(model, batch, Path(tmp), index)
+                batches_info.append(info)
             except Exception as error:  # noqa: BLE001 — пачку покажем в отчёте
                 failed.append(batch)
                 errors.append({"first": batch["words"][0], "error": str(error)})
@@ -243,7 +252,7 @@ def main():
     BATCHES.write_text(json.dumps(config, indent=2, ensure_ascii=False) + "\n")
     REPORT.write_text(
         json.dumps(
-            {"imported": len(imported), "skipped": skipped, "failedBatches": len(failed), "errors": errors},
+            {"imported": len(imported), "skipped": skipped, "failedBatches": len(failed), "errors": errors, "batches": batches_info},
             indent=2,
             ensure_ascii=False,
         )
