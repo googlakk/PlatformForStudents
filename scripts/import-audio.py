@@ -181,7 +181,7 @@ def refine(a, b, span, level):
        нашего слова по Whisper.
     """
     smooth = np.convolve(level, np.ones(5) / 5, mode="same")
-    quiet = smooth < -38
+    quiet = smooth < -45
     last = len(quiet) - 1
     lo, hi = max(0, int(a / FRAME)), min(last, int(b / FRAME))
     limit = max(0, lo - 35)
@@ -207,8 +207,8 @@ def refine(a, b, span, level):
         return min(part[1], s1) - max(part[0], s0)
 
     best = max(parts, key=lambda p: (overlap(p), -abs((p[0] + p[1]) / 2 - (s0 + s1) / 2)))
-    start = max(lo, best[0] - 10) * FRAME
-    end = min(hi, best[1] + 12) * FRAME
+    start = max(lo, best[0] - 15) * FRAME
+    end = min(hi, best[1] + 18) * FRAME
     return start, end
 
 
