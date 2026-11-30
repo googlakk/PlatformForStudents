@@ -1,11 +1,23 @@
-// Уровни сложности и их списки слов.
-// Чтобы добавить уровень: создай JSON-файл со списком слов и допиши его сюда.
-import easy from './easy.json';
-import medium from './medium.json';
-import hard from './hard.json';
+// Уровни олимпиады Spelling Bee 2026–27 и их списки слов.
+//
+// Каждый JSON-файл — один уровень:
+//   { id, title, rounds: [ { id, title, words: [ { word, translation } ] } ] }
+//
+// Чтобы добавить уровень: создай JSON-файл в том же формате и допиши его сюда.
+import kids from './kids.json';
+import junior from './junior.json';
+import senior from './senior.json';
+import champion from './champion.json';
 
-export const levels = [
-  { id: 'easy', title: 'Лёгкий', words: easy },
-  { id: 'medium', title: 'Средний', words: medium },
-  { id: 'hard', title: 'Сложный', words: hard },
-];
+/** Подписи и цвета уровней для экрана выбора. */
+const meta = {
+  kids: { icon: '🐣', subtitle: 'Для младших школьников' },
+  junior: { icon: '🐝', subtitle: 'Средний уровень' },
+  senior: { icon: '🦉', subtitle: 'Старшие школьники' },
+  champion: { icon: '🏆', subtitle: 'Абсолютный чемпион' },
+};
+
+export const levels = [kids, junior, senior, champion].map((level) => ({
+  ...level,
+  ...meta[level.id],
+}));

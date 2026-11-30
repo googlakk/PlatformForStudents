@@ -1,0 +1,1198 @@
+{
+  "id": "champion",
+  "title": "Absolute Champion",
+  "rounds": [
+    {
+      "id": "absolute-champion",
+      "title": "Absolute champion",
+      "words": [
+        {
+          "word": "abjuration",
+          "translation": "отказ, отречение"
+        },
+        {
+          "word": "afflatus",
+          "translation": "вдохновение"
+        },
+        {
+          "word": "abscond",
+          "translation": "скрываться, убегать"
+        },
+        {
+          "word": "abstruse",
+          "translation": "трудный для понимания"
+        },
+        {
+          "word": "accoutrement",
+          "translation": "снаряжение, принадлежности"
+        },
+        {
+          "word": "acumen",
+          "translation": "проницательность"
+        },
+        {
+          "word": "adulation",
+          "translation": "лесть, преклонение"
+        },
+        {
+          "word": "aggrandize",
+          "translation": "увеличивать, возвеличивать"
+        },
+        {
+          "word": "alacrity",
+          "translation": "готовность, рвение"
+        },
+        {
+          "word": "amalgamate",
+          "translation": "объединять"
+        },
+        {
+          "word": "ambrosial",
+          "translation": "божественный, восхитительный"
+        },
+        {
+          "word": "anachronism",
+          "translation": "анахронизм"
+        },
+        {
+          "word": "anathema",
+          "translation": "проклятие, отвержение"
+        },
+        {
+          "word": "antipathy",
+          "translation": "антипатия"
+        },
+        {
+          "word": "apocryphal",
+          "translation": "сомнительный, недостоверный"
+        },
+        {
+          "word": "apostate",
+          "translation": "отступник"
+        },
+        {
+          "word": "appellation",
+          "translation": "название, наименование"
+        },
+        {
+          "word": "arbiter",
+          "translation": "арбитр, судья"
+        },
+        {
+          "word": "archetype",
+          "translation": "архетип"
+        },
+        {
+          "word": "aquiline",
+          "translation": "орлиный, изогнутый (о носе)"
+        },
+        {
+          "word": "arduous",
+          "translation": "трудный, тяжёлый"
+        },
+        {
+          "word": "artifice",
+          "translation": "уловка, хитрость"
+        },
+        {
+          "word": "ascendancy",
+          "translation": "превосходство"
+        },
+        {
+          "word": "assiduous",
+          "translation": "усердный, прилежный"
+        },
+        {
+          "word": "astringent",
+          "translation": "вяжущий, строгий"
+        },
+        {
+          "word": "audacious",
+          "translation": "смелый, дерзкий"
+        },
+        {
+          "word": "auspicious",
+          "translation": "благоприятный"
+        },
+        {
+          "word": "avarice",
+          "translation": "жадность"
+        },
+        {
+          "word": "belligerent",
+          "translation": "воинственный"
+        },
+        {
+          "word": "bifurcate",
+          "translation": "разветвляться"
+        },
+        {
+          "word": "blasphemy",
+          "translation": "богохульство"
+        },
+        {
+          "word": "bombastic",
+          "translation": "напыщенный"
+        },
+        {
+          "word": "bourgeois",
+          "translation": "буржуазный"
+        },
+        {
+          "word": "cacophony",
+          "translation": "какофония, резкий звук"
+        },
+        {
+          "word": "calumny",
+          "translation": "клевета"
+        },
+        {
+          "word": "capitulate",
+          "translation": "капитулировать"
+        },
+        {
+          "word": "capricious",
+          "translation": "капризный"
+        },
+        {
+          "word": "clandestine",
+          "translation": "тайный"
+        },
+        {
+          "word": "coalesce",
+          "translation": "объединяться"
+        },
+        {
+          "word": "bloviate",
+          "translation": "говорить многословно, напыщенно"
+        },
+        {
+          "word": "colossus",
+          "translation": "колосс"
+        },
+        {
+          "word": "complacent",
+          "translation": "самодовольный"
+        },
+        {
+          "word": "complicit",
+          "translation": "соучастник"
+        },
+        {
+          "word": "conciliatory",
+          "translation": "примирительный"
+        },
+        {
+          "word": "conflagration",
+          "translation": "большой пожар"
+        },
+        {
+          "word": "conjecture",
+          "translation": "предположение"
+        },
+        {
+          "word": "consanguinity",
+          "translation": "родство по крови"
+        },
+        {
+          "word": "consternation",
+          "translation": "ужас, потрясение"
+        },
+        {
+          "word": "contentious",
+          "translation": "спорный, придирчивый"
+        },
+        {
+          "word": "contravene",
+          "translation": "нарушать"
+        },
+        {
+          "word": "contrite",
+          "translation": "кающийся"
+        },
+        {
+          "word": "caducity",
+          "translation": "быстротечность, бренность"
+        },
+        {
+          "word": "corpulent",
+          "translation": "тучный"
+        },
+        {
+          "word": "corroborate",
+          "translation": "подтверждать"
+        },
+        {
+          "word": "credence",
+          "translation": "доверие, вера"
+        },
+        {
+          "word": "culpable",
+          "translation": "виновный"
+        },
+        {
+          "word": "curmudgeon",
+          "translation": "сварливый человек"
+        },
+        {
+          "word": "dauntless",
+          "translation": "бесстрашный"
+        },
+        {
+          "word": "debacle",
+          "translation": "крах, провал"
+        },
+        {
+          "word": "debilitate",
+          "translation": "ослаблять"
+        },
+        {
+          "word": "decorum",
+          "translation": "приличие"
+        },
+        {
+          "word": "deleterious",
+          "translation": "вредный"
+        },
+        {
+          "word": "demagogue",
+          "translation": "демагог"
+        },
+        {
+          "word": "demure",
+          "translation": "скромный, застенчивый"
+        },
+        {
+          "word": "denouement",
+          "translation": "развязка"
+        },
+        {
+          "word": "despotism",
+          "translation": "деспотизм"
+        },
+        {
+          "word": "deterrent",
+          "translation": "сдерживающее средство"
+        },
+        {
+          "word": "diaphanous",
+          "translation": "прозрачный"
+        },
+        {
+          "word": "dichotomy",
+          "translation": "дихотомия"
+        },
+        {
+          "word": "didactic",
+          "translation": "поучительный"
+        },
+        {
+          "word": "dilatory",
+          "translation": "медлительный"
+        },
+        {
+          "word": "discernible",
+          "translation": "различимый"
+        },
+        {
+          "word": "disconsolate",
+          "translation": "безутешный"
+        },
+        {
+          "word": "discordant",
+          "translation": "диссонансный"
+        },
+        {
+          "word": "disingenuous",
+          "translation": "неискренний"
+        },
+        {
+          "word": "dispassionate",
+          "translation": "беспристрастный"
+        },
+        {
+          "word": "disseminate",
+          "translation": "распространять"
+        },
+        {
+          "word": "dissolution",
+          "translation": "распад, роспуск"
+        },
+        {
+          "word": "diurnal",
+          "translation": "дневной"
+        },
+        {
+          "word": "dogmatic",
+          "translation": "догматический"
+        },
+        {
+          "word": "dormant",
+          "translation": "спящий, бездействующий"
+        },
+        {
+          "word": "ebullient",
+          "translation": "полный энтузиазма"
+        },
+        {
+          "word": "eclectic",
+          "translation": "эклектичный"
+        },
+        {
+          "word": "edification",
+          "translation": "поучение, наставление"
+        },
+        {
+          "word": "effervescent",
+          "translation": "живой, искромётный"
+        },
+        {
+          "word": "egregious",
+          "translation": "вопиющий"
+        },
+        {
+          "word": "fervent",
+          "translation": "горячий, страстный"
+        },
+        {
+          "word": "elucidate",
+          "translation": "разъяснять"
+        },
+        {
+          "word": "embezzle",
+          "translation": "присваивать"
+        },
+        {
+          "word": "embellish",
+          "translation": "украшать"
+        },
+        {
+          "word": "eminent",
+          "translation": "выдающийся"
+        },
+        {
+          "word": "empirical",
+          "translation": "эмпирический"
+        },
+        {
+          "word": "enervate",
+          "translation": "ослаблять"
+        },
+        {
+          "word": "engender",
+          "translation": "порождать"
+        },
+        {
+          "word": "enigmatic",
+          "translation": "загадочный"
+        },
+        {
+          "word": "ineffable",
+          "translation": "невыразимый, непередаваемый"
+        },
+        {
+          "word": "ephemeral",
+          "translation": "эфемерный"
+        },
+        {
+          "word": "epistolary",
+          "translation": "эпистолярный"
+        },
+        {
+          "word": "equanimity",
+          "translation": "хладнокровие"
+        },
+        {
+          "word": "equivocate",
+          "translation": "увиливать"
+        },
+        {
+          "word": "erudite",
+          "translation": "эрудированный"
+        },
+        {
+          "word": "esoteric",
+          "translation": "эзотерический"
+        },
+        {
+          "word": "ethereal",
+          "translation": "воздушный, небесный"
+        },
+        {
+          "word": "euphemism",
+          "translation": "эвфемизм"
+        },
+        {
+          "word": "exacerbate",
+          "translation": "обострять"
+        },
+        {
+          "word": "exculpate",
+          "translation": "оправдывать"
+        },
+        {
+          "word": "exigent",
+          "translation": "срочный, требовательный"
+        },
+        {
+          "word": "exonerate",
+          "translation": "реабилитировать"
+        },
+        {
+          "word": "expeditious",
+          "translation": "быстрый, оперативный"
+        },
+        {
+          "word": "fustian",
+          "translation": "напыщенный, высокопарный"
+        },
+        {
+          "word": "extraneous",
+          "translation": "посторонний"
+        },
+        {
+          "word": "facetious",
+          "translation": "шутливый, несерьёзный"
+        },
+        {
+          "word": "fallacious",
+          "translation": "ошибочный"
+        },
+        {
+          "word": "fastidious",
+          "translation": "привередливый"
+        },
+        {
+          "word": "fatuous",
+          "translation": "глупый, бессмысленный"
+        },
+        {
+          "word": "felicitous",
+          "translation": "удачный, подходящий"
+        },
+        {
+          "word": "flagrant",
+          "translation": "вопиющий, грубый"
+        },
+        {
+          "word": "flippant",
+          "translation": "легкомысленный"
+        },
+        {
+          "word": "fortuitous",
+          "translation": "случайный"
+        },
+        {
+          "word": "frivolous",
+          "translation": "пустячный, легкомысленный"
+        },
+        {
+          "word": "fulsome",
+          "translation": "чрезмерный, льстивый"
+        },
+        {
+          "word": "garrulous",
+          "translation": "говорливый"
+        },
+        {
+          "word": "gratuitous",
+          "translation": "необоснованный"
+        },
+        {
+          "word": "gregarious",
+          "translation": "общительный"
+        },
+        {
+          "word": "guileless",
+          "translation": "бесхитростный"
+        },
+        {
+          "word": "inveterate",
+          "translation": "закоренелый"
+        },
+        {
+          "word": "harangue",
+          "translation": "длинная тирада"
+        },
+        {
+          "word": "insipid",
+          "translation": "безвкусный, пресный"
+        },
+        {
+          "word": "hapless",
+          "translation": "несчастный"
+        },
+        {
+          "word": "heterogeneous",
+          "translation": "разнородный"
+        },
+        {
+          "word": "hierarchy",
+          "translation": "иерархия"
+        },
+        {
+          "word": "histrionic",
+          "translation": "театральный, показной"
+        },
+        {
+          "word": "holistic",
+          "translation": "целостный"
+        },
+        {
+          "word": "idiosyncrasy",
+          "translation": "особенность, причуда"
+        },
+        {
+          "word": "immaculate",
+          "translation": "безупречный"
+        },
+        {
+          "word": "immutable",
+          "translation": "неизменный"
+        },
+        {
+          "word": "impasse",
+          "translation": "тупик"
+        },
+        {
+          "word": "impecunious",
+          "translation": "бедный"
+        },
+        {
+          "word": "imperturbable",
+          "translation": "невозмутимый"
+        },
+        {
+          "word": "impetuous",
+          "translation": "порывистый"
+        },
+        {
+          "word": "implacable",
+          "translation": "непримиримый"
+        },
+        {
+          "word": "implicit",
+          "translation": "неявный"
+        },
+        {
+          "word": "impromptu",
+          "translation": "импровизированный"
+        },
+        {
+          "word": "inadvertent",
+          "translation": "непреднамеренный"
+        },
+        {
+          "word": "inchoate",
+          "translation": "зарождающийся"
+        },
+        {
+          "word": "incongruous",
+          "translation": "несоответствующий"
+        },
+        {
+          "word": "incontrovertible",
+          "translation": "неопровержимый"
+        },
+        {
+          "word": "indefatigable",
+          "translation": "неустанный"
+        },
+        {
+          "word": "indelible",
+          "translation": "несмываемый, неизгладимый"
+        },
+        {
+          "word": "indignant",
+          "translation": "возмущённый"
+        },
+        {
+          "word": "indomitable",
+          "translation": "неукротимый"
+        },
+        {
+          "word": "inexorable",
+          "translation": "неумолимый"
+        },
+        {
+          "word": "ingenious",
+          "translation": "изобретательный"
+        },
+        {
+          "word": "ingenuous",
+          "translation": "простодушный"
+        },
+        {
+          "word": "insidious",
+          "translation": "коварный"
+        },
+        {
+          "word": "insolent",
+          "translation": "дерзкий"
+        },
+        {
+          "word": "insouciant",
+          "translation": "беспечный"
+        },
+        {
+          "word": "intangible",
+          "translation": "нематериальный"
+        },
+        {
+          "word": "interloper",
+          "translation": "нарушитель, самозванец"
+        },
+        {
+          "word": "intermittent",
+          "translation": "прерывистый"
+        },
+        {
+          "word": "inundate",
+          "translation": "наводнять"
+        },
+        {
+          "word": "invective",
+          "translation": "брань, ругательство"
+        },
+        {
+          "word": "irascible",
+          "translation": "раздражительный"
+        },
+        {
+          "word": "irreverent",
+          "translation": "неуважительный"
+        },
+        {
+          "word": "itinerant",
+          "translation": "странствующий"
+        },
+        {
+          "word": "judicious",
+          "translation": "разумный, благоразумный"
+        },
+        {
+          "word": "juxtaposition",
+          "translation": "сопоставление"
+        },
+        {
+          "word": "lachrymose",
+          "translation": "слезливый"
+        },
+        {
+          "word": "largesse",
+          "translation": "щедрость, дар"
+        },
+        {
+          "word": "lethargic",
+          "translation": "вялый, апатичный"
+        },
+        {
+          "word": "licentious",
+          "translation": "распущенный"
+        },
+        {
+          "word": "loquacious",
+          "translation": "говорливый"
+        },
+        {
+          "word": "lugubrious",
+          "translation": "мрачный, печальный"
+        },
+        {
+          "word": "magnanimous",
+          "translation": "великодушный"
+        },
+        {
+          "word": "malfeasance",
+          "translation": "злоупотребление властью"
+        },
+        {
+          "word": "manifold",
+          "translation": "многообразный"
+        },
+        {
+          "word": "mendacious",
+          "translation": "лживый"
+        },
+        {
+          "word": "meretricious",
+          "translation": "показной, поверхностный"
+        },
+        {
+          "word": "meticulous",
+          "translation": "тщательный, педантичный"
+        },
+        {
+          "word": "misconstrue",
+          "translation": "неправильно истолковывать"
+        },
+        {
+          "word": "multifarious",
+          "translation": "многообразный"
+        },
+        {
+          "word": "munificent",
+          "translation": "щедрый"
+        },
+        {
+          "word": "nefarious",
+          "translation": "гнусный, злодейский"
+        },
+        {
+          "word": "negligible",
+          "translation": "незначительный"
+        },
+        {
+          "word": "nemesis",
+          "translation": "возмездие"
+        },
+        {
+          "word": "noisome",
+          "translation": "вредный, зловонный"
+        },
+        {
+          "word": "nonchalant",
+          "translation": "безразличный"
+        },
+        {
+          "word": "obfuscate",
+          "translation": "затемнять, запутывать"
+        },
+        {
+          "word": "obsequious",
+          "translation": "угодливый"
+        },
+        {
+          "word": "obstreperous",
+          "translation": "шумный, непокорный"
+        },
+        {
+          "word": "omnipotent",
+          "translation": "всемогущий"
+        },
+        {
+          "word": "omniscient",
+          "translation": "всеведущий"
+        },
+        {
+          "word": "opprobrium",
+          "translation": "позор, бесчестие"
+        },
+        {
+          "word": "orotund",
+          "translation": "звучный, громкий"
+        },
+        {
+          "word": "ostensible",
+          "translation": "мнимый, видимый"
+        },
+        {
+          "word": "ostentatious",
+          "translation": "показной, хвастливый"
+        }
+      ]
+    },
+    {
+      "id": "super-absolute",
+      "title": "Super Absolute",
+      "words": [
+        {
+          "word": "absquatulation",
+          "translation": "скрытие, улизание"
+        },
+        {
+          "word": "accoutrements",
+          "translation": "снаряжение, экипировка"
+        },
+        {
+          "word": "adumbration",
+          "translation": "намёк, предвосхищение"
+        },
+        {
+          "word": "aeonian",
+          "translation": "вечный, бессмертный"
+        },
+        {
+          "word": "incomprehensibilities",
+          "translation": "непостижимость"
+        },
+        {
+          "word": "aggrandizement",
+          "translation": "возвеличивание, расширение влияния"
+        },
+        {
+          "word": "alpenglow",
+          "translation": "заря на вершинах гор"
+        },
+        {
+          "word": "anfractuous",
+          "translation": "извилистый, запутанный"
+        },
+        {
+          "word": "deinstitutionalization",
+          "translation": "дезинституционализация"
+        },
+        {
+          "word": "apocryphal",
+          "translation": "сомнительный, ненастоящий"
+        },
+        {
+          "word": "misinterpretations",
+          "translation": "неправильные толкования"
+        },
+        {
+          "word": "argillaceous",
+          "translation": "глинистый"
+        },
+        {
+          "word": "arrhythmia",
+          "translation": "аритмия"
+        },
+        {
+          "word": "astringency",
+          "translation": "вяжущее свойство"
+        },
+        {
+          "word": "atramentous",
+          "translation": "чернильный, очень тёмный"
+        },
+        {
+          "word": "avuncularity",
+          "translation": "дядюшкина доброжелательность"
+        },
+        {
+          "word": "bifurcation",
+          "translation": "разветвление"
+        },
+        {
+          "word": "subcontraoctave",
+          "translation": "субконтрооктава"
+        },
+        {
+          "word": "bombination",
+          "translation": "гудение, жужжание"
+        },
+        {
+          "word": "brontide",
+          "translation": "звук грома вдалеке"
+        },
+        {
+          "word": "polysaccharide",
+          "translation": "полисахарид"
+        },
+        {
+          "word": "caliginosity",
+          "translation": "мрачность, темнота"
+        },
+        {
+          "word": "catafalque",
+          "translation": "помост для гроба"
+        },
+        {
+          "word": "overintellectualizes",
+          "translation": "чрезмерно интеллектуализирует"
+        },
+        {
+          "word": "chthonic",
+          "translation": "подземный, относящийся к подземному миру"
+        },
+        {
+          "word": "circumspection",
+          "translation": "осмотрительность"
+        },
+        {
+          "word": "coevality",
+          "translation": "современность, одновременность"
+        },
+        {
+          "word": "complaisance",
+          "translation": "любезность, услужливость"
+        },
+        {
+          "word": "contumaciousness",
+          "translation": "непокорность, упрямство"
+        },
+        {
+          "word": "coprolalia",
+          "translation": "нецензурная речь (симптом)"
+        },
+        {
+          "word": "coruscation",
+          "translation": "сверкание, блеск"
+        },
+        {
+          "word": "crepuscularity",
+          "translation": "сумеречность"
+        },
+        {
+          "word": "defenestration",
+          "translation": "выбрасывание из окна"
+        },
+        {
+          "word": "transdisciplinarity",
+          "translation": "трансдисциплинарность"
+        },
+        {
+          "word": "desuetude",
+          "translation": "забытость, заброшенность"
+        },
+        {
+          "word": "diaphanousness",
+          "translation": "прозрачность, воздушность"
+        },
+        {
+          "word": "diffidence",
+          "translation": "робость, застенчивость"
+        },
+        {
+          "word": "dilatoriness",
+          "translation": "медлительность"
+        },
+        {
+          "word": "discomfiture",
+          "translation": "смущение, замешательство"
+        },
+        {
+          "word": "disingenuousness",
+          "translation": "неискренность"
+        },
+        {
+          "word": "counterintelligence",
+          "translation": "контрразведка"
+        },
+        {
+          "word": "effulgence",
+          "translation": "сияние, блеск"
+        },
+        {
+          "word": "encomiastic",
+          "translation": "хвалебный"
+        },
+        {
+          "word": "enervation",
+          "translation": "ослабление, истощение"
+        },
+        {
+          "word": "ensconcement",
+          "translation": "уютное размещение"
+        },
+        {
+          "word": "epistolary",
+          "translation": "эпистолярный, в письмах"
+        },
+        {
+          "word": "equanimity",
+          "translation": "хладнокровие, спокойствие"
+        },
+        {
+          "word": "esotericism",
+          "translation": "эзотерика, тайные знания"
+        },
+        {
+          "word": "ethereal",
+          "translation": "эфирный, лёгкий"
+        },
+        {
+          "word": "euphemism",
+          "translation": "эвфемизм"
+        },
+        {
+          "word": "exacerbate",
+          "translation": "усугублять"
+        },
+        {
+          "word": "exculpation",
+          "translation": "оправдание"
+        },
+        {
+          "word": "execrable",
+          "translation": "отвратительный, скверный"
+        },
+        {
+          "word": "exigency",
+          "translation": "срочность, необходимость"
+        },
+        {
+          "word": "expeditious",
+          "translation": "быстрый, оперативный"
+        },
+        {
+          "word": "extirpation",
+          "translation": "искоренение"
+        },
+        {
+          "word": "fallacious",
+          "translation": "ложный, обманчивый"
+        },
+        {
+          "word": "fastidious",
+          "translation": "привередливый"
+        },
+        {
+          "word": "overintellectualized",
+          "translation": "чрезмерно интеллектуализированный"
+        },
+        {
+          "word": "unconstitutionality",
+          "translation": "неконституционность"
+        },
+        {
+          "word": "uncharacteristically",
+          "translation": "нетипично, необычно"
+        },
+        {
+          "word": "fissiparous",
+          "translation": "склонный к распаду, расколу"
+        },
+        {
+          "word": "flagellation",
+          "translation": "порка, бичевание"
+        },
+        {
+          "word": "flamboyant",
+          "translation": "яркий, эффектный"
+        },
+        {
+          "word": "floccinaucinihilipilification",
+          "translation": "приравнивание к ничтожности"
+        },
+        {
+          "word": "fortuitous",
+          "translation": "случайный, непредвиденный"
+        },
+        {
+          "word": "fulmination",
+          "translation": "грозное выражение, осуждение"
+        },
+        {
+          "word": "grandiloquence",
+          "translation": "напыщенная речь"
+        },
+        {
+          "word": "thyrocalcitonin",
+          "translation": "тирокальцитонин"
+        },
+        {
+          "word": "hegemony",
+          "translation": "гегемония, господство"
+        },
+        {
+          "word": "heterogeneity",
+          "translation": "разнообразие, неоднородность"
+        },
+        {
+          "word": "hieroglyphics",
+          "translation": "иероглифы"
+        },
+        {
+          "word": "hinterland",
+          "translation": "внутренние районы"
+        },
+        {
+          "word": "homogeneity",
+          "translation": "однородность"
+        },
+        {
+          "word": "iconoclast",
+          "translation": "иконоборец, разрушитель традиций"
+        },
+        {
+          "word": "idiosyncrasy",
+          "translation": "индивидуальная особенность"
+        },
+        {
+          "word": "ignominious",
+          "translation": "постыдный, бесчестный"
+        },
+        {
+          "word": "illustrious",
+          "translation": "выдающийся, знаменитый"
+        },
+        {
+          "word": "imbroglio",
+          "translation": "запутанная ситуация"
+        },
+        {
+          "word": "impecunious",
+          "translation": "бедный, безденежный"
+        },
+        {
+          "word": "impervious",
+          "translation": "непроницаемый, невосприимчивый"
+        },
+        {
+          "word": "impetuosity",
+          "translation": "стремительность, порывистость"
+        },
+        {
+          "word": "imprecation",
+          "translation": "проклятие, заклятие"
+        },
+        {
+          "word": "incongruous",
+          "translation": "несоответствующий, нелепый"
+        },
+        {
+          "word": "indefatigable",
+          "translation": "неутомимый"
+        },
+        {
+          "word": "indomitable",
+          "translation": "непокорный, неукротимый"
+        },
+        {
+          "word": "radioimmunologically",
+          "translation": "радиоиммунологически"
+        },
+        {
+          "word": "inexorable",
+          "translation": "неумолимый"
+        },
+        {
+          "word": "ingenuous",
+          "translation": "искренний, простодушный"
+        },
+        {
+          "word": "overintellectualize",
+          "translation": "чрезмерно интеллектуализировать"
+        },
+        {
+          "word": "insouciance",
+          "translation": "беспечность, беззаботность"
+        },
+        {
+          "word": "insuperable",
+          "translation": "непреодолимый"
+        },
+        {
+          "word": "interregnum",
+          "translation": "период безвластия"
+        },
+        {
+          "word": "interminable",
+          "translation": "бесконечный"
+        },
+        {
+          "word": "intransigent",
+          "translation": "непримиримый"
+        },
+        {
+          "word": "pharmacogenomics",
+          "translation": "фармакогеномика"
+        },
+        {
+          "word": "uncharacteristic",
+          "translation": "нетипичный"
+        },
+        {
+          "word": "irrefragable",
+          "translation": "неопровержимый"
+        },
+        {
+          "word": "iridescent",
+          "translation": "радужный, переливчатый"
+        }
+      ]
+    }
+  ]
+}

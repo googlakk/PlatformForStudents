@@ -1,10 +1,14 @@
 // Логика SpellingBee без работы со страницей.
 // Здесь только «чистые» функции, поэтому их легко проверять тестами
 // (см. tests/spelling-bee.test.js).
+//
+// Слово в программе — это объект { word, translation }:
+//   word        — английское слово, как его надо написать ("necessary")
+//   translation — перевод на русский ("необходимый"), может быть пустым
 
-/** Приводит ответ к единому виду: без пробелов по краям и без учёта регистра. */
+/** Приводит ответ к единому виду: без лишних пробелов и без учёта регистра. */
 export function normalize(text) {
-  return text.trim().toLowerCase();
+  return text.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 /** Правильно ли написано слово. */
@@ -40,35 +44,86 @@ export function compareLetters(answer, word) {
 }
 
 /**
- * Создаёт раунд: перемешанные слова и счёт.
- * @param {string[]} words
- * @param {number} [count] — сколько слов взять (по умолчанию все)
+ * Собирает слова из выбранных раундов уровня без повторов.
+ * (В исходных списках одно слово иногда стоит в двух раундах.)
+ * @param {{ rounds: { id: string, words: { word: string, translation: string }[] }[] }} level
+ * @param {string[]} roundIds — какие раунды взять; пустой список = все
  */
-export function createRound(words, count = words.length, random = Math.random) {
+export function collectWords(level, roundIds = []) {
+  const rounds =
+    roundIds.length === 0 ? level.rounds : level.rounds.filter((r) => roundIds.includes(r.id));
+  const seen = new Set();
+  const result = [];
+  for (const round of rounds) {
+    for (const entry of round.words) {
+      const key = normalize(entry.word);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      result.push(entry);
+    }
+  }
+  return result;
+}
+
+/** Ищет слова по началу английского слова или по переводу. */
+export function searchWords(words, query) {
+  const q = normalize(query);
+  if (q === '') return words;
+  return words.filter(
+    (w) => normalize(w.word).includes(q) || normalize(w.translation ?? '').includes(q),
+  );
+}
+
+/**
+ * Создаёт раунд: слова и счёт.
+ * @param {{ word: string, translation?: string }[]} words
+ * @param {object} [options]
+ * @param {number} [options.count] — сколько слов взять (по умолчанию все)
+ * @param {boolean} [options.random=true] — перемешать или идти по списку
+ * @param {() => number} [options.rng=Math.random] — генератор случайных чисел (для тестов)
+ */
+export function createRound(
+  words,
+  { count = words.length, random = true, rng = Math.random } = {},
+) {
+  const ordered = random ? shuffle(words, rng) : [...words];
+  const size = Math.min(Math.max(1, Math.floor(count) || words.length), words.length);
   return {
-    words: shuffle(words, random).slice(0, count),
+    words: ordered.slice(0, size),
     index: 0,
-    results: [], // { word, correct, answer? }
+    results: [], // { word, translation, correct, answer? }
   };
 }
 
-/** Текущее слово раунда или null, если слова закончились. */
+/** Текущее слово раунда ({ word, translation }) или null, если слова закончились. */
 export function currentWord(round) {
   return round.words[round.index] ?? null;
 }
 
 /** Записывает результат текущего слова и переходит к следующему. */
 export function recordResult(round, correct, answer) {
-  round.results.push({ word: currentWord(round), correct, answer });
+  const entry = currentWord(round);
+  if (entry === null) return;
+  round.results.push({ ...entry, correct, answer });
   round.index += 1;
+}
+
+/** Отменяет последний ответ (если жюри нажало не ту кнопку). */
+export function undoLast(round) {
+  if (round.results.length === 0) return false;
+  round.results.pop();
+  round.index -= 1;
+  return true;
 }
 
 /** Итог раунда. */
 export function summary(round) {
   const correct = round.results.filter((r) => r.correct).length;
+  const total = round.results.length;
   return {
     correct,
-    total: round.results.length,
+    total,
+    percent: total === 0 ? 0 : Math.round((correct / total) * 100),
     mistakes: round.results.filter((r) => !r.correct),
   };
 }

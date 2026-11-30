@@ -3,91 +3,210 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SpellingBee</title>
+    <meta
+      name="description"
+      content="Тренажёр Spelling Bee 2026–27: слова олимпиады с британской озвучкой."
+    />
+    <title>Spelling Bee</title>
     <link rel="stylesheet" href="../../src/shared/styles.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main class="container">
+    <main class="container bee">
       <a class="back-link" href="../../">← Все тренажёры</a>
-      <h1>🐝 SpellingBee</h1>
+      <header class="bee-header">
+        <h1>🐝 Spelling Bee <span class="bee-header__season">2026–27</span></h1>
+        <p class="muted">Слова олимпиады с британским произношением.</p>
+      </header>
 
-      <!-- Экран 1: выбор режима и уровня -->
-      <section id="setup-screen" class="card">
-        <p id="speech-warning" class="error" hidden>
-          Этот браузер не умеет озвучивать слова. Открой тренажёр в Chrome или Edge.
-        </p>
+      <!-- Экран 1: настройки -->
+      <section id="setup-screen" class="card setup" aria-labelledby="setup-title">
+        <h2 id="setup-title" class="visually-hidden">Настройки</h2>
 
-        <h2>Режим</h2>
-        <div class="choice-group">
-          <label class="choice">
-            <input type="radio" name="mode" value="training" checked />
-            <span>
+        <fieldset class="field">
+          <legend>Режим</legend>
+          <div class="tiles tiles--3">
+            <label class="tile">
+              <input type="radio" name="mode" value="training" checked />
+              <span class="tile__icon" aria-hidden="true">✍️</span>
               <strong>Тренировка</strong>
               <span class="muted">Слушаешь слово и печатаешь его.</span>
-            </span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="mode" value="olympiad" />
-            <span>
+            </label>
+            <label class="tile">
+              <input type="radio" name="mode" value="olympiad" />
+              <span class="tile__icon" aria-hidden="true">🏅</span>
               <strong>Олимпиада</strong>
-              <span class="muted"
-                >Ученик произносит слово по буквам вслух, жюри отмечает ответ.</span
-              >
-            </span>
+              <span class="muted">Ученик говорит по буквам, жюри отмечает ответ.</span>
+            </label>
+            <label class="tile">
+              <input type="radio" name="mode" value="list" />
+              <span class="tile__icon" aria-hidden="true">📖</span>
+              <strong>Список слов</strong>
+              <span class="muted">Учить слова: перевод и произношение.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Уровень</legend>
+          <div id="level-group" class="tiles tiles--4"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Раунды</legend>
+          <div id="round-group" class="chips"></div>
+          <p id="round-summary" class="muted small"></p>
+        </fieldset>
+
+        <div id="round-options" class="field-row">
+          <label class="field field--inline">
+            <span class="field__label">Сколько слов</span>
+            <input
+              id="word-count"
+              type="number"
+              min="1"
+              value="20"
+              class="input input--small"
+              inputmode="numeric"
+            />
+          </label>
+          <label class="switch">
+            <input id="all-words" type="checkbox" />
+            <span>Все слова</span>
+          </label>
+          <label class="switch">
+            <input id="shuffle" type="checkbox" checked />
+            <span>Перемешать</span>
           </label>
         </div>
 
-        <h2>Уровень</h2>
-        <div id="level-group" class="choice-group"></div>
+        <details class="sound-settings">
+          <summary>🔊 Озвучка</summary>
+          <p id="audio-status" class="small"></p>
+          <label class="field field--inline">
+            <span class="field__label">Голос браузера (запасной)</span>
+            <select id="voice-select" class="input"></select>
+          </label>
+          <p id="voice-warning" class="warning small" hidden>
+            Британский голос в этом браузере не найден. Откройте тренажёр в Microsoft Edge или
+            Chrome — там есть голоса en-GB.
+          </p>
+          <button id="test-voice" type="button" class="button button--secondary">
+            ▶ Проверить звук
+          </button>
+        </details>
 
-        <h2>Сколько слов</h2>
-        <input id="word-count" type="number" min="1" value="10" class="input input--small" />
-
-        <p><button id="start-button" class="button">Начать</button></p>
+        <button id="start-button" class="button button--primary button--large">Начать</button>
       </section>
 
-      <!-- Экран 2: режим тренировки -->
-      <section id="training-screen" class="card" hidden>
-        <p class="progress muted" data-progress></p>
-        <div class="listen-buttons">
-          <button class="button" data-action="speak">🔊 Послушать</button>
-          <button class="button button--secondary" data-action="speak-slow">🐢 Медленно</button>
+      <!-- Экран 2: тренировка -->
+      <section id="training-screen" class="card play" hidden aria-live="polite">
+        <div class="play__top">
+          <p class="muted small" data-progress></p>
+          <button type="button" class="link-button" data-action="stop">Завершить</button>
         </div>
+        <div class="progress-bar"><span data-progress-bar></span></div>
+
+        <div class="listen">
+          <button
+            type="button"
+            class="listen__main"
+            data-action="speak"
+            aria-label="Послушать слово"
+          >
+            🔊
+          </button>
+          <div class="listen__extra">
+            <button type="button" class="button button--secondary" data-action="speak-slow">
+              🐢 Медленно
+            </button>
+            <button type="button" class="button button--secondary" id="hint-button">
+              💡 Перевод
+            </button>
+          </div>
+          <p id="hint" class="hint" hidden></p>
+        </div>
+
         <form id="answer-form" class="answer-form">
+          <label for="answer-input" class="visually-hidden">Напечатай слово</label>
           <input
             id="answer-input"
-            class="input"
+            class="input input--answer"
             autocomplete="off"
             autocapitalize="off"
+            autocorrect="off"
             spellcheck="false"
-            placeholder="Напечатай слово"
+            placeholder="Напечатай слово…"
           />
-          <button class="button" type="submit">Проверить</button>
+          <button class="button button--primary" type="submit">Проверить</button>
         </form>
         <div id="feedback" class="feedback" hidden></div>
-        <button id="next-button" class="button" hidden>Дальше →</button>
+        <button id="next-button" class="button button--primary" hidden>Дальше →</button>
       </section>
 
-      <!-- Экран 3: режим олимпиады (для жюри) -->
-      <section id="olympiad-screen" class="card" hidden>
-        <p class="progress muted" data-progress></p>
+      <!-- Экран 3: олимпиада (экран видит жюри) -->
+      <section id="olympiad-screen" class="card play" hidden>
+        <div class="play__top">
+          <p class="muted small" data-progress></p>
+          <p class="small"><strong id="olympiad-score">0</strong> верно</p>
+          <button type="button" class="link-button" data-action="stop">Завершить</button>
+        </div>
+        <div class="progress-bar"><span data-progress-bar></span></div>
+
         <p id="olympiad-word" class="olympiad-word"></p>
-        <div class="listen-buttons">
-          <button class="button button--secondary" data-action="speak">🔊 Произнести слово</button>
+        <p id="olympiad-translation" class="olympiad-translation" hidden></p>
+
+        <div class="jury-tools">
+          <button type="button" class="button button--secondary" data-action="speak">
+            🔊 Произнести <kbd>Пробел</kbd>
+          </button>
+          <button type="button" class="button button--secondary" data-action="speak-slow">
+            🐢 Медленно
+          </button>
+          <button type="button" class="button button--secondary" id="translation-button">
+            Перевод <kbd>T</kbd>
+          </button>
         </div>
         <div class="jury-buttons">
-          <button class="button button--success" data-verdict="correct">✓ Верно</button>
-          <button class="button button--error" data-verdict="wrong">✗ Неверно</button>
+          <button class="button button--success" data-verdict="correct">
+            ✓ Верно <kbd>1</kbd>
+          </button>
+          <button class="button button--error" data-verdict="wrong">✗ Неверно <kbd>2</kbd></button>
         </div>
+        <button type="button" id="undo-button" class="link-button" disabled>
+          ↶ Отменить последний ответ <kbd>Z</kbd>
+        </button>
       </section>
 
-      <!-- Экран 4: итоги -->
-      <section id="result-screen" class="card" hidden>
+      <!-- Экран 4: список слов -->
+      <section id="list-screen" class="card" hidden>
+        <div class="play__top">
+          <h2 id="list-title" class="list-title"></h2>
+          <button type="button" class="link-button" data-action="stop">← Настройки</button>
+        </div>
+        <label for="list-search" class="visually-hidden">Поиск</label>
+        <input
+          id="list-search"
+          class="input"
+          type="search"
+          placeholder="Поиск по слову или переводу…"
+          autocomplete="off"
+        />
+        <p id="list-count" class="muted small"></p>
+        <ol id="word-list" class="word-list"></ol>
+      </section>
+
+      <!-- Экран 5: итоги -->
+      <section id="result-screen" class="card result" hidden>
         <h2>Итоги</h2>
         <p id="result-score" class="result-score"></p>
+        <p id="result-percent" class="muted"></p>
         <div id="result-mistakes"></div>
-        <button id="restart-button" class="button">Ещё раз</button>
+        <div class="result__actions">
+          <button id="retry-mistakes" class="button button--primary">Повторить ошибки</button>
+          <button id="restart-button" class="button button--secondary">Ещё раунд</button>
+          <button id="settings-button" class="button button--secondary">Настройки</button>
+        </div>
       </section>
     </main>
     <script type="module" src="./main.js"></script>

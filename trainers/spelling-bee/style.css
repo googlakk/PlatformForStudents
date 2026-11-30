@@ -1,75 +1,419 @@
-.choice-group {
+/* Стили тренажёра Spelling Bee. Общие стили — в src/shared/styles.css. */
+
+.bee {
+  --color-primary: #b45309; /* тёмный мёд: белый текст читается (контраст 5:1) */
+  --color-primary-text: #ffffff;
+  --honey: #fbbf24;
+  --honey-soft: color-mix(in srgb, var(--honey) 18%, var(--color-surface));
+  --border: color-mix(in srgb, var(--color-muted) 28%, transparent);
+  max-width: 860px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bee {
+    --color-primary: #fbbf24;
+    --color-primary-text: #1c1400;
+    --honey-soft: color-mix(in srgb, var(--honey) 14%, var(--color-surface));
+  }
+}
+
+/* ---------- Шапка ---------- */
+.bee-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  letter-spacing: -0.02em;
+}
+
+.bee-header__season {
+  font-size: 0.5em;
+  vertical-align: middle;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--honey);
+  color: #1c1400;
+}
+
+.bee-header p {
+  margin: 4px 0 20px;
+}
+
+/* ---------- Настройки ---------- */
+.setup {
   display: grid;
+  gap: 20px;
+}
+
+.field {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.field legend,
+.field__label {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.field--inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.field--inline .field__label {
+  margin: 0;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.tiles {
+  display: grid;
+  gap: 10px;
+}
+
+.tiles--3 {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.tiles--4 {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.tile:hover {
+  border-color: color-mix(in srgb, var(--honey) 60%, var(--border));
+}
+
+.tile input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tile:has(input:checked) {
+  border-color: var(--honey);
+  background: var(--honey-soft);
+}
+
+.tile:has(input:focus-visible) {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.tile__icon {
+  font-size: 1.6rem;
+}
+
+.tile .muted {
+  font-size: 0.85rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.choice {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--color-muted) 30%, transparent);
-  border-radius: 8px;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--honey);
+  background: var(--honey-soft);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   cursor: pointer;
 }
 
-.choice > span {
+.switch input,
+.chip input {
+  accent-color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+}
+
+.sound-settings {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+
+.sound-settings summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sound-settings[open] {
   display: grid;
-  gap: 2px;
+  gap: 12px;
 }
 
-.input {
-  font-size: 1.25rem;
-  padding: 10px 12px;
-  border: 1px solid var(--color-muted);
-  border-radius: 8px;
-  background: var(--color-bg);
-  color: var(--color-text);
-  min-width: 0;
-  flex: 1;
+.sound-settings select {
+  font-size: 1rem;
+  max-width: 100%;
 }
 
-.input--small {
-  max-width: 100px;
-  flex: none;
+.warning {
+  color: var(--color-error);
 }
 
-.button--secondary {
-  background: transparent;
+.button--large {
+  justify-self: start;
+  font-size: 1.15rem;
+  padding: 14px 32px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 4px;
+}
+
+.link-button:hover:not(:disabled) {
   color: var(--color-primary);
-  border: 1px solid var(--color-primary);
 }
 
-.button--success {
-  background: var(--color-success);
+.link-button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
-.button--error {
-  background: var(--color-error);
+/* ---------- Игра ---------- */
+.play__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.listen-buttons,
-.jury-buttons {
+.play__top p {
+  margin: 0;
+}
+
+.progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--honey);
+  transition: width 0.3s ease;
+}
+
+.listen {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 24px 0 8px;
+}
+
+.listen__main {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: none;
+  background: var(--honey);
+  font-size: 2.6rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--honey) 45%, transparent);
+  transition: transform 0.1s ease;
+}
+
+.listen__main:hover {
+  transform: scale(1.05);
+}
+
+.listen__main:active {
+  transform: scale(0.96);
+}
+
+.listen__extra {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hint {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+
+.input--answer {
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.feedback .letters {
+  margin-left: 4px;
+}
+
+.olympiad-word {
+  margin: 36px 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.olympiad-translation {
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--color-muted);
+  margin: 0 0 16px;
+}
+
+.jury-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  justify-content: center;
+  gap: 8px;
   margin: 16px 0;
+}
+
+.jury-buttons {
+  justify-content: center;
 }
 
 .jury-buttons .button {
-  font-size: 1.25rem;
-  padding: 14px 28px;
+  min-width: 180px;
+  justify-content: center;
 }
 
+#undo-button {
+  display: block;
+  margin: 8px auto 0;
+}
+
+/* ---------- Список слов ---------- */
+.list-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+#list-search {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.word-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  columns: 2 320px;
+  column-gap: 24px;
+}
+
+.word-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  break-inside: avoid;
+}
+
+.word-list__word {
+  font-weight: 600;
+}
+
+.icon-button {
+  border: none;
+  background: var(--honey-soft);
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.icon-button:hover {
+  background: var(--honey);
+}
+
+/* ---------- Итоги ---------- */
+.result-score {
+  margin: 0;
+  font-size: 2.6rem;
+}
+
+.mistake-list {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+}
+
+.result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Ответ и подсказки ---------- */
 .answer-form {
   display: flex;
   gap: 8px;
-  margin: 16px 0;
+  margin: 20px 0 8px;
+}
+
+.answer-form .input {
+  flex: 1;
 }
 
 .feedback {
   margin: 16px 0;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
+}
+
+.feedback p {
+  margin: 6px 0 0;
+  font-size: 1rem;
 }
 
 .feedback--ok {
@@ -84,26 +428,34 @@
   font-family: ui-monospace, monospace;
   font-size: 1.5rem;
   letter-spacing: 2px;
+  color: var(--color-text);
 }
 
 .letter--wrong {
   color: var(--color-error);
-  text-decoration: underline;
+  text-decoration: underline wavy;
 }
 
 .olympiad-word {
-  font-size: clamp(2.5rem, 10vw, 5rem);
-  font-weight: 700;
+  font-size: clamp(2.8rem, 11vw, 5.5rem);
+  font-weight: 800;
   text-align: center;
-  margin: 24px 0;
   word-break: break-word;
+  line-height: 1.1;
+}
+
+.jury-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.jury-buttons .button {
+  font-size: 1.25rem;
+  padding: 14px 28px;
 }
 
 .result-score {
-  font-size: 2rem;
-  font-weight: 700;
-}
-
-.error {
-  color: var(--color-error);
+  font-weight: 800;
 }

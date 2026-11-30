@@ -1,0 +1,47 @@
+# Озвучка слов SpellingBee британским голосом ElevenLabs.
+# Запускается вручную: Actions → Generate audio → Run workflow (выбери ветку).
+# Перед первым запуском добавь секрет: Settings → Secrets and variables →
+# Actions → New repository secret, имя ELEVENLABS_API_KEY.
+# Готовые mp3 и manifest.json коммитятся в ту же ветку.
+name: Generate audio
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_id:
+        description: 'ID голоса ElevenLabs (по умолчанию Alice, British)'
+        required: false
+        default: 'Xb7hH8MSUJpSbSDYk0k2'
+      limit:
+        description: 'Сколько слов озвучить (пусто = все недостающие)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-audio-${{ github.ref }}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/generate-audio.mjs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ inputs.voice_id }}
+          AUDIO_LIMIT: ${{ inputs.limit }}
+      - name: Commit audio
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add public/audio
+          git diff --cached --quiet && exit 0
+          git commit -m "Generate British audio for SpellingBee words"
+          git push
