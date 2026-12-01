@@ -10,7 +10,8 @@
   2. Убирает тишину только по краям, с запасом, чтобы не съесть согласные.
   3. Проверяет запись: длина правдоподобна, внутри нет длинной паузы (значит,
      голос не добавил лишних слов), Whisper слышит то же слово.
-     Не прошло — запрашивает ещё раз (до MAX_TRIES попыток).
+     Брак (тишина, лишние слова, странная длина) — запрашивает ещё раз
+     (до MAX_TRIES попыток). Несовпадение с Whisper только попадает в отчёт.
   4. Добавляет ровные паузы (LEAD в начале, TAIL в конце), выравнивает
      громкость и сохраняет mp3 в public/audio/spelling-bee.
 
@@ -193,7 +194,7 @@ def main():
     print(f"Слов к озвучке: {len(words)}")
 
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    report = {"ok": [], "failed": [], "retried": {}}
+    report = {"ok": [], "failed": [], "retried": {}, "check": []}
 
     def fetch(word):
         try:
@@ -239,17 +240,18 @@ def run(pending, model, fetch, manifest, done, report, save):
                 piece = audio[int(span[0] * RATE) : int(span[1] * RATE)]
                 segments, _ = model.transcribe(decode(data, 16000), language="en", beam_size=5)
                 heard = letters(" ".join(s.text for s in segments))
-                if not heard_ok(word, heard) and attempt < MAX_TRIES:
-                    print(f"↻ {word}: Whisper слышит «{heard}»")
-                    retry.append((word, f"Whisper слышит «{heard}»"))
-                    continue
+                # Редкие слова (argillaceous) Whisper не знает и слышит иначе,
+                # поэтому повтор не поможет: такие слова только отмечаем в
+                # отчёте для ручной проверки. Повторяем лишь явный брак выше.
+                if not heard_ok(word, heard):
+                    report["check"].append({"word": word, "heard": heard})
                 finish(piece, OUT / file_name(word))
                 manifest["files"][word.lower()] = file_name(word)
                 done.add(word.lower())
                 report["ok"].append(word)
                 if attempt > 1:
                     report["retried"][word] = attempt
-                note = "" if heard_ok(word, heard) else f" (Whisper слышит «{heard}», оставлено после {attempt} попыток)"
+                note = "" if heard_ok(word, heard) else f" (Whisper слышит «{heard}», проверить на слух)"
                 print(f"✓ {word} {span[1] - span[0]:.2f} с{note}")
                 if len(report["ok"]) % 50 == 0:
                     save()
