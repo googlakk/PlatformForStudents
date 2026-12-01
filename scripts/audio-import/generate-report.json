@@ -1,15 +1,22 @@
 {
   "ok": [
-    "abandon",
-    "bag",
-    "beautiful",
-    "day",
-    "dog",
-    "paramedic van",
-    "argillaceous"
+    "aberration",
+    "ability",
+    "abjuration",
+    "abjure",
+    "abnegation",
+    "abolition",
+    "aboriginal",
+    "about",
+    "above",
+    "abroad"
   ],
   "failed": [],
-  "retried": {
-    "argillaceous": 3
-  }
+  "retried": {},
+  "check": [
+    {
+      "word": "abjure",
+      "heard": "abdul"
+    }
+  ]
 }
