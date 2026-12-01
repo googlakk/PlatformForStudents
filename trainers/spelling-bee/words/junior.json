@@ -1,0 +1,2826 @@
+{
+  "id": "junior",
+  "title": "Junior",
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "Round 1",
+      "words": [
+        {
+          "word": "baby",
+          "translation": "ребёнок"
+        },
+        {
+          "word": "back",
+          "translation": "спина"
+        },
+        {
+          "word": "bag",
+          "translation": "рюкзак"
+        },
+        {
+          "word": "bake",
+          "translation": "печь"
+        },
+        {
+          "word": "ball",
+          "translation": "мяч"
+        },
+        {
+          "word": "bath",
+          "translation": "ванна"
+        },
+        {
+          "word": "bean",
+          "translation": "фасоль"
+        },
+        {
+          "word": "bed",
+          "translation": "кровать"
+        },
+        {
+          "word": "bird",
+          "translation": "птица"
+        },
+        {
+          "word": "board",
+          "translation": "доска"
+        },
+        {
+          "word": "book",
+          "translation": "книга"
+        },
+        {
+          "word": "boy",
+          "translation": "мальчик"
+        },
+        {
+          "word": "bread",
+          "translation": "хлеб"
+        },
+        {
+          "word": "broom",
+          "translation": "метла"
+        },
+        {
+          "word": "brother",
+          "translation": "брат"
+        },
+        {
+          "word": "brush",
+          "translation": "кисть"
+        },
+        {
+          "word": "busy",
+          "translation": "занятый"
+        },
+        {
+          "word": "cake",
+          "translation": "торт"
+        },
+        {
+          "word": "call",
+          "translation": "звонить"
+        },
+        {
+          "word": "chair",
+          "translation": "стул"
+        },
+        {
+          "word": "check",
+          "translation": "чек / проверять"
+        },
+        {
+          "word": "chin",
+          "translation": "подбородок"
+        },
+        {
+          "word": "clean",
+          "translation": "чистить"
+        },
+        {
+          "word": "cleaner",
+          "translation": "чистящее средство"
+        },
+        {
+          "word": "clock",
+          "translation": "часы"
+        },
+        {
+          "word": "close",
+          "translation": "закрывать"
+        },
+        {
+          "word": "closet",
+          "translation": "шкаф"
+        },
+        {
+          "word": "cold",
+          "translation": "холодный"
+        },
+        {
+          "word": "come",
+          "translation": "приходить"
+        },
+        {
+          "word": "cook",
+          "translation": "повар"
+        },
+        {
+          "word": "cookie",
+          "translation": "печенье"
+        },
+        {
+          "word": "corn",
+          "translation": "кукуруза"
+        },
+        {
+          "word": "cow",
+          "translation": "корова"
+        },
+        {
+          "word": "cry",
+          "translation": "плакать"
+        },
+        {
+          "word": "dark",
+          "translation": "темный"
+        },
+        {
+          "word": "deep",
+          "translation": "глубокий"
+        },
+        {
+          "word": "desk",
+          "translation": "парта"
+        },
+        {
+          "word": "dog",
+          "translation": "собака"
+        },
+        {
+          "word": "door",
+          "translation": "дверь"
+        },
+        {
+          "word": "down",
+          "translation": "вниз"
+        },
+        {
+          "word": "draw",
+          "translation": "рисовать"
+        },
+        {
+          "word": "drink",
+          "translation": "пить"
+        },
+        {
+          "word": "duck",
+          "translation": "утка"
+        },
+        {
+          "word": "easy",
+          "translation": "легко"
+        },
+        {
+          "word": "egg",
+          "translation": "яйцо"
+        },
+        {
+          "word": "fall",
+          "translation": "падать"
+        },
+        {
+          "word": "fast",
+          "translation": "быстро"
+        },
+        {
+          "word": "father",
+          "translation": "отец"
+        },
+        {
+          "word": "find",
+          "translation": "найти"
+        },
+        {
+          "word": "fire",
+          "translation": "огонь"
+        },
+        {
+          "word": "fish",
+          "translation": "рыба"
+        },
+        {
+          "word": "flat",
+          "translation": "квартира"
+        },
+        {
+          "word": "floor",
+          "translation": "пол"
+        },
+        {
+          "word": "flower",
+          "translation": "цветок"
+        },
+        {
+          "word": "foot",
+          "translation": "стопа"
+        },
+        {
+          "word": "fork",
+          "translation": "вилка"
+        },
+        {
+          "word": "free",
+          "translation": "свободный"
+        },
+        {
+          "word": "friend",
+          "translation": "друг"
+        },
+        {
+          "word": "get",
+          "translation": "получить"
+        },
+        {
+          "word": "girl",
+          "translation": "девочка"
+        },
+        {
+          "word": "give",
+          "translation": "давать"
+        },
+        {
+          "word": "goat",
+          "translation": "коза"
+        },
+        {
+          "word": "grey",
+          "translation": "серый"
+        },
+        {
+          "word": "grow",
+          "translation": "расти"
+        },
+        {
+          "word": "hand",
+          "translation": "рука"
+        },
+        {
+          "word": "hard",
+          "translation": "жесткий"
+        },
+        {
+          "word": "hat",
+          "translation": "шляпа"
+        },
+        {
+          "word": "head",
+          "translation": "голова"
+        },
+        {
+          "word": "hear",
+          "translation": "слышать"
+        },
+        {
+          "word": "help",
+          "translation": "помогать"
+        },
+        {
+          "word": "hold",
+          "translation": "держать"
+        },
+        {
+          "word": "horse",
+          "translation": "лошадь"
+        },
+        {
+          "word": "house",
+          "translation": "дом"
+        },
+        {
+          "word": "join",
+          "translation": "присоединиться"
+        },
+        {
+          "word": "juice",
+          "translation": "сок"
+        },
+        {
+          "word": "jump",
+          "translation": "прыгать"
+        },
+        {
+          "word": "key",
+          "translation": "ключ"
+        },
+        {
+          "word": "kind",
+          "translation": "добрый"
+        },
+        {
+          "word": "knife",
+          "translation": "нож"
+        },
+        {
+          "word": "lamp",
+          "translation": "настольная лампа"
+        },
+        {
+          "word": "late",
+          "translation": "поздний"
+        },
+        {
+          "word": "lazy",
+          "translation": "ленивый"
+        },
+        {
+          "word": "leaf",
+          "translation": "лист"
+        },
+        {
+          "word": "like",
+          "translation": "нравиться"
+        },
+        {
+          "word": "listen",
+          "translation": "слушать"
+        },
+        {
+          "word": "long",
+          "translation": "длинный"
+        },
+        {
+          "word": "loud",
+          "translation": "громко"
+        },
+        {
+          "word": "love",
+          "translation": "любить"
+        },
+        {
+          "word": "make",
+          "translation": "делать, создавать"
+        },
+        {
+          "word": "man",
+          "translation": "мужчина"
+        },
+        {
+          "word": "map",
+          "translation": "карта"
+        },
+        {
+          "word": "meat",
+          "translation": "мясо"
+        },
+        {
+          "word": "milk",
+          "translation": "молоко"
+        },
+        {
+          "word": "mom",
+          "translation": "мама"
+        },
+        {
+          "word": "moon",
+          "translation": "луна"
+        },
+        {
+          "word": "mother",
+          "translation": "мать"
+        },
+        {
+          "word": "mouse",
+          "translation": "мышь"
+        },
+        {
+          "word": "move",
+          "translation": "двигаться"
+        },
+        {
+          "word": "nail",
+          "translation": "ноготь"
+        },
+        {
+          "word": "neck",
+          "translation": "шея"
+        },
+        {
+          "word": "nose",
+          "translation": "нос"
+        },
+        {
+          "word": "onion",
+          "translation": "лук"
+        },
+        {
+          "word": "open",
+          "translation": "открыть"
+        },
+        {
+          "word": "oven",
+          "translation": "духовка"
+        },
+        {
+          "word": "pan",
+          "translation": "сковорода"
+        },
+        {
+          "word": "pea",
+          "translation": "горох"
+        },
+        {
+          "word": "pen",
+          "translation": "ручка"
+        },
+        {
+          "word": "pencil",
+          "translation": "карандаш"
+        },
+        {
+          "word": "pilot",
+          "translation": "пилот"
+        },
+        {
+          "word": "plate",
+          "translation": "тарелка"
+        },
+        {
+          "word": "play",
+          "translation": "играть"
+        },
+        {
+          "word": "rain",
+          "translation": "дождь"
+        },
+        {
+          "word": "read",
+          "translation": "читать"
+        },
+        {
+          "word": "rice",
+          "translation": "рис"
+        },
+        {
+          "word": "road",
+          "translation": "дорога"
+        },
+        {
+          "word": "room",
+          "translation": "комната"
+        },
+        {
+          "word": "rug",
+          "translation": "ковёр"
+        },
+        {
+          "word": "school",
+          "translation": "школа"
+        },
+        {
+          "word": "sheet",
+          "translation": "простыня"
+        },
+        {
+          "word": "shelf",
+          "translation": "полка"
+        },
+        {
+          "word": "show",
+          "translation": "показывать"
+        },
+        {
+          "word": "sing",
+          "translation": "петь"
+        },
+        {
+          "word": "sink",
+          "translation": "умывальник"
+        },
+        {
+          "word": "sister",
+          "translation": "сестра"
+        },
+        {
+          "word": "sleep",
+          "translation": "спать"
+        },
+        {
+          "word": "slim",
+          "translation": "стройный"
+        },
+        {
+          "word": "smile",
+          "translation": "улыбаться"
+        },
+        {
+          "word": "snow",
+          "translation": "снег"
+        },
+        {
+          "word": "soap",
+          "translation": "мыло"
+        },
+        {
+          "word": "sofa",
+          "translation": "диван"
+        },
+        {
+          "word": "soft",
+          "translation": "мягкий"
+        },
+        {
+          "word": "spoon",
+          "translation": "ложка"
+        },
+        {
+          "word": "star",
+          "translation": "звезда"
+        },
+        {
+          "word": "start",
+          "translation": "начать"
+        },
+        {
+          "word": "stone",
+          "translation": "камень"
+        },
+        {
+          "word": "stove",
+          "translation": "плита"
+        },
+        {
+          "word": "student",
+          "translation": "ученик"
+        },
+        {
+          "word": "table",
+          "translation": "стол"
+        },
+        {
+          "word": "take",
+          "translation": "брать"
+        },
+        {
+          "word": "talk",
+          "translation": "разговаривать"
+        },
+        {
+          "word": "tall",
+          "translation": "высокий"
+        },
+        {
+          "word": "tree",
+          "translation": "дерево"
+        },
+        {
+          "word": "ugly",
+          "translation": "уродливый"
+        },
+        {
+          "word": "walk",
+          "translation": "ходить"
+        },
+        {
+          "word": "wall",
+          "translation": "стена"
+        },
+        {
+          "word": "wash",
+          "translation": "мыть"
+        },
+        {
+          "word": "watch",
+          "translation": "смотреть"
+        },
+        {
+          "word": "water",
+          "translation": "вода"
+        },
+        {
+          "word": "write",
+          "translation": "писать"
+        },
+        {
+          "word": "couch",
+          "translation": "диван"
+        }
+      ]
+    },
+    {
+      "id": "semi-final",
+      "title": "Semi Final",
+      "words": [
+        {
+          "word": "bathtub",
+          "translation": "ванна"
+        },
+        {
+          "word": "abroad",
+          "translation": "за границей"
+        },
+        {
+          "word": "academic",
+          "translation": "академическое"
+        },
+        {
+          "word": "accident",
+          "translation": "несчастный случай"
+        },
+        {
+          "word": "achieve",
+          "translation": "достигать"
+        },
+        {
+          "word": "acquaintance",
+          "translation": "знакомство"
+        },
+        {
+          "word": "advantage",
+          "translation": "преимущество"
+        },
+        {
+          "word": "adventure",
+          "translation": "приключение"
+        },
+        {
+          "word": "advice",
+          "translation": "совет"
+        },
+        {
+          "word": "agree",
+          "translation": "соглашаться"
+        },
+        {
+          "word": "allow",
+          "translation": "позволять"
+        },
+        {
+          "word": "already",
+          "translation": "уже"
+        },
+        {
+          "word": "ambiguous",
+          "translation": "двусмысленный"
+        },
+        {
+          "word": "ambition",
+          "translation": "амбиции"
+        },
+        {
+          "word": "ambulance",
+          "translation": "скорая помощь"
+        },
+        {
+          "word": "anarchist",
+          "translation": "анархист"
+        },
+        {
+          "word": "answer",
+          "translation": "отвечать"
+        },
+        {
+          "word": "appendix",
+          "translation": "приложение"
+        },
+        {
+          "word": "arbitrator",
+          "translation": "арбитр"
+        },
+        {
+          "word": "armchair",
+          "translation": "кресло"
+        },
+        {
+          "word": "autobiography",
+          "translation": "автобиография"
+        },
+        {
+          "word": "battery",
+          "translation": "батарея"
+        },
+        {
+          "word": "beetroot",
+          "translation": "свёкла"
+        },
+        {
+          "word": "behave",
+          "translation": "вести себя"
+        },
+        {
+          "word": "believe",
+          "translation": "верить"
+        },
+        {
+          "word": "beneficiary",
+          "translation": "бенефициар"
+        },
+        {
+          "word": "bibliography",
+          "translation": "библиография"
+        },
+        {
+          "word": "blanket",
+          "translation": "одеяло"
+        },
+        {
+          "word": "broccoli",
+          "translation": "брокколи"
+        },
+        {
+          "word": "brochure",
+          "translation": "брошюра"
+        },
+        {
+          "word": "bystander",
+          "translation": "прохожий"
+        },
+        {
+          "word": "cabbage",
+          "translation": "капуста"
+        },
+        {
+          "word": "camouflage",
+          "translation": "камуфляж"
+        },
+        {
+          "word": "capital",
+          "translation": "столица"
+        },
+        {
+          "word": "careful",
+          "translation": "осторожный"
+        },
+        {
+          "word": "carpet",
+          "translation": "ковёр"
+        },
+        {
+          "word": "carriage",
+          "translation": "вагон"
+        },
+        {
+          "word": "cartoon",
+          "translation": "мультфильм"
+        },
+        {
+          "word": "catastrophe",
+          "translation": "катастрофа"
+        },
+        {
+          "word": "cauliflower",
+          "translation": "цветная капуста"
+        },
+        {
+          "word": "ceiling",
+          "translation": "потолок"
+        },
+        {
+          "word": "celebrate",
+          "translation": "праздновать"
+        },
+        {
+          "word": "century",
+          "translation": "век"
+        },
+        {
+          "word": "change",
+          "translation": "изменять"
+        },
+        {
+          "word": "character",
+          "translation": "персонаж"
+        },
+        {
+          "word": "chauffer",
+          "translation": "личный водитель"
+        },
+        {
+          "word": "childish",
+          "translation": "ребяческий"
+        },
+        {
+          "word": "civilian",
+          "translation": "гражданский"
+        },
+        {
+          "word": "classified",
+          "translation": "классифицированный"
+        },
+        {
+          "word": "clear",
+          "translation": "ясный"
+        },
+        {
+          "word": "clever",
+          "translation": "умный"
+        },
+        {
+          "word": "comfortable",
+          "translation": "удобный"
+        },
+        {
+          "word": "communication",
+          "translation": "общение"
+        },
+        {
+          "word": "community",
+          "translation": "сообщество"
+        },
+        {
+          "word": "competition",
+          "translation": "соревнование"
+        },
+        {
+          "word": "compulsory",
+          "translation": "обязательный"
+        },
+        {
+          "word": "confident",
+          "translation": "уверенный"
+        },
+        {
+          "word": "church",
+          "translation": "церковь"
+        },
+        {
+          "word": "confused",
+          "translation": "смущенный"
+        },
+        {
+          "word": "contents",
+          "translation": "содержание"
+        },
+        {
+          "word": "continue",
+          "translation": "продолжать"
+        },
+        {
+          "word": "controversial",
+          "translation": "спорный"
+        },
+        {
+          "word": "courage",
+          "translation": "храбрость"
+        },
+        {
+          "word": "creativity",
+          "translation": "креативность"
+        },
+        {
+          "word": "crossroads",
+          "translation": "перекресток"
+        },
+        {
+          "word": "crossword",
+          "translation": "кроссворд"
+        },
+        {
+          "word": "crowded",
+          "translation": "переполненный"
+        },
+        {
+          "word": "curtains",
+          "translation": "шторы"
+        },
+        {
+          "word": "cylindrical",
+          "translation": "цилиндрический"
+        },
+        {
+          "word": "daily",
+          "translation": "ежедневный"
+        },
+        {
+          "word": "decide",
+          "translation": "решать"
+        },
+        {
+          "word": "decision",
+          "translation": "решение"
+        },
+        {
+          "word": "deficiency",
+          "translation": "недостаток"
+        },
+        {
+          "word": "deliberately",
+          "translation": "намеренно"
+        },
+        {
+          "word": "delicious",
+          "translation": "вкусный"
+        },
+        {
+          "word": "dependent",
+          "translation": "зависимый"
+        },
+        {
+          "word": "detention",
+          "translation": "заключение"
+        },
+        {
+          "word": "determination",
+          "translation": "решимость"
+        },
+        {
+          "word": "develop",
+          "translation": "развивать"
+        },
+        {
+          "word": "device",
+          "translation": "устройство"
+        },
+        {
+          "word": "dictionary",
+          "translation": "словарь"
+        },
+        {
+          "word": "discover",
+          "translation": "открывать"
+        },
+        {
+          "word": "drawer",
+          "translation": "ящик"
+        },
+        {
+          "word": "dream",
+          "translation": "мечтать"
+        },
+        {
+          "word": "eggplant",
+          "translation": "баклажан"
+        },
+        {
+          "word": "electric",
+          "translation": "электрический"
+        },
+        {
+          "word": "encyclopedia",
+          "translation": "энциклопедия"
+        },
+        {
+          "word": "enigma",
+          "translation": "загадка"
+        },
+        {
+          "word": "environment",
+          "translation": "окружающая среда"
+        },
+        {
+          "word": "eraser",
+          "translation": "ластик"
+        },
+        {
+          "word": "excited",
+          "translation": "возбужденный"
+        },
+        {
+          "word": "experiment",
+          "translation": "эксперимент"
+        },
+        {
+          "word": "finish",
+          "translation": "заканчивать"
+        },
+        {
+          "word": "footnote",
+          "translation": "сноска"
+        },
+        {
+          "word": "foreign",
+          "translation": "иностранный"
+        },
+        {
+          "word": "forgetful",
+          "translation": "забывчивый"
+        },
+        {
+          "word": "fridge",
+          "translation": "холодильник"
+        },
+        {
+          "word": "future",
+          "translation": "будущее"
+        },
+        {
+          "word": "garlic",
+          "translation": "чеснок"
+        },
+        {
+          "word": "generous",
+          "translation": "щедрый"
+        },
+        {
+          "word": "genuine",
+          "translation": "подлинный"
+        },
+        {
+          "word": "glossary",
+          "translation": "глоссарий"
+        },
+        {
+          "word": "guidebook",
+          "translation": "путеводитель"
+        },
+        {
+          "word": "guilty",
+          "translation": "виновный"
+        },
+        {
+          "word": "headline",
+          "translation": "заголовок"
+        },
+        {
+          "word": "healthy",
+          "translation": "здоровый"
+        },
+        {
+          "word": "helpless",
+          "translation": "беспомощный"
+        },
+        {
+          "word": "history",
+          "translation": "история"
+        },
+        {
+          "word": "honest",
+          "translation": "честный"
+        },
+        {
+          "word": "horoscope",
+          "translation": "гороскоп"
+        },
+        {
+          "word": "horrible",
+          "translation": "ужасный"
+        },
+        {
+          "word": "improvement",
+          "translation": "улучшение"
+        },
+        {
+          "word": "indicator",
+          "translation": "индикатор"
+        },
+        {
+          "word": "interval",
+          "translation": "интервал"
+        },
+        {
+          "word": "invent",
+          "translation": "изобретать"
+        },
+        {
+          "word": "invite",
+          "translation": "приглашать"
+        },
+        {
+          "word": "island",
+          "translation": "остров"
+        },
+        {
+          "word": "journey",
+          "translation": "путешествие"
+        },
+        {
+          "word": "knowledge",
+          "translation": "знание"
+        },
+        {
+          "word": "laugh",
+          "translation": "смеяться"
+        },
+        {
+          "word": "lazy",
+          "translation": "ленивый"
+        },
+        {
+          "word": "learn",
+          "translation": "учить"
+        },
+        {
+          "word": "lettuce",
+          "translation": "салат (листья)"
+        },
+        {
+          "word": "light",
+          "translation": "свет"
+        },
+        {
+          "word": "luggage",
+          "translation": "багаж"
+        },
+        {
+          "word": "machine",
+          "translation": "машина"
+        },
+        {
+          "word": "mediator",
+          "translation": "посредник"
+        },
+        {
+          "word": "memory",
+          "translation": "память"
+        },
+        {
+          "word": "mirror",
+          "translation": "зеркало"
+        },
+        {
+          "word": "mistake",
+          "translation": "ошибка"
+        },
+        {
+          "word": "moment",
+          "translation": "момент"
+        },
+        {
+          "word": "mountain",
+          "translation": "гора"
+        },
+        {
+          "word": "nationalist",
+          "translation": "националист"
+        },
+        {
+          "word": "neighbour",
+          "translation": "сосед"
+        },
+        {
+          "word": "nervous",
+          "translation": "нервный"
+        },
+        {
+          "word": "nursery",
+          "translation": "детский сад"
+        },
+        {
+          "word": "newspaper",
+          "translation": "газета"
+        },
+        {
+          "word": "noise",
+          "translation": "шум"
+        },
+        {
+          "word": "observer",
+          "translation": "наблюдатель"
+        },
+        {
+          "word": "opinion",
+          "translation": "мнение"
+        },
+        {
+          "word": "opportunity",
+          "translation": "возможность"
+        },
+        {
+          "word": "paperback",
+          "translation": "мягкая обложка"
+        },
+        {
+          "word": "parasite",
+          "translation": "паразит"
+        },
+        {
+          "word": "patient",
+          "translation": "терпеливый"
+        },
+        {
+          "word": "payment",
+          "translation": "оплата"
+        },
+        {
+          "word": "patriot",
+          "translation": "патриот"
+        },
+        {
+          "word": "peaceful",
+          "translation": "спокойный"
+        },
+        {
+          "word": "pepper",
+          "translation": "перец"
+        },
+        {
+          "word": "personality",
+          "translation": "личность"
+        },
+        {
+          "word": "pillow",
+          "translation": "подушка"
+        },
+        {
+          "word": "platform",
+          "translation": "платформа"
+        },
+        {
+          "word": "playground",
+          "translation": "игровая площадка"
+        },
+        {
+          "word": "polite",
+          "translation": "вежливый"
+        },
+        {
+          "word": "popular",
+          "translation": "популярный"
+        },
+        {
+          "word": "possible",
+          "translation": "возможный"
+        },
+        {
+          "word": "promise",
+          "translation": "обещание"
+        },
+        {
+          "word": "pumpkin",
+          "translation": "тыква"
+        },
+        {
+          "word": "purpose",
+          "translation": "цель"
+        },
+        {
+          "word": "radish",
+          "translation": "редиска"
+        },
+        {
+          "word": "rebel",
+          "translation": "бунтарь"
+        },
+        {
+          "word": "recipient",
+          "translation": "получатель"
+        },
+        {
+          "word": "refrigerator",
+          "translation": "холодильник"
+        },
+        {
+          "word": "register",
+          "translation": "регистр"
+        },
+        {
+          "word": "rehearsal",
+          "translation": "репетиция"
+        },
+        {
+          "word": "research",
+          "translation": "исследование"
+        },
+        {
+          "word": "respect",
+          "translation": "уважение"
+        },
+        {
+          "word": "responsibility",
+          "translation": "ответственность"
+        },
+        {
+          "word": "responsible",
+          "translation": "ответственный"
+        },
+        {
+          "word": "robot",
+          "translation": "робот"
+        },
+        {
+          "word": "rude",
+          "translation": "грубый"
+        },
+        {
+          "word": "serious",
+          "translation": "серьёзный"
+        },
+        {
+          "word": "shampoo",
+          "translation": "шампунь"
+        },
+        {
+          "word": "shower",
+          "translation": "душ"
+        },
+        {
+          "word": "shy",
+          "translation": "застенчивый"
+        },
+        {
+          "word": "speedometer",
+          "translation": "спидометр"
+        },
+        {
+          "word": "spinach",
+          "translation": "шпинат"
+        },
+        {
+          "word": "stand",
+          "translation": "стоять"
+        },
+        {
+          "word": "success",
+          "translation": "успех"
+        },
+        {
+          "word": "tabloid",
+          "translation": "таблоид"
+        },
+        {
+          "word": "teacher",
+          "translation": "учитель"
+        },
+        {
+          "word": "television",
+          "translation": "телевизор"
+        },
+        {
+          "word": "ticket",
+          "translation": "билет"
+        },
+        {
+          "word": "toilet",
+          "translation": "туалет"
+        },
+        {
+          "word": "toothbrush",
+          "translation": "зубная щётка"
+        },
+        {
+          "word": "toothpaste",
+          "translation": "зубная паста"
+        },
+        {
+          "word": "towel",
+          "translation": "полотенце"
+        },
+        {
+          "word": "trash",
+          "translation": "мусор"
+        },
+        {
+          "word": "travel",
+          "translation": "путешествовать"
+        },
+        {
+          "word": "trolley",
+          "translation": "тележка"
+        },
+        {
+          "word": "unload",
+          "translation": "разгружать"
+        },
+        {
+          "word": "vacation",
+          "translation": "отпуск"
+        },
+        {
+          "word": "village",
+          "translation": "деревня"
+        },
+        {
+          "word": "wardrobe",
+          "translation": "шкаф"
+        },
+        {
+          "word": "wasp",
+          "translation": "оса"
+        },
+        {
+          "word": "window",
+          "translation": "окно"
+        },
+        {
+          "word": "windscreen",
+          "translation": "ветровое стекло"
+        },
+        {
+          "word": "whistle",
+          "translation": "свистеть"
+        },
+        {
+          "word": "woman",
+          "translation": "женщина"
+        },
+        {
+          "word": "worth",
+          "translation": "стоить (имеет ценность)"
+        },
+        {
+          "word": "zucchini",
+          "translation": "кабачок"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Final",
+      "words": [
+        {
+          "word": "resident",
+          "translation": "житель"
+        },
+        {
+          "word": "ability",
+          "translation": "способность"
+        },
+        {
+          "word": "accountable",
+          "translation": "подотчетный"
+        },
+        {
+          "word": "accusation",
+          "translation": "обвинение"
+        },
+        {
+          "word": "accurate",
+          "translation": "точный"
+        },
+        {
+          "word": "achievement",
+          "translation": "достижение"
+        },
+        {
+          "word": "acquire",
+          "translation": "приобретать"
+        },
+        {
+          "word": "acquittal",
+          "translation": "оправдание"
+        },
+        {
+          "word": "adaptation",
+          "translation": "адаптация"
+        },
+        {
+          "word": "adjacent",
+          "translation": "соседний"
+        },
+        {
+          "word": "adversary",
+          "translation": "противник"
+        },
+        {
+          "word": "advertisement",
+          "translation": "реклама"
+        },
+        {
+          "word": "ambitious",
+          "translation": "амбициозный"
+        },
+        {
+          "word": "advocacy",
+          "translation": "защита"
+        },
+        {
+          "word": "aesthetic",
+          "translation": "эстетический"
+        },
+        {
+          "word": "affliction",
+          "translation": "страдание"
+        },
+        {
+          "word": "aftermath",
+          "translation": "последствия"
+        },
+        {
+          "word": "agitation",
+          "translation": "волнение"
+        },
+        {
+          "word": "allegiance",
+          "translation": "верность"
+        },
+        {
+          "word": "altruism",
+          "translation": "альтруизм"
+        },
+        {
+          "word": "ambiguity",
+          "translation": "неоднозначность"
+        },
+        {
+          "word": "amuse",
+          "translation": "развлекать"
+        },
+        {
+          "word": "anachronism",
+          "translation": "анахронизм"
+        },
+        {
+          "word": "analogy",
+          "translation": "аналогия"
+        },
+        {
+          "word": "animation",
+          "translation": "анимация"
+        },
+        {
+          "word": "annotation",
+          "translation": "аннотация"
+        },
+        {
+          "word": "antibiotic",
+          "translation": "антибиотик"
+        },
+        {
+          "word": "anticipated",
+          "translation": "ожидаемый"
+        },
+        {
+          "word": "anxious",
+          "translation": "тревожный"
+        },
+        {
+          "word": "apparently",
+          "translation": "по-видимому"
+        },
+        {
+          "word": "appeal",
+          "translation": "обращение, призыв"
+        },
+        {
+          "word": "apprenticeship",
+          "translation": "ученичество"
+        },
+        {
+          "word": "arithmetic",
+          "translation": "арифметика"
+        },
+        {
+          "word": "arrive",
+          "translation": "прибывать"
+        },
+        {
+          "word": "articulate",
+          "translation": "четко выражать"
+        },
+        {
+          "word": "aspiration",
+          "translation": "стремление"
+        },
+        {
+          "word": "astronaut",
+          "translation": "астронавт"
+        },
+        {
+          "word": "aubergine",
+          "translation": "баклажан"
+        },
+        {
+          "word": "auction",
+          "translation": "аукцион"
+        },
+        {
+          "word": "autonomy",
+          "translation": "автономия"
+        },
+        {
+          "word": "bargaining",
+          "translation": "торг, переговоры"
+        },
+        {
+          "word": "barrier",
+          "translation": "препятствие"
+        },
+        {
+          "word": "behavior",
+          "translation": "поведение"
+        },
+        {
+          "word": "benefit",
+          "translation": "польза, выгода"
+        },
+        {
+          "word": "biochemistry",
+          "translation": "биохимия"
+        },
+        {
+          "word": "blend",
+          "translation": "смесь, смешивать"
+        },
+        {
+          "word": "boarding",
+          "translation": "пансион / посадка"
+        },
+        {
+          "word": "bracelet",
+          "translation": "браслет"
+        },
+        {
+          "word": "bright",
+          "translation": "яркий, умный"
+        },
+        {
+          "word": "brilliance",
+          "translation": "блеск, гениальность"
+        },
+        {
+          "word": "bureaucracy",
+          "translation": "бюрократия"
+        },
+        {
+          "word": "cathedral",
+          "translation": "собор"
+        },
+        {
+          "word": "cardigan",
+          "translation": "кардиган"
+        },
+        {
+          "word": "celebrity",
+          "translation": "знаменитость"
+        },
+        {
+          "word": "certainly",
+          "translation": "конечно"
+        },
+        {
+          "word": "charming",
+          "translation": "обаятельный"
+        },
+        {
+          "word": "checkout",
+          "translation": "касса"
+        },
+        {
+          "word": "chimney",
+          "translation": "дымоход"
+        },
+        {
+          "word": "choking",
+          "translation": "удушье"
+        },
+        {
+          "word": "circuit",
+          "translation": "трасса"
+        },
+        {
+          "word": "cloudy",
+          "translation": "облачный"
+        },
+        {
+          "word": "coach",
+          "translation": "тренер, автобус"
+        },
+        {
+          "word": "coherent",
+          "translation": "связный, логичный"
+        },
+        {
+          "word": "colossal",
+          "translation": "колоссальный"
+        },
+        {
+          "word": "commencement",
+          "translation": "начало, выпускной"
+        },
+        {
+          "word": "commercial",
+          "translation": "реклама, коммерческий"
+        },
+        {
+          "word": "comparison",
+          "translation": "сравнение"
+        },
+        {
+          "word": "compensate",
+          "translation": "компенсировать"
+        },
+        {
+          "word": "competitive",
+          "translation": "конкурентный"
+        },
+        {
+          "word": "compendium",
+          "translation": "краткое изложение, справочник"
+        },
+        {
+          "word": "conceptual",
+          "translation": "концептуальный"
+        },
+        {
+          "word": "confess",
+          "translation": "признаваться"
+        },
+        {
+          "word": "confidential",
+          "translation": "конфиденциальный"
+        },
+        {
+          "word": "confinement",
+          "translation": "ограничение, заключение"
+        },
+        {
+          "word": "connect",
+          "translation": "соединять"
+        },
+        {
+          "word": "conscientious",
+          "translation": "добросовестный"
+        },
+        {
+          "word": "consciousness",
+          "translation": "сознание"
+        },
+        {
+          "word": "constitute",
+          "translation": "составлять"
+        },
+        {
+          "word": "context",
+          "translation": "контекст"
+        },
+        {
+          "word": "contradict",
+          "translation": "противоречить"
+        },
+        {
+          "word": "cozy",
+          "translation": "уютный"
+        },
+        {
+          "word": "crowded",
+          "translation": "многолюдный"
+        },
+        {
+          "word": "culpable",
+          "translation": "виновный"
+        },
+        {
+          "word": "debate",
+          "translation": "обсуждать, дебаты"
+        },
+        {
+          "word": "deck",
+          "translation": "палуба"
+        },
+        {
+          "word": "deduce",
+          "translation": "делать вывод"
+        },
+        {
+          "word": "delusion",
+          "translation": "заблуждение"
+        },
+        {
+          "word": "democracy",
+          "translation": "демократия"
+        },
+        {
+          "word": "demolish",
+          "translation": "сносить, разрушать"
+        },
+        {
+          "word": "demonstrate",
+          "translation": "демонстрировать"
+        },
+        {
+          "word": "depict",
+          "translation": "изображать"
+        },
+        {
+          "word": "detonate",
+          "translation": "взрывать"
+        },
+        {
+          "word": "diagnosis",
+          "translation": "диагноз"
+        },
+        {
+          "word": "dialect",
+          "translation": "диалект"
+        },
+        {
+          "word": "discourage",
+          "translation": "отговаривать"
+        },
+        {
+          "word": "divorced",
+          "translation": "разведённый"
+        },
+        {
+          "word": "drought",
+          "translation": "засуха"
+        },
+        {
+          "word": "ecstasy",
+          "translation": "экстаз"
+        },
+        {
+          "word": "educated",
+          "translation": "образованный"
+        },
+        {
+          "word": "enhance",
+          "translation": "улучшать"
+        },
+        {
+          "word": "enlist",
+          "translation": "записаться, завербоваться"
+        },
+        {
+          "word": "enroll",
+          "translation": "записываться"
+        },
+        {
+          "word": "employed",
+          "translation": "трудоустроенный"
+        },
+        {
+          "word": "equilibrium",
+          "translation": "равновесие"
+        },
+        {
+          "word": "equivalent",
+          "translation": "эквивалент"
+        },
+        {
+          "word": "especially",
+          "translation": "особенно"
+        },
+        {
+          "word": "expand",
+          "translation": "расширять"
+        },
+        {
+          "word": "expect",
+          "translation": "ожидать"
+        },
+        {
+          "word": "expedition",
+          "translation": "экспедиция"
+        },
+        {
+          "word": "extrovert",
+          "translation": "экстраверт"
+        },
+        {
+          "word": "famine",
+          "translation": "голод"
+        },
+        {
+          "word": "fashionable",
+          "translation": "модный"
+        },
+        {
+          "word": "feasible",
+          "translation": "осуществимый"
+        },
+        {
+          "word": "feign",
+          "translation": "притворяться"
+        },
+        {
+          "word": "fiction",
+          "translation": "вымысел, художественная литература"
+        },
+        {
+          "word": "flatmate",
+          "translation": "сосед по квартире"
+        },
+        {
+          "word": "flee",
+          "translation": "бежать, спасаться бегством"
+        },
+        {
+          "word": "foggy",
+          "translation": "туманный"
+        },
+        {
+          "word": "forecast",
+          "translation": "прогноз"
+        },
+        {
+          "word": "forgetful",
+          "translation": "забывчивый"
+        },
+        {
+          "word": "fortune",
+          "translation": "судьба / удача"
+        },
+        {
+          "word": "fragile",
+          "translation": "хрупкий"
+        },
+        {
+          "word": "freelance",
+          "translation": "фриланс"
+        },
+        {
+          "word": "frightened",
+          "translation": "испуганный"
+        },
+        {
+          "word": "funding",
+          "translation": "финансирование"
+        },
+        {
+          "word": "gazette",
+          "translation": "бюллетень, газета"
+        },
+        {
+          "word": "giraffe",
+          "translation": "жираф"
+        },
+        {
+          "word": "government",
+          "translation": "правительство"
+        },
+        {
+          "word": "gravitas",
+          "translation": "серьезность"
+        },
+        {
+          "word": "harbour",
+          "translation": "порт"
+        },
+        {
+          "word": "healthy",
+          "translation": "здоровый"
+        },
+        {
+          "word": "helpful",
+          "translation": "полезный"
+        },
+        {
+          "word": "historic",
+          "translation": "исторический"
+        },
+        {
+          "word": "holiday",
+          "translation": "праздник, отпуск"
+        },
+        {
+          "word": "hopeless",
+          "translation": "безнадёжный"
+        },
+        {
+          "word": "ideology",
+          "translation": "идеология"
+        },
+        {
+          "word": "immature",
+          "translation": "незрелый"
+        },
+        {
+          "word": "inclusion",
+          "translation": "включение"
+        },
+        {
+          "word": "independent",
+          "translation": "независимый"
+        },
+        {
+          "word": "index",
+          "translation": "указатель"
+        },
+        {
+          "word": "infection",
+          "translation": "инфекция"
+        },
+        {
+          "word": "inflation",
+          "translation": "инфляция"
+        },
+        {
+          "word": "influence",
+          "translation": "влияние"
+        },
+        {
+          "word": "inherit",
+          "translation": "наследовать"
+        },
+        {
+          "word": "inject",
+          "translation": "вводить (укол)"
+        },
+        {
+          "word": "inquire",
+          "translation": "спрашивать, узнавать"
+        },
+        {
+          "word": "insight",
+          "translation": "понимание"
+        },
+        {
+          "word": "instruct",
+          "translation": "обучать"
+        },
+        {
+          "word": "insurance",
+          "translation": "страховка"
+        },
+        {
+          "word": "interpret",
+          "translation": "переводить, интерпретировать"
+        },
+        {
+          "word": "intersection",
+          "translation": "перекресток"
+        },
+        {
+          "word": "interval",
+          "translation": "интервал"
+        },
+        {
+          "word": "invest",
+          "translation": "инвестировать"
+        },
+        {
+          "word": "jellyfish",
+          "translation": "медуза"
+        },
+        {
+          "word": "jewellery",
+          "translation": "украшения"
+        },
+        {
+          "word": "journal",
+          "translation": "журнал"
+        },
+        {
+          "word": "keypad",
+          "translation": "клавиатура, панель"
+        },
+        {
+          "word": "knock",
+          "translation": "ударять"
+        },
+        {
+          "word": "layman",
+          "translation": "непрофессионал"
+        },
+        {
+          "word": "leaflet",
+          "translation": "листовка"
+        },
+        {
+          "word": "leggings",
+          "translation": "легинсы"
+        },
+        {
+          "word": "lexicon",
+          "translation": "словарь"
+        },
+        {
+          "word": "lights",
+          "translation": "светофор"
+        },
+        {
+          "word": "loose",
+          "translation": "свободный"
+        },
+        {
+          "word": "luckily",
+          "translation": "к счастью"
+        },
+        {
+          "word": "luggage",
+          "translation": "багаж"
+        },
+        {
+          "word": "luxurious",
+          "translation": "роскошный"
+        },
+        {
+          "word": "mandatory",
+          "translation": "обязательный"
+        },
+        {
+          "word": "manual",
+          "translation": "руководство, ручной"
+        },
+        {
+          "word": "mechanics",
+          "translation": "механика"
+        },
+        {
+          "word": "memoir",
+          "translation": "мемуары"
+        },
+        {
+          "word": "misbehave",
+          "translation": "плохо себя вести"
+        },
+        {
+          "word": "mishap",
+          "translation": "неприятность"
+        },
+        {
+          "word": "moped",
+          "translation": "мопед"
+        },
+        {
+          "word": "mortgage",
+          "translation": "ипотека"
+        },
+        {
+          "word": "mosque",
+          "translation": "мечеть"
+        },
+        {
+          "word": "mosquito",
+          "translation": "комар"
+        },
+        {
+          "word": "motorway",
+          "translation": "автомагистраль"
+        },
+        {
+          "word": "murmur",
+          "translation": "бормотать"
+        },
+        {
+          "word": "necessitate",
+          "translation": "вызывать необходимость"
+        },
+        {
+          "word": "necklace",
+          "translation": "ожерелье"
+        },
+        {
+          "word": "obviously",
+          "translation": "очевидно"
+        },
+        {
+          "word": "occupation",
+          "translation": "занятие, профессия"
+        },
+        {
+          "word": "odometer",
+          "translation": "одометр"
+        },
+        {
+          "word": "opposite",
+          "translation": "противоположный"
+        },
+        {
+          "word": "optimist",
+          "translation": "оптимист"
+        },
+        {
+          "word": "opulent",
+          "translation": "роскошный"
+        },
+        {
+          "word": "outstanding",
+          "translation": "выдающийся"
+        },
+        {
+          "word": "panacea",
+          "translation": "панацея"
+        },
+        {
+          "word": "painkillers",
+          "translation": "обезболивающие"
+        },
+        {
+          "word": "pajamas",
+          "translation": "пижама"
+        },
+        {
+          "word": "paramedic van",
+          "translation": "машина скорой помощи"
+        },
+        {
+          "word": "partner",
+          "translation": "партнер"
+        },
+        {
+          "word": "passionate",
+          "translation": "страстный"
+        },
+        {
+          "word": "patience",
+          "translation": "терпение"
+        },
+        {
+          "word": "patio",
+          "translation": "внутренний дворик"
+        },
+        {
+          "word": "patterned",
+          "translation": "с узором"
+        },
+        {
+          "word": "pause",
+          "translation": "пауза"
+        },
+        {
+          "word": "performance",
+          "translation": "спектакль"
+        },
+        {
+          "word": "perplexed",
+          "translation": "озадаченный"
+        },
+        {
+          "word": "personality",
+          "translation": "личность"
+        },
+        {
+          "word": "pertinent",
+          "translation": "уместный"
+        },
+        {
+          "word": "pollution",
+          "translation": "загрязнение"
+        },
+        {
+          "word": "powerless",
+          "translation": "бессильный"
+        },
+        {
+          "word": "practice",
+          "translation": "практика"
+        },
+        {
+          "word": "presentation",
+          "translation": "презентация"
+        },
+        {
+          "word": "pretend",
+          "translation": "притворяться"
+        },
+        {
+          "word": "proceed",
+          "translation": "продолжать"
+        },
+        {
+          "word": "promise",
+          "translation": "обещать"
+        },
+        {
+          "word": "promote",
+          "translation": "повышать"
+        },
+        {
+          "word": "propose",
+          "translation": "предлагать"
+        },
+        {
+          "word": "prosperous",
+          "translation": "процветающий"
+        },
+        {
+          "word": "puzzle",
+          "translation": "головоломка"
+        },
+        {
+          "word": "receipt",
+          "translation": "квитанция"
+        },
+        {
+          "word": "receive",
+          "translation": "получать"
+        },
+        {
+          "word": "recreation area",
+          "translation": "зона отдыха"
+        },
+        {
+          "word": "reference",
+          "translation": "ссылка, справка"
+        },
+        {
+          "word": "reliant",
+          "translation": "зависимый"
+        },
+        {
+          "word": "remedy",
+          "translation": "средство, лекарство"
+        },
+        {
+          "word": "repent",
+          "translation": "раскаиваться"
+        },
+        {
+          "word": "resign",
+          "translation": "увольняться"
+        },
+        {
+          "word": "responsible",
+          "translation": "ответственный"
+        },
+        {
+          "word": "retire",
+          "translation": "выходить на пенсию"
+        },
+        {
+          "word": "ruins",
+          "translation": "руины"
+        },
+        {
+          "word": "ruminate",
+          "translation": "размышлять"
+        },
+        {
+          "word": "sailing",
+          "translation": "парусный спорт"
+        },
+        {
+          "word": "scholarly",
+          "translation": "академический"
+        },
+        {
+          "word": "sequel",
+          "translation": "продолжение"
+        },
+        {
+          "word": "shriek",
+          "translation": "визжать"
+        },
+        {
+          "word": "signal",
+          "translation": "сигнал"
+        },
+        {
+          "word": "situation",
+          "translation": "ситуация"
+        },
+        {
+          "word": "skeptic",
+          "translation": "скептик"
+        },
+        {
+          "word": "skillful",
+          "translation": "умелый"
+        },
+        {
+          "word": "slope",
+          "translation": "склон"
+        },
+        {
+          "word": "specialize",
+          "translation": "специализироваться"
+        },
+        {
+          "word": "structure",
+          "translation": "структура"
+        },
+        {
+          "word": "submission",
+          "translation": "подача"
+        },
+        {
+          "word": "supervisor",
+          "translation": "руководитель"
+        },
+        {
+          "word": "supplement",
+          "translation": "дополнение"
+        },
+        {
+          "word": "terminology",
+          "translation": "терминология"
+        },
+        {
+          "word": "terrible",
+          "translation": "ужасный"
+        },
+        {
+          "word": "thoughtful",
+          "translation": "задумчивый, внимательный"
+        },
+        {
+          "word": "thrilled",
+          "translation": "в восторге"
+        },
+        {
+          "word": "title",
+          "translation": "заголовок"
+        },
+        {
+          "word": "topography",
+          "translation": "топография"
+        },
+        {
+          "word": "utopian",
+          "translation": "утопический"
+        },
+        {
+          "word": "volume",
+          "translation": "том, объем"
+        },
+        {
+          "word": "windshield",
+          "translation": "лобовое стекло"
+        },
+        {
+          "word": "workshop",
+          "translation": "семинар"
+        }
+      ]
+    },
+    {
+      "id": "additional-words",
+      "title": "Additional Words",
+      "words": [
+        {
+          "word": "obviate",
+          "translation": "устранять, предотвращать"
+        },
+        {
+          "word": "abrogate",
+          "translation": "отменять, аннулировать"
+        },
+        {
+          "word": "officious",
+          "translation": "назойливый, вмешивающийся"
+        },
+        {
+          "word": "onerous",
+          "translation": "обременительный"
+        },
+        {
+          "word": "nostrum",
+          "translation": "панацея, сомнительное средство"
+        },
+        {
+          "word": "martinet",
+          "translation": "строгий человек"
+        },
+        {
+          "word": "maverick",
+          "translation": "независимый человек"
+        },
+        {
+          "word": "limpid",
+          "translation": "прозрачный"
+        },
+        {
+          "word": "litigious",
+          "translation": "спорный"
+        },
+        {
+          "word": "laconic",
+          "translation": "лаконичный"
+        },
+        {
+          "word": "intrepid",
+          "translation": "бесстрашный"
+        },
+        {
+          "word": "jejune",
+          "translation": "скучный, бессодержательный"
+        },
+        {
+          "word": "inimical",
+          "translation": "враждебный"
+        },
+        {
+          "word": "hubris",
+          "translation": "высокомерие"
+        },
+        {
+          "word": "ennui",
+          "translation": "скука, апатия"
+        },
+        {
+          "word": "lambent",
+          "translation": "мерцающий, играющий (о свете)"
+        },
+        {
+          "word": "docile",
+          "translation": "покорный, послушный"
+        },
+        {
+          "word": "acquiesce",
+          "translation": "уступать, соглашаться без возражений"
+        },
+        {
+          "word": "ameliorate",
+          "translation": "улучшать"
+        },
+        {
+          "word": "antediluvian",
+          "translation": "допотопный, древний"
+        },
+        {
+          "word": "boisterous",
+          "translation": "шумный, неугомонный"
+        },
+        {
+          "word": "camaraderie",
+          "translation": "товарищество, дружеские отношения"
+        },
+        {
+          "word": "coagulate",
+          "translation": "свёртываться, загустевать"
+        },
+        {
+          "word": "connive",
+          "translation": "потворствовать, сговариваться"
+        },
+        {
+          "word": "contemporaneous",
+          "translation": "современный, одновременный"
+        },
+        {
+          "word": "corpulence",
+          "translation": "полнота, тучность"
+        },
+        {
+          "word": "dearth",
+          "translation": "нехватка, недостаток"
+        },
+        {
+          "word": "defamatory",
+          "translation": "порочащий, клеветнический"
+        },
+        {
+          "word": "desiccated",
+          "translation": "высушенный, обезвоженный"
+        },
+        {
+          "word": "effervescent",
+          "translation": "пузырящийся, энергичный"
+        },
+        {
+          "word": "efficacious",
+          "translation": "эффективный, действенный"
+        },
+        {
+          "word": "egregious",
+          "translation": "вопиющий, ужасающий"
+        },
+        {
+          "word": "effulgent",
+          "translation": "сияющий, блестящий"
+        },
+        {
+          "word": "emollient",
+          "translation": "смягчающий (о креме и т.п.)"
+        },
+        {
+          "word": "evanescent",
+          "translation": "мимолётный, исчезающий"
+        },
+        {
+          "word": "expurgate",
+          "translation": "очищать, удалять непристойности"
+        },
+        {
+          "word": "flabbergasted",
+          "translation": "ошеломлённый, поражённый"
+        },
+        {
+          "word": "incendiary",
+          "translation": "подстрекательский, зажигательный"
+        },
+        {
+          "word": "innocuous",
+          "translation": "безвредный"
+        },
+        {
+          "word": "laudatory",
+          "translation": "хвалебный"
+        },
+        {
+          "word": "legerdemain",
+          "translation": "ловкость рук, фокус"
+        },
+        {
+          "word": "linchpin",
+          "translation": "опора, ключевая фигура"
+        },
+        {
+          "word": "maelstrom",
+          "translation": "водоворот, хаос"
+        },
+        {
+          "word": "magnanimous",
+          "translation": "великодушный"
+        },
+        {
+          "word": "mollify",
+          "translation": "смягчать, успокаивать"
+        },
+        {
+          "word": "munificence",
+          "translation": "щедрость"
+        },
+        {
+          "word": "nascent",
+          "translation": "зарождающийся"
+        },
+        {
+          "word": "nefarious",
+          "translation": "злодейский, подлый"
+        },
+        {
+          "word": "neophyte",
+          "translation": "новичок, неофит"
+        },
+        {
+          "word": "noxious",
+          "translation": "вредный, ядовитый"
+        },
+        {
+          "word": "obdurate",
+          "translation": "упрямый, черствый"
+        },
+        {
+          "word": "oscillate",
+          "translation": "колебаться, качаться"
+        },
+        {
+          "word": "ostentatious",
+          "translation": "показной, хвастливый"
+        },
+        {
+          "word": "perfidious",
+          "translation": "вероломный, предательский"
+        },
+        {
+          "word": "penurious",
+          "translation": "бедный, скаредный"
+        },
+        {
+          "word": "preponderance",
+          "translation": "перевес, преимущество"
+        },
+        {
+          "word": "propitious",
+          "translation": "благоприятный"
+        },
+        {
+          "word": "pugnacious",
+          "translation": "драчливый, воинственный"
+        },
+        {
+          "word": "pulchritude",
+          "translation": "красота"
+        },
+        {
+          "word": "punctilious",
+          "translation": "педантичный, щепетильный"
+        },
+        {
+          "word": "recalcitrant",
+          "translation": "непокорный, упрямый"
+        },
+        {
+          "word": "peninsula",
+          "translation": "полуостров"
+        },
+        {
+          "word": "regurgitate",
+          "translation": "извергать, срыгивать"
+        },
+        {
+          "word": "rhapsodize",
+          "translation": "восторгаться, говорить с восторгом"
+        },
+        {
+          "word": "sacrosanct",
+          "translation": "священный, неприкосновенный"
+        },
+        {
+          "word": "scintillating",
+          "translation": "остроумный, искромётный"
+        },
+        {
+          "word": "surreptitious",
+          "translation": "тайный, скрытный"
+        },
+        {
+          "word": "vicissitude",
+          "translation": "превратность, перемена судьбы"
+        },
+        {
+          "word": "acknowledgment",
+          "translation": "признание, подтверждение"
+        },
+        {
+          "word": "exaggerate",
+          "translation": "преувеличивать"
+        },
+        {
+          "word": "kaleidoscope",
+          "translation": "калейдоскоп, многообразие"
+        },
+        {
+          "word": "handkerchief",
+          "translation": "носовой платок"
+        },
+        {
+          "word": "indispensable",
+          "translation": "необходимый"
+        },
+        {
+          "word": "irresistible",
+          "translation": "неотразимый"
+        },
+        {
+          "word": "inadvertent",
+          "translation": "непреднамеренный"
+        },
+        {
+          "word": "liaison",
+          "translation": "связь, посредник"
+        },
+        {
+          "word": "mischievous",
+          "translation": "озорной, шкодливый"
+        },
+        {
+          "word": "onomatopoeia",
+          "translation": "звукоподражание"
+        },
+        {
+          "word": "pharaoh",
+          "translation": "фараон"
+        },
+        {
+          "word": "pneumonia",
+          "translation": "пневмония"
+        },
+        {
+          "word": "bibliophile",
+          "translation": "любитель книг"
+        },
+        {
+          "word": "questionnaire",
+          "translation": "анкета, опросник"
+        },
+        {
+          "word": "repertoire",
+          "translation": "репертуар"
+        },
+        {
+          "word": "supersede",
+          "translation": "заменять, вытеснять"
+        },
+        {
+          "word": "unnecessary",
+          "translation": "ненужный"
+        },
+        {
+          "word": "vengeance",
+          "translation": "месть"
+        },
+        {
+          "word": "zealous",
+          "translation": "рьяный, усердный"
+        },
+        {
+          "word": "accidental",
+          "translation": "случайный"
+        },
+        {
+          "word": "precise",
+          "translation": "точный"
+        },
+        {
+          "word": "dehydrate",
+          "translation": "обезвоживать"
+        },
+        {
+          "word": "discouragement",
+          "translation": "уныние, обескураживание"
+        },
+        {
+          "word": "commencement",
+          "translation": "начало"
+        },
+        {
+          "word": "noticeable",
+          "translation": "заметный"
+        },
+        {
+          "word": "exaggerated",
+          "translation": "преувеличенный"
+        },
+        {
+          "word": "sophisticated",
+          "translation": "утончённый, сложный"
+        },
+        {
+          "word": "legitimate",
+          "translation": "законный"
+        },
+        {
+          "word": "irresolute",
+          "translation": "нерешительный"
+        },
+        {
+          "word": "ineffective",
+          "translation": "неэффективный"
+        },
+        {
+          "word": "grandiloquent",
+          "translation": "высокопарный, напыщенный"
+        },
+        {
+          "word": "sustainable",
+          "translation": "устойчивый"
+        }
+      ]
+    }
+  ]
+}

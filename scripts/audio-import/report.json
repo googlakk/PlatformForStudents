@@ -1,0 +1,193 @@
+{
+  "imported": 37,
+  "skipped": [],
+  "failedBatches": 0,
+  "errors": [],
+  "batches": [
+    {
+      "first": "abjure",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "above",
+      "method": "single",
+      "seconds": 1.0
+    },
+    {
+      "first": "abruptly",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "abstruse",
+      "method": "single",
+      "seconds": 1.3
+    },
+    {
+      "first": "accoutrement",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "acquittal",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "all",
+      "method": "single",
+      "seconds": 0.7
+    },
+    {
+      "first": "argillaceous",
+      "method": "single",
+      "seconds": 1.4
+    },
+    {
+      "first": "arm",
+      "method": "single",
+      "seconds": 0.7
+    },
+    {
+      "first": "bag",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "baker",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "bean",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "call",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "care",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "chop",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "courier",
+      "method": "single",
+      "seconds": 1.0
+    },
+    {
+      "first": "dark",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "dog",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "door",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "eleven",
+      "method": "single",
+      "seconds": 1.0
+    },
+    {
+      "first": "fence",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "guard",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "hall",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "him",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "inchoate",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "odometer",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "opprobrium",
+      "method": "single",
+      "seconds": 1.3
+    },
+    {
+      "first": "pea",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "pig",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "pit",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "reference",
+      "method": "single",
+      "seconds": 1.2
+    },
+    {
+      "first": "refugee",
+      "method": "single",
+      "seconds": 1.1
+    },
+    {
+      "first": "repair",
+      "method": "single",
+      "seconds": 1.0
+    },
+    {
+      "first": "rug",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "sell",
+      "method": "single",
+      "seconds": 0.9
+    },
+    {
+      "first": "seller",
+      "method": "single",
+      "seconds": 0.8
+    },
+    {
+      "first": "shy",
+      "method": "single",
+      "seconds": 0.9
+    }
+  ]
+}

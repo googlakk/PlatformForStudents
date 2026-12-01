@@ -3,91 +3,258 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SpellingBee</title>
+    <meta
+      name="description"
+      content="Тренажёр Spelling Bee 2026–27: слова олимпиады с британской озвучкой."
+    />
+    <meta name="theme-color" content="#201b43" />
+    <link rel="icon" type="image/png" href="../../favicon.png" />
+    <title>Spelling Bee · Intellect School</title>
     <link rel="stylesheet" href="../../src/shared/styles.css" />
     <link rel="stylesheet" href="./style.css" />
   </head>
-  <body>
-    <main class="container">
-      <a class="back-link" href="../../">← Все тренажёры</a>
-      <h1>🐝 SpellingBee</h1>
+  <body data-level="kids">
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="brand" href="../../">
+          <img src="../../brand/crest-96.png" alt="" width="48" height="48" />
+          <span class="brand__name">Intellect School<small>Тренажёры</small></span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="../../" aria-current="page">Тренажёры</a>
+          <a href="../../#progress">Мой прогресс</a>
+        </nav>
+      </div>
+    </header>
 
-      <!-- Экран 1: выбор режима и уровня -->
-      <section id="setup-screen" class="card">
-        <p id="speech-warning" class="error" hidden>
-          Этот браузер не умеет озвучивать слова. Открой тренажёр в Chrome или Edge.
-        </p>
+    <main class="container bee">
+      <!-- Экран 1: настройки -->
+      <section id="setup-screen" aria-labelledby="setup-title">
+        <header class="page-head">
+          <a class="back-link" href="../../">← Все тренажёры</a>
+          <h1 id="setup-title" class="bee-title">Spelling Bee</h1>
+          <p class="season">Сезон 2026–27 · Слова олимпиады с британским произношением</p>
+        </header>
 
-        <h2>Режим</h2>
-        <div class="choice-group">
-          <label class="choice">
-            <input type="radio" name="mode" value="training" checked />
-            <span>
-              <strong>Тренировка</strong>
-              <span class="muted">Слушаешь слово и печатаешь его.</span>
-            </span>
-          </label>
-          <label class="choice">
-            <input type="radio" name="mode" value="olympiad" />
-            <span>
-              <strong>Олимпиада</strong>
-              <span class="muted"
-                >Ученик произносит слово по буквам вслух, жюри отмечает ответ.</span
-              >
-            </span>
-          </label>
+        <div class="setup">
+          <div class="setup__main">
+            <fieldset class="field">
+              <legend class="label"><i>I.</i> Режим</legend>
+              <div class="tabs">
+                <label>
+                  <input type="radio" name="mode" value="training" checked />
+                  <span>Тренировка</span>
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="olympiad" />
+                  <span>Олимпиада</span>
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="list" />
+                  <span>Список слов</span>
+                </label>
+              </div>
+              <p id="mode-hint" class="mode-hint"></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend class="label"><i>II.</i> Уровень</legend>
+              <div id="level-group" class="levels"></div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend class="label"><i>III.</i> Раунды</legend>
+              <div id="round-group" class="rounds"></div>
+            </fieldset>
+          </div>
+
+          <aside class="setup__side">
+            <div class="summary">
+              <span class="summary__caption" id="summary-caption">В раунде</span>
+              <strong id="summary-count" class="summary__count">20 слов</strong>
+              <span id="round-summary" class="summary__detail"></span>
+            </div>
+
+            <div id="round-options" class="side-options">
+              <div class="stepper">
+                <button
+                  type="button"
+                  class="stepper__button"
+                  data-step="-5"
+                  aria-label="Меньше слов"
+                >
+                  −
+                </button>
+                <label for="word-count" class="visually-hidden">Сколько слов</label>
+                <input
+                  id="word-count"
+                  type="number"
+                  min="1"
+                  value="20"
+                  class="stepper__input"
+                  inputmode="numeric"
+                />
+                <button
+                  type="button"
+                  class="stepper__button"
+                  data-step="5"
+                  aria-label="Больше слов"
+                >
+                  +
+                </button>
+              </div>
+              <label class="switch">
+                <span>Перемешать слова</span>
+                <input id="shuffle" type="checkbox" checked />
+              </label>
+              <label class="switch">
+                <span>Все слова раундов</span>
+                <input id="all-words" type="checkbox" />
+              </label>
+            </div>
+
+            <details class="sound-settings">
+              <summary>
+                <span class="sound-settings__title">Голос</span>
+                <span>Mark — британское произношение</span>
+              </summary>
+              <p id="audio-status" class="small"></p>
+              <label class="field__label small" for="voice-select">Голос браузера (запасной)</label>
+              <select id="voice-select" class="input"></select>
+              <p id="voice-warning" class="warning small" hidden>
+                Британский голос в этом браузере не найден. Откройте тренажёр в Microsoft Edge или
+                Chrome — там есть голоса en-GB.
+              </p>
+              <button id="test-voice" type="button" class="button button--secondary">
+                Проверить звук
+              </button>
+            </details>
+
+            <button id="start-button" class="button button--primary button--large">
+              Начать тренировку
+            </button>
+          </aside>
         </div>
-
-        <h2>Уровень</h2>
-        <div id="level-group" class="choice-group"></div>
-
-        <h2>Сколько слов</h2>
-        <input id="word-count" type="number" min="1" value="10" class="input input--small" />
-
-        <p><button id="start-button" class="button">Начать</button></p>
       </section>
 
-      <!-- Экран 2: режим тренировки -->
-      <section id="training-screen" class="card" hidden>
-        <p class="progress muted" data-progress></p>
-        <div class="listen-buttons">
-          <button class="button" data-action="speak">🔊 Послушать</button>
-          <button class="button button--secondary" data-action="speak-slow">🐢 Медленно</button>
+      <!-- Экран 2: тренировка -->
+      <section id="training-screen" class="stage" hidden aria-live="polite">
+        <div class="hud">
+          <button type="button" class="hud__close" data-action="stop">← Завершить</button>
+          <div class="progress-bar"><span data-progress-bar></span></div>
+          <span class="hud__count" data-progress></span>
+          <span class="hud__combo" data-combo hidden></span>
         </div>
-        <form id="answer-form" class="answer-form">
-          <input
-            id="answer-input"
-            class="input"
-            autocomplete="off"
-            autocapitalize="off"
-            spellcheck="false"
-            placeholder="Напечатай слово"
-          />
-          <button class="button" type="submit">Проверить</button>
-        </form>
-        <div id="feedback" class="feedback" hidden></div>
-        <button id="next-button" class="button" hidden>Дальше →</button>
+
+        <div class="stage__body">
+          <span class="level-pill" data-level-pill></span>
+          <button
+            type="button"
+            class="play-button"
+            data-action="speak"
+            aria-label="Послушать слово"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          </button>
+          <div class="stage__tools">
+            <button type="button" class="ghost-button" data-action="speak-slow">Медленнее</button>
+            <button type="button" class="ghost-button" id="hint-button">Перевод</button>
+          </div>
+          <p id="hint" class="hint" hidden></p>
+
+          <form id="answer-form" class="answer-form">
+            <label for="answer-input" class="visually-hidden">Напечатай слово</label>
+            <input
+              id="answer-input"
+              class="answer-input"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Напечатай слово"
+            />
+            <button class="button button--bronze" type="submit">Проверить</button>
+          </form>
+          <div id="feedback" class="feedback" hidden></div>
+          <button id="next-button" class="button button--light" hidden>
+            Следующее слово <span class="arrow">→</span>
+          </button>
+        </div>
       </section>
 
-      <!-- Экран 3: режим олимпиады (для жюри) -->
-      <section id="olympiad-screen" class="card" hidden>
-        <p class="progress muted" data-progress></p>
-        <p id="olympiad-word" class="olympiad-word"></p>
-        <div class="listen-buttons">
-          <button class="button button--secondary" data-action="speak">🔊 Произнести слово</button>
+      <!-- Экран 3: олимпиада (экран видит жюри) -->
+      <section id="olympiad-screen" class="stage" hidden>
+        <div class="hud">
+          <button type="button" class="hud__close" data-action="stop">← Завершить</button>
+          <div class="progress-bar"><span data-progress-bar></span></div>
+          <span class="hud__count" data-progress></span>
+          <span class="hud__score"><strong id="olympiad-score">0</strong> верно</span>
         </div>
-        <div class="jury-buttons">
-          <button class="button button--success" data-verdict="correct">✓ Верно</button>
-          <button class="button button--error" data-verdict="wrong">✗ Неверно</button>
+
+        <div class="stage__body">
+          <span class="level-pill" data-level-pill></span>
+          <p id="olympiad-word" class="olympiad-word"></p>
+          <p id="olympiad-translation" class="olympiad-translation" hidden></p>
+
+          <div class="stage__tools">
+            <button type="button" class="ghost-button" data-action="speak">
+              Произнести <kbd>Пробел</kbd>
+            </button>
+            <button type="button" class="ghost-button" data-action="speak-slow">Медленнее</button>
+            <button type="button" class="ghost-button" id="translation-button">
+              Перевод <kbd>T</kbd>
+            </button>
+          </div>
+          <div class="jury-buttons">
+            <button class="button button--success button--large" data-verdict="correct">
+              Верно <kbd>1</kbd>
+            </button>
+            <button class="button button--error button--large" data-verdict="wrong">
+              Неверно <kbd>2</kbd>
+            </button>
+          </div>
+          <button type="button" id="undo-button" class="link-button" disabled>
+            Отменить последний ответ <kbd>Z</kbd>
+          </button>
         </div>
       </section>
 
-      <!-- Экран 4: итоги -->
-      <section id="result-screen" class="card" hidden>
-        <h2>Итоги</h2>
+      <!-- Экран 4: список слов -->
+      <section id="list-screen" class="list-card" hidden>
+        <div class="list-card__top">
+          <div>
+            <p class="label">Список слов</p>
+            <h2 id="list-title" class="list-title"></h2>
+          </div>
+          <button type="button" class="button button--secondary" data-action="stop">
+            ← К настройкам
+          </button>
+        </div>
+        <label for="list-search" class="visually-hidden">Поиск</label>
+        <input
+          id="list-search"
+          class="input list-search"
+          type="search"
+          placeholder="Поиск по слову или переводу"
+          autocomplete="off"
+        />
+        <p id="list-count" class="muted small"></p>
+        <ol id="word-list" class="word-list"></ol>
+      </section>
+
+      <!-- Экран 5: итоги -->
+      <section id="result-screen" class="result" hidden>
+        <img class="result__crest" src="../../brand/crest-192.png" alt="" width="72" height="72" />
+        <p class="result__kicker">Итоги раунда</p>
         <p id="result-score" class="result-score"></p>
+        <div class="result-meter"><span id="result-meter"></span></div>
+        <p id="result-percent" class="muted"></p>
         <div id="result-mistakes"></div>
-        <button id="restart-button" class="button">Ещё раз</button>
+        <div class="result__actions">
+          <button id="retry-mistakes" class="button button--primary">Повторить ошибки</button>
+          <button id="restart-button" class="button button--secondary">Ещё раунд</button>
+          <button id="settings-button" class="button button--secondary">Настройки</button>
+        </div>
       </section>
     </main>
     <script type="module" src="./main.js"></script>

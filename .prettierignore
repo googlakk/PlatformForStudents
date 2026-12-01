@@ -1,3 +1,5 @@
 dist/
 node_modules/
 package-lock.json
+# Machine-written by the audio import (signed links, reports)
+scripts/audio-import/

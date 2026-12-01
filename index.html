@@ -3,16 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Платформа тренажёров</title>
+    <meta name="description" content="Тренажёры Intellect School для учеников." />
+    <meta name="theme-color" content="#201b43" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>Тренажёры · Intellect School</title>
     <link rel="stylesheet" href="./src/shared/styles.css" />
     <link rel="stylesheet" href="./src/home.css" />
   </head>
   <body>
-    <main class="container">
-      <h1>Платформа тренажёров</h1>
-      <p class="muted">Выбери тренажёр и начинай заниматься.</p>
-      <div id="trainer-list" class="trainer-grid"></div>
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="brand" href="./">
+          <img src="./brand/crest-96.png" alt="" width="48" height="48" />
+          <span class="brand__name">Intellect School<small>Тренажёры</small></span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="./" aria-current="page">Тренажёры</a>
+          <a href="#progress">Мой прогресс</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="intro__inner">
+        <div class="intro__text">
+          <p class="intro__kicker">Школа нового поколения · с 2016 года</p>
+          <h1 class="intro__title">Тренируйся каждый день — <em>понемногу и всерьёз</em></h1>
+          <p class="intro__lead">
+            Олимпиадные слова с британским произношением, режим жюри и честный счёт. Твой прогресс
+            сохраняется на этом устройстве.
+          </p>
+        </div>
+
+        <aside class="register" aria-labelledby="register-title">
+          <h2 id="register-title" class="register__title">Журнал занятий</h2>
+          <ol id="streak-week" class="register__week"></ol>
+          <p class="register__note">
+            Серия: <strong id="streak-count">0</strong> <span id="streak-unit">дней подряд</span>
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <main class="container home">
+      <h2 class="section-title ornament">Тренажёры</h2>
+      <div id="trainer-list" class="home-grid"></div>
     </main>
+
+    <footer class="colophon">
+      <img src="./brand/crest-96.png" alt="" width="28" height="28" />
+      <span>Intellect School · Бишкек</span>
+    </footer>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
