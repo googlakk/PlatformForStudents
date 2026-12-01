@@ -13,6 +13,7 @@ import {
   unrecordAnswer,
 } from '../../src/shared/progress.js';
 import '../../src/shared/space.js';
+import '../../src/shared/look.js';
 import {
   collectWords,
   createRound,
@@ -23,6 +24,8 @@ import {
   isCorrect,
   compareLetters,
   searchWords,
+  freshWords,
+  normalize,
 } from './logic.js';
 
 // ---------- Элементы страницы ----------
@@ -101,8 +104,8 @@ async function setupSound() {
   const status = $('#audio-status');
   status.textContent =
     library.size > 0
-      ? `Записи голоса Mark (ElevenLabs): ${library.size} из ${total} слов. Остальные читает голос браузера.`
-      : 'Записи слов ещё не загружены — слова читает британский голос браузера.';
+      ? `Записи голоса диктора: ${library.size} из ${total} слов. Остальные читает голос браузера.`
+      : 'Записи слов ещё не загружены — слова читает голос браузера.';
 
   const select = $('#voice-select');
   if (!isSpeechSupported()) {
@@ -285,7 +288,7 @@ $('#start-button').addEventListener('click', () => {
     openList(words);
     return;
   }
-  startRound(words, {
+  beginRound(words, {
     count: settings.all ? words.length : settings.count,
     random: settings.shuffle,
   });
@@ -331,12 +334,19 @@ $('#stop-dialog').addEventListener('close', () => {
 
 // ---------- Раунд ----------
 let round = null;
-let lastRoundWords = [];
+let roundPool = []; // слова, из которых набирается раунд (после «Повторить ошибки» не теряются)
 let lastRoundOptions = {};
+let seen = new Set(); // слова прошлого раунда: в новом их не повторяем, пока есть другие
+
+/** Новый раунд из набора слов: слова прошлого раунда не берём, если хватает других. */
+function beginRound(pool, options) {
+  roundPool = pool;
+  lastRoundOptions = options;
+  startRound(freshWords(pool, seen, options.count ?? pool.length), options);
+  seen = new Set(round.words.map((entry) => normalize(entry.word)));
+}
 
 function startRound(words, options) {
-  lastRoundWords = words;
-  lastRoundOptions = options;
   round = createRound(words, options);
   ledger = [];
   const level = selectedLevel();
@@ -723,7 +733,7 @@ $('#retry-mistakes').addEventListener('click', () => {
   const mistakes = summary(round).mistakes.map(({ word, translation }) => ({ word, translation }));
   startRound(mistakes, { random: true });
 });
-$('#restart-button').addEventListener('click', () => startRound(lastRoundWords, lastRoundOptions));
+$('#restart-button').addEventListener('click', () => beginRound(roundPool, lastRoundOptions));
 $('#settings-button').addEventListener('click', () => showScreen('setup'));
 
 // ---------- Старт ----------

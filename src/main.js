@@ -1,6 +1,7 @@
 // Главная страница: приветствие, карточка тренажёра, цель дня, серия и статистика.
 // Все цифры берутся из прогресса ученика в этом браузере (src/shared/progress.js).
 import './shared/space.js';
+import './shared/look.js';
 import { trainers } from './trainers.js';
 import {
   DAILY_GOAL,

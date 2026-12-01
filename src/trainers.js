@@ -23,7 +23,7 @@ export const trainers = [
     title: 'Spelling Bee',
     description: 'Слова олимпиады 2026–27: слушай, пиши, выступай перед жюри.',
     icon: '🐝',
-    tag: 'Британское произношение',
+    tag: 'Американское произношение',
     facts: [
       { value: '1 967', label: 'слов' },
       { value: '4', label: 'уровня' },
@@ -39,6 +39,35 @@ export const trainers = [
       { id: 'junior', title: 'Junior', total: 689 },
       { id: 'senior', title: 'Senior', total: 965 },
       { id: 'champion', title: 'Champion', total: 278 },
+    ],
+  },
+  {
+    id: 'tak-tabysh',
+    title: 'Так табыш',
+    description: 'Кыргызский spelling bee: слушай слово и пиши его правильно, с буквами ң, ө, ү.',
+    icon: '🏔️',
+    tag: 'Кыргызский язык',
+    facts: [
+      { value: '36', label: 'слов' },
+      { value: '3', label: 'раунда' },
+      { value: '3', label: 'режима' },
+    ],
+    modes: [
+      { label: 'Тренировка', mode: 'training', primary: true },
+      { label: 'Олимпиада', mode: 'olympiad' },
+      { label: 'Список слов', mode: 'list' },
+    ],
+    levels: [{ id: 'tabysh', title: 'Так табыш', total: 36 }],
+  },
+  {
+    id: 'memory-mee',
+    title: 'Memory mee',
+    description: 'Устный счёт: числа мелькают по одному — считай в уме и назови результат.',
+    icon: '🧠',
+    tag: 'Внимание и память',
+    facts: [
+      { value: '7', label: 'режимов' },
+      { value: '2', label: 'размера чисел' },
     ],
   },
 ];

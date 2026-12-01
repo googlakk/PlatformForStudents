@@ -1,0 +1,168 @@
+{
+  "id": "tabysh",
+  "title": "Так табыш",
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "1-раунд · Жөнөкөй сөздөр",
+      "words": [
+        {
+          "word": "мектеп",
+          "translation": "школа"
+        },
+        {
+          "word": "китеп",
+          "translation": "книга"
+        },
+        {
+          "word": "алма",
+          "translation": "яблоко"
+        },
+        {
+          "word": "тоо",
+          "translation": "гора"
+        },
+        {
+          "word": "көл",
+          "translation": "озеро"
+        },
+        {
+          "word": "үй",
+          "translation": "дом"
+        },
+        {
+          "word": "күн",
+          "translation": "солнце, день"
+        },
+        {
+          "word": "суу",
+          "translation": "вода"
+        },
+        {
+          "word": "нан",
+          "translation": "хлеб"
+        },
+        {
+          "word": "кой",
+          "translation": "овца"
+        },
+        {
+          "word": "ай",
+          "translation": "луна, месяц"
+        },
+        {
+          "word": "жылдыз",
+          "translation": "звезда"
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "2-раунд · Ө, Ү жана Ң",
+      "words": [
+        {
+          "word": "мугалим",
+          "translation": "учитель"
+        },
+        {
+          "word": "окуучу",
+          "translation": "ученик"
+        },
+        {
+          "word": "таң",
+          "translation": "рассвет"
+        },
+        {
+          "word": "гүл",
+          "translation": "цветок"
+        },
+        {
+          "word": "өрдөк",
+          "translation": "утка"
+        },
+        {
+          "word": "кулун",
+          "translation": "жеребёнок"
+        },
+        {
+          "word": "төө",
+          "translation": "верблюд"
+        },
+        {
+          "word": "бүркүт",
+          "translation": "беркут"
+        },
+        {
+          "word": "шамал",
+          "translation": "ветер"
+        },
+        {
+          "word": "булут",
+          "translation": "облако"
+        },
+        {
+          "word": "жамгыр",
+          "translation": "дождь"
+        },
+        {
+          "word": "калпак",
+          "translation": "калпак (кыргызская шапка)"
+        }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "3-раунд · Чемпиондор",
+      "words": [
+        {
+          "word": "көпөлөк",
+          "translation": "бабочка"
+        },
+        {
+          "word": "чабалекей",
+          "translation": "ласточка"
+        },
+        {
+          "word": "түндүк",
+          "translation": "тундук (верх юрты)"
+        },
+        {
+          "word": "шырдак",
+          "translation": "ширдак (войлочный ковёр)"
+        },
+        {
+          "word": "комуз",
+          "translation": "комуз (музыкальный инструмент)"
+        },
+        {
+          "word": "кымыз",
+          "translation": "кумыс"
+        },
+        {
+          "word": "жомок",
+          "translation": "сказка"
+        },
+        {
+          "word": "боорсок",
+          "translation": "боорсок (жареное тесто)"
+        },
+        {
+          "word": "кулпунай",
+          "translation": "клубника"
+        },
+        {
+          "word": "сүйүнчү",
+          "translation": "радостная весть"
+        },
+        {
+          "word": "тамчы",
+          "translation": "капля"
+        },
+        {
+          "word": "жөргөмүш",
+          "translation": "паук"
+        }
+      ]
+    }
+  ]
+}

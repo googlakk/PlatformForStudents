@@ -9,6 +9,15 @@
     <title>Тренажёры · Intellect School</title>
     <link rel="stylesheet" href="./src/shared/styles.css" />
     <link rel="stylesheet" href="./src/home.css" />
+    <link rel="stylesheet" href="./src/shared/looks.css" />
+    <script>
+      try {
+        var look = localStorage.getItem('platform:look');
+        if (look === 'vitrina' || look === 'tetrad') document.documentElement.dataset.look = look;
+      } catch (e) {
+        /* без хранилища остаётся тёмный «Космос» */
+      }
+    </script>
   </head>
   <body>
     <!-- Значки интерфейса: <svg><use href="#flame" /></svg> -->
