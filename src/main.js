@@ -135,14 +135,17 @@ function render() {
     chips.append(chip);
   }
 
+  renderTrainers();
+
   // ---------- Статистика ----------
   $('#stat-learned').textContent = String(learnedTotal(progress));
   const accuracy = weekAccuracy(progress, now);
   $('#stat-accuracy').textContent = accuracy === null ? '—' : `${accuracy}%`;
 }
 
-// ---------- Раздел «Тренажёры» (статичный: зависит только от списка) ----------
+// ---------- Раздел «Тренажёры»: карточки из списка и выученное слово на каждом ----------
 function renderTrainers() {
+  const progress = loadProgress();
   const list = $('#trainer-list');
   list.replaceChildren();
   for (const trainer of trainers) {
@@ -153,15 +156,23 @@ function renderTrainers() {
       el('h3', '', trainer.title),
       el('p', 'muted', trainer.description),
     );
-    if (trainer.facts?.length) {
-      const facts = el('ul', 'trainer-card__facts');
-      for (const { value, label } of trainer.facts) {
-        const item = el('li');
-        item.append(el('b', '', value), ` ${label}`);
-        facts.append(item);
-      }
-      card.append(facts);
+    const facts = el('ul', 'trainer-card__facts');
+    for (const { value, label } of trainer.facts ?? []) {
+      const item = el('li');
+      item.append(el('b', '', value), ` ${label}`);
+      facts.append(item);
     }
+    if (trainer.levels?.length) {
+      const total = trainer.levels.reduce((sum, level) => sum + level.total, 0);
+      const learned = trainer.levels.reduce(
+        (sum, level) => sum + (progress.levels[level.id]?.learned?.length ?? 0),
+        0,
+      );
+      const item = el('li', 'trainer-card__learned');
+      item.append(el('b', '', String(learned)), ` из ${total} выучено`);
+      facts.append(item);
+    }
+    if (facts.children.length) card.append(facts);
     const actions = el('div', 'trainer-card__actions');
     for (const { label, mode, primary } of trainer.modes ?? [{ label: 'Открыть', primary: true }]) {
       const a = el('a', `button ${primary ? 'button--primary' : 'button--secondary'}`, label);
@@ -234,7 +245,6 @@ function watchSections() {
   update();
 }
 
-renderTrainers();
 render();
 watchSections();
 

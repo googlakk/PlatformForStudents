@@ -447,3 +447,7 @@ html {
     scroll-behavior: auto;
   }
 }
+
+.trainer-card__learned b {
+  color: var(--ok);
+}
