@@ -2,6 +2,7 @@
 
 .pill--streak {
   color: var(--bronze);
+  text-decoration: none;
 }
 
 .hello {
@@ -237,13 +238,70 @@
 /* ---------- Статистика ---------- */
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 20px;
 }
 
-.stats__more {
-  display: contents;
+.trainers,
+.progress {
+  margin-top: 40px;
+  /* Чтобы заголовок раздела не прятался, когда на него прокручивает по ссылке из меню */
+  scroll-margin-top: 16px;
+}
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: 1.4rem;
+}
+
+/* ---------- Раздел «Тренажёры» ---------- */
+.trainer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+
+.trainer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trainer-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.trainer-card p {
+  margin: 0;
+}
+
+.trainer-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.trainer-card__facts b {
+  color: var(--text);
+}
+
+.trainer-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.trainer-card__actions .button {
+  flex: 1 1 auto;
+  padding: 11px 16px;
 }
 
 .stat strong {
@@ -293,15 +351,6 @@
   color: var(--text);
 }
 
-.trainer-card {
-  color: inherit;
-  text-decoration: none;
-}
-
-.trainer-card:hover {
-  border-color: var(--bronze);
-}
-
 .trainer-card__icon {
   display: block;
   margin-bottom: 10px;
@@ -321,8 +370,7 @@
 
 /* ---------- Узкие экраны ---------- */
 @media (width <= 900px) {
-  .home-grid,
-  .stats {
+  .home-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -333,13 +381,19 @@
   }
 
   .home-grid,
+  .trainer-list,
   .stats,
   .side {
     gap: 14px;
   }
 
   .stats {
-    margin-top: 14px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .trainers,
+  .progress {
+    margin-top: 28px;
   }
 
   .hero {
@@ -364,5 +418,32 @@
   .level-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+}
+
+/* Серия под угрозой: сегодня ещё не занимался, а вчера занимался */
+.streak.is-risk {
+  border-color: rgb(255 95 86 / 45%);
+}
+
+.streak.is-risk #streak-note {
+  color: var(--bad);
+}
+
+.pill--streak.is-risk {
+  border-color: rgb(255 95 86 / 55%);
+}
+
+.pill--streak.is-risk svg {
+  color: var(--bad);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

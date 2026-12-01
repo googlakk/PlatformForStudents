@@ -53,24 +53,29 @@
           <span class="brand__name">Intellect School<small>Тренажёры</small></span>
         </a>
         <nav class="nav" aria-label="Разделы">
-          <a href="./" aria-current="page">Главная</a>
-          <a href="#trainers">Тренажёры</a>
-          <a href="#progress">Прогресс</a>
+          <a href="#top" data-nav="top" aria-current="true">Главная</a>
+          <a href="#trainers" data-nav="trainers">Тренажёры</a>
+          <a href="#progress" data-nav="progress">Прогресс</a>
         </nav>
-        <span class="pill pill--streak" title="Дней подряд с занятиями">
+        <a
+          class="pill pill--streak"
+          id="streak-link"
+          href="#streak-title"
+          title="Дней подряд с занятиями"
+        >
           <svg aria-hidden="true"><use href="#flame" /></svg>
           <span id="streak-pill">0</span>
-        </span>
+        </a>
       </div>
     </header>
 
-    <main class="container home">
+    <main class="container home" id="top">
       <div class="hello">
         <h1 id="hello-title">Привет! Начнём?</h1>
         <p id="hello-text" class="muted"></p>
       </div>
 
-      <div class="home-grid" id="trainers">
+      <div class="home-grid">
         <article class="card hero" id="hero">
           <svg class="hero__ornament" viewBox="0 0 1000 1000" aria-hidden="true" focusable="false">
             <!-- Кыргызский орнамент «Единство благоденствующего народа» — точная обводка фото -->
@@ -103,7 +108,7 @@
             </div>
           </section>
 
-          <section class="card streak" aria-labelledby="streak-title">
+          <section class="card streak" id="streak" aria-labelledby="streak-title">
             <h3 id="streak-title" class="streak__title">
               <svg aria-hidden="true"><use href="#flame" /></svg>
               <span
@@ -116,27 +121,30 @@
         </div>
       </div>
 
-      <div class="stats" id="progress">
-        <section class="card stat">
-          <span class="stat__icon stat__icon--ok"
-            ><svg aria-hidden="true"><use href="#book" /></svg
-          ></span>
-          <strong id="stat-learned">0</strong>
-          <span class="muted">слов выучено</span>
-        </section>
-        <section class="card stat">
-          <span class="stat__icon stat__icon--blue"
-            ><svg aria-hidden="true"><use href="#target" /></svg
-          ></span>
-          <strong id="stat-accuracy">—</strong>
-          <span class="muted">точность за неделю</span>
-        </section>
-        <div id="more-trainers" class="stats__more"></div>
-        <section class="card stat stat--soon">
-          <strong>Скоро</strong>
-          <span>Новые тренажёры делают ученики школы. Здесь появится следующий.</span>
-        </section>
-      </div>
+      <section class="trainers" id="trainers" aria-labelledby="trainers-title">
+        <h2 id="trainers-title" class="section-title">Тренажёры</h2>
+        <div class="trainer-list" id="trainer-list"></div>
+      </section>
+
+      <section class="progress" id="progress" aria-labelledby="progress-title">
+        <h2 id="progress-title" class="section-title">Прогресс</h2>
+        <div class="stats">
+          <section class="card stat">
+            <span class="stat__icon stat__icon--ok"
+              ><svg aria-hidden="true"><use href="#book" /></svg
+            ></span>
+            <strong id="stat-learned">0</strong>
+            <span class="muted">слов выучено</span>
+          </section>
+          <section class="card stat">
+            <span class="stat__icon stat__icon--blue"
+              ><svg aria-hidden="true"><use href="#target" /></svg
+            ></span>
+            <strong id="stat-accuracy">—</strong>
+            <span class="muted">точность за неделю</span>
+          </section>
+        </div>
+      </section>
     </main>
 
     <footer class="colophon">

@@ -6,9 +6,11 @@ import { levels } from './words/levels.js';
 import {
   loadProgress,
   saveProgress,
-  markDay,
+  isLearned,
   markLearned,
+  unmarkLearned,
   recordAnswer,
+  unrecordAnswer,
 } from '../../src/shared/progress.js';
 import '../../src/shared/space.js';
 import {
@@ -42,6 +44,7 @@ const settings = {
   count: 20,
   all: false,
   shuffle: true,
+  autoSpeak: true, // олимпиада: произносить каждое новое слово само
   voice: '',
   ...readSettings(),
   ...modeFromLink(),
@@ -223,12 +226,14 @@ function renderSetup() {
   $('#word-count').value = String(settings.count);
   $('#all-words').checked = settings.all;
   $('#shuffle').checked = settings.shuffle;
+  $('#auto-speak').checked = settings.autoSpeak;
   updateModeOptions();
 }
 
 function updateModeOptions() {
   document.body.dataset.level = settings.level;
   $('#round-options').hidden = settings.mode === 'list';
+  $('#auto-speak-row').hidden = settings.mode !== 'olympiad';
   $('#word-count').disabled = settings.all;
   for (const button of document.querySelectorAll('[data-step]')) button.disabled = settings.all;
   $('#mode-hint').textContent = modeHints[settings.mode];
@@ -269,6 +274,7 @@ screens.setup.addEventListener('change', (event) => {
   if (id === 'word-count') settings.count = Math.max(1, Number(value) || 1);
   if (id === 'all-words') settings.all = checked;
   if (id === 'shuffle') settings.shuffle = checked;
+  if (id === 'auto-speak') settings.autoSpeak = checked;
   updateModeOptions();
   saveSettings();
 });
@@ -287,6 +293,7 @@ $('#start-button').addEventListener('click', () => {
 
 function showScreen(name) {
   window.speechSynthesis?.cancel();
+  audioLibraryPromise.then((library) => library.stop());
   for (const [key, element] of Object.entries(screens)) {
     element.hidden = key !== name;
   }
@@ -295,12 +302,32 @@ function showScreen(name) {
   window.scrollTo(0, 0);
 }
 
+/** Выход из экрана: из раунда — к итогам, из списка и пустого раунда — к настройкам. */
+function leave() {
+  if (round && round.results.length > 0 && screens.list.hidden) showResult();
+  else showScreen('setup');
+}
+
+/** Раунд олимпиады идёт и в нём остались слова: случайное нажатие не должно его обрывать. */
+function roundInProgress() {
+  return Boolean(round) && !screens.olympiad.hidden && currentWord(round) !== null;
+}
+
 for (const button of document.querySelectorAll('[data-action="stop"]')) {
   button.addEventListener('click', () => {
-    if (round && round.results.length > 0 && screens.list.hidden) showResult();
-    else showScreen('setup');
+    if (!roundInProgress() || round.results.length === 0) return leave();
+    const left = round.words.length - round.results.length;
+    $('#stop-text').textContent =
+      `Отвечено ${round.results.length} из ${round.words.length}. ` +
+      `${wordsLabel(left)} останется без ответа.`;
+    $('#stop-dialog').showModal();
   });
 }
+
+$('#stop-dialog').addEventListener('close', () => {
+  if ($('#stop-dialog').returnValue === 'finish') leave();
+  $('#stop-dialog').returnValue = '';
+});
 
 // ---------- Раунд ----------
 let round = null;
@@ -311,8 +338,7 @@ function startRound(words, options) {
   lastRoundWords = words;
   lastRoundOptions = options;
   round = createRound(words, options);
-  progress = markDay(loadProgress());
-  saveProgress(progress);
+  ledger = [];
   const level = selectedLevel();
   for (const pill of document.querySelectorAll('[data-level-pill]')) {
     pill.textContent = `${level.title} · ${settings.mode === 'training' ? 'Тренировка' : 'Олимпиада'}`;
@@ -322,16 +348,38 @@ function startRound(words, options) {
 }
 
 // ---------- Прогресс ученика (хранится в браузере) ----------
-let progress = loadProgress();
+// Серия дней растёт от ответа, а не от нажатия «Начать»: см. recordAnswer в progress.js.
+// Перед каждой записью читаем сохранённое заново, чтобы две открытые вкладки
+// не затирали друг другу прогресс.
 
-/** Запоминает слово, написанное без ошибки. */
-function rememberCorrect(word) {
+/** Записанные в прогресс ответы текущего раунда — чтобы отменить их по одному. */
+let ledger = [];
+
+/** Записывает ответ в прогресс: счётчики дня, серия и (если верно) выученное слово. */
+function commitAnswer(entry, correct) {
   const level = selectedLevel();
-  markLearned(
-    progress,
-    { id: level.id, title: level.title, total: collectWords(level).length },
-    word,
-  );
+  const progress = loadProgress();
+  const when = new Date();
+  recordAnswer(progress, correct, when);
+  const isNew = correct && !isLearned(progress, level.id, entry.word);
+  if (correct) {
+    markLearned(
+      progress,
+      { id: level.id, title: level.title, total: collectWords(level).length },
+      entry.word,
+    );
+  }
+  saveProgress(progress);
+  ledger.push({ word: entry.word, correct, isNew, levelId: level.id, when });
+}
+
+/** Отменяет последний записанный ответ. */
+function revertAnswer() {
+  const last = ledger.pop();
+  if (!last) return;
+  const progress = loadProgress();
+  unrecordAnswer(progress, last.correct, last.when);
+  if (last.isNew) unmarkLearned(progress, last.levelId, last.word);
   saveProgress(progress);
 }
 
@@ -364,11 +412,13 @@ function updateProgress() {
 function showWord() {
   const entry = currentWord(round);
   if (entry === null) {
-    showResult();
+    // Тренировка заканчивается итогами сразу. В олимпиаде сначала даём шанс отменить
+    // последнюю кнопку: слово было последним, и жюри могло промахнуться.
+    if (settings.mode === 'olympiad') showOlympiadEnd();
+    else showResult();
     return;
   }
   updateProgress();
-
   if (settings.mode === 'training') {
     $('#answer-input').value = '';
     $('#answer-input').disabled = false;
@@ -382,13 +432,46 @@ function showWord() {
     $('#answer-input').focus();
     sayText(entry.word);
   } else {
+    $('#olympiad-card').hidden = false;
+    $('#olympiad-end').hidden = true;
+    $('.jury').classList.remove('is-done');
     $('#olympiad-word').textContent = entry.word;
-    $('#olympiad-translation').textContent = entry.translation;
+    $('#olympiad-translation').textContent = entry.translation ?? '';
     $('#olympiad-translation').hidden = true;
-    $('#olympiad-score').textContent = String(summary(round).correct);
-    $('#undo-button').disabled = round.results.length === 0;
+    $('#translation-button').disabled = !entry.translation;
+    renderOlympiadStatus();
+    if (settings.autoSpeak) sayText(entry.word);
   }
 }
+
+/** Счёт, кнопка «Отменить» и подпись последнего ответа. */
+function renderOlympiadStatus() {
+  const last = round.results.at(-1);
+  $('#olympiad-score').textContent = String(summary(round).correct);
+  $('#undo-button').disabled = !last;
+  const note = $('#last-verdict');
+  note.replaceChildren();
+  if (!last) {
+    note.textContent = 'Ответов пока нет';
+    return;
+  }
+  const mark = document.createElement('span');
+  mark.className = last.correct ? 'is-ok' : 'is-bad';
+  mark.textContent = last.correct ? 'верно' : 'неверно';
+  note.append('Последнее: ', strong(last.word), ' — ', mark);
+}
+
+/** Все слова олимпиады пройдены: показываем кнопку «Показать итоги» вместо слова. */
+function showOlympiadEnd() {
+  updateProgress();
+  $('#olympiad-card').hidden = true;
+  $('#olympiad-end').hidden = false;
+  $('.jury').classList.add('is-done');
+  renderOlympiadStatus();
+  $('#finish-button').focus();
+}
+
+$('#finish-button').addEventListener('click', showResult);
 
 function sayCurrent(slow = false) {
   const entry = currentWord(round);
@@ -416,9 +499,7 @@ $('#answer-form').addEventListener('submit', (event) => {
   const { word, translation } = currentWord(round);
   const correct = isCorrect(answer, word);
   recordResult(round, correct, answer.trim());
-  recordAnswer(progress, correct);
-  if (correct) rememberCorrect(word);
-  else saveProgress(progress);
+  commitAnswer({ word }, correct);
   updateProgress();
   // Счётчик слов показывает уже следующее слово — оставим текущее до «Дальше».
   screens.training.querySelector('[data-progress]').textContent =
@@ -482,47 +563,70 @@ function renderLetters(answer, word) {
 }
 
 // ---------- Режим олимпиады ----------
+let lastVerdictAt = 0;
+
 function verdict(correct) {
   const entry = currentWord(round);
   if (!entry) return;
+  // Двойной тап или залипшая клавиша не должны засчитать два слова подряд.
+  const now = performance.now();
+  if (now - lastVerdictAt < 350) return;
+  lastVerdictAt = now;
   recordResult(round, correct);
-  if (correct) rememberCorrect(entry.word);
+  commitAnswer(entry, correct);
   showWord();
 }
 
 for (const button of document.querySelectorAll('[data-verdict]')) {
-  button.addEventListener('click', () => verdict(button.dataset.verdict === 'correct'));
+  button.addEventListener('click', () => {
+    verdict(button.dataset.verdict === 'correct');
+    button.blur(); // иначе следующий «Пробел» нажмёт эту кнопку ещё раз
+  });
 }
 
 $('#translation-button').addEventListener('click', toggleTranslation);
 function toggleTranslation() {
   const element = $('#olympiad-translation');
-  element.hidden = !element.hidden || element.textContent === '';
+  if (element.textContent === '') return;
+  element.hidden = !element.hidden;
 }
 
 $('#undo-button').addEventListener('click', undo);
 function undo() {
-  if (undoLast(round)) showWord();
+  if (!undoLast(round)) return;
+  revertAnswer();
+  showWord();
+  $('#undo-button').blur();
 }
 
 // Горячие клавиши для жюри.
 document.addEventListener('keydown', (event) => {
-  if (screens.olympiad.hidden || event.repeat) return;
+  if (screens.olympiad.hidden || event.repeat || $('#stop-dialog').open) return;
   if (event.target.closest('input, select, textarea')) return;
-  const actions = {
-    ' ': () => sayCurrent(),
-    1: () => verdict(true),
-    2: () => verdict(false),
-    t: toggleTranslation,
-    е: toggleTranslation, // та же клавиша в русской раскладке
-    z: undo,
-    я: undo,
-  };
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const finished = currentWord(round) === null;
+  const actions = finished
+    ? { enter: showResult, z: undo, я: undo }
+    : {
+        ' ': () => sayCurrent(),
+        1: () => verdict(true),
+        2: () => verdict(false),
+        t: toggleTranslation,
+        е: toggleTranslation, // та же клавиша в русской раскладке
+        z: undo,
+        я: undo,
+      };
   const action = actions[event.key.toLowerCase()];
   if (action) {
     event.preventDefault();
+    // Пробел на выделенной кнопке сам «нажимает» её при отпускании — снимаем выделение.
+    document.activeElement?.blur?.();
     action();
   }
+});
+// Отпускание пробела тоже не должно нажимать кнопку под фокусом.
+document.addEventListener('keyup', (event) => {
+  if (event.key === ' ' && !screens.olympiad.hidden) event.preventDefault();
 });
 
 // ---------- Список слов ----------
