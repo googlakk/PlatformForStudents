@@ -6,15 +6,19 @@
 // Формат:
 //   {
 //     days: ["2026-11-30", ...],               — дни, когда ученик занимался
-//     levels: { kids: { title, total, learned: ["apple", ...] } }
+//     levels: { kids: { title, total, learned: ["apple", ...] } },
+//     answers: { "2026-11-30": [верных, всего], ... } — ответы тренировки по дням
 //   }
 
 const KEY = 'platform:progress';
 
 /** Пустой прогресс. */
 export function emptyProgress() {
-  return { days: [], levels: {} };
+  return { days: [], levels: {}, answers: {} };
 }
+
+/** Цель дня на главной: сколько слов написать за день. */
+export const DAILY_GOAL = 20;
 
 /** Дата в виде "2026-11-30" по местному времени ученика. */
 export function dayKey(date = new Date()) {
@@ -75,6 +79,41 @@ export function markLearned(progress, level, word) {
   return progress;
 }
 
+/** Запоминает ответ тренировки: верный или нет. Хранит последние 60 дней. */
+export function recordAnswer(progress, correct, date = new Date()) {
+  const key = dayKey(date);
+  const answers = { ...progress.answers };
+  const [right, total] = answers[key] ?? [0, 0];
+  answers[key] = [right + (correct ? 1 : 0), total + 1];
+  const keep = Object.keys(answers).sort().slice(-60);
+  progress.answers = Object.fromEntries(keep.map((k) => [k, answers[k]]));
+  return progress;
+}
+
+/** Сколько слов ученик написал сегодня (верно и неверно). */
+export function wordsToday(progress, today = new Date()) {
+  return progress.answers[dayKey(today)]?.[1] ?? 0;
+}
+
+/** Точность за последние 7 дней, 0–100. null — если ответов не было. */
+export function weekAccuracy(progress, today = new Date()) {
+  let right = 0;
+  let total = 0;
+  const day = new Date(today);
+  for (let i = 0; i < 7; i += 1) {
+    const [r, t] = progress.answers[dayKey(day)] ?? [0, 0];
+    right += r;
+    total += t;
+    day.setDate(day.getDate() - 1);
+  }
+  return total === 0 ? null : Math.round((right / total) * 100);
+}
+
+/** Сколько слов выучено на всех уровнях вместе. */
+export function learnedTotal(progress) {
+  return Object.values(progress.levels).reduce((sum, entry) => sum + entry.learned.length, 0);
+}
+
 /** Доля выученных слов уровня, 0–100. */
 export function levelPercent(progress, levelId) {
   const entry = progress.levels[levelId];
@@ -86,6 +125,7 @@ export function levelPercent(progress, levelId) {
 export function loadProgress(storage = globalThis.localStorage) {
   try {
     const saved = JSON.parse(storage.getItem(KEY));
+    // Старые сохранения без поля answers тоже читаются: пустое поле берётся из emptyProgress().
     return { ...emptyProgress(), ...saved };
   } catch {
     return emptyProgress();
