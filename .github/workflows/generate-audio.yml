@@ -1,0 +1,76 @@
+# Озвучка слов SpellingBee через API ElevenLabs, по одному слову
+# (см. scripts/generate-audio.py). Запускается сам, когда в ветку пушат
+# scripts/audio-import/generate-request.json (параметры берутся из него),
+# или вручную: Actions → Generate audio.
+# Нужен секрет репозитория ELEVENLABS_API_KEY.
+# Готовые mp3, manifest.json и отчёт коммитятся обратно в ту же ветку.
+name: Generate audio
+
+on:
+  push:
+    branches-ignore: [main]
+    paths: [scripts/audio-import/generate-request.json]
+  workflow_dispatch:
+    inputs:
+      words:
+        description: 'Только эти слова, через запятую (пусто — все)'
+        required: false
+        default: ''
+      limit:
+        description: 'Сколько слов озвучить (0 — все)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-audio-${{ github.ref }}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -q faster-whisper
+      - name: Generate words (chunks of 150, each committed and pushed)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          WORDS: ${{ inputs.words }}
+          LIMIT: ${{ inputs.limit }}
+          EVENT: ${{ github.event_name }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            req=scripts/audio-import/generate-request.json
+            WORDS=$(jq -r '.words // ""' $req)
+            LIMIT=$(jq -r '.limit // 0' $req)
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          commit() {
+            git add public/audio scripts/audio-import
+            git diff --cached --quiet && return 0
+            git commit -q -m "Generate British audio for SpellingBee words (one word per take)"
+            git pull -q --rebase --autostash && git push -q
+          }
+          if [ -n "$WORDS" ]; then
+            python scripts/generate-audio.py --missing --words "$WORDS" --limit "$LIMIT"
+            commit
+            exit 0
+          fi
+          left=$LIMIT
+          while true; do
+            chunk=150
+            if [ "$LIMIT" != "0" ]; then [ "$left" -le 0 ] && break; [ "$left" -lt 150 ] && chunk=$left; fi
+            out=$(python scripts/generate-audio.py --missing --limit "$chunk" | tee /dev/stderr)
+            commit
+            left=$((left - chunk))
+            echo "$out" | grep -q "^Слов к озвучке: 0$" && break
+            echo "$out" | grep -q "^Готово: 0 озвучено" && break
+          done

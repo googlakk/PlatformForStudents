@@ -1,0 +1,367 @@
+{
+  "ok": [],
+  "failed": [],
+  "retried": {},
+  "check": [
+    {
+      "word": "abjure",
+      "heard": "abdul"
+    },
+    {
+      "word": "abstruse",
+      "heard": "upstrews"
+    },
+    {
+      "word": "ache",
+      "heard": "arching"
+    },
+    {
+      "word": "acquiesce",
+      "heard": "aqueouship"
+    },
+    {
+      "word": "appellation",
+      "heard": "appalachian"
+    },
+    {
+      "word": "apricot",
+      "heard": "uprecord"
+    },
+    {
+      "word": "argue",
+      "heard": "alldue"
+    },
+    {
+      "word": "arm",
+      "heard": "um"
+    },
+    {
+      "word": "arrhythmia",
+      "heard": "arismia"
+    },
+    {
+      "word": "aubergine",
+      "heard": "obogene"
+    },
+    {
+      "word": "auction",
+      "heard": "option"
+    },
+    {
+      "word": "ball",
+      "heard": "bowl"
+    },
+    {
+      "word": "beetroot",
+      "heard": "bateswrote"
+    },
+    {
+      "word": "belligerent",
+      "heard": "billygerunds"
+    },
+    {
+      "word": "bewilderment",
+      "heard": "bevildamint"
+    },
+    {
+      "word": "bifurcate",
+      "heard": "beforecutting"
+    },
+    {
+      "word": "bite",
+      "heard": "bye"
+    },
+    {
+      "word": "bourgeois",
+      "heard": "bonjour"
+    },
+    {
+      "word": "catafalque",
+      "heard": "katafalki"
+    },
+    {
+      "word": "chilly",
+      "heard": "chile"
+    },
+    {
+      "word": "choose",
+      "heard": "tschuss"
+    },
+    {
+      "word": "coalesce",
+      "heard": "kualese"
+    },
+    {
+      "word": "colossal",
+      "heard": "kolosao"
+    },
+    {
+      "word": "commencement",
+      "heard": "comosmall"
+    },
+    {
+      "word": "commerce",
+      "heard": "commos"
+    },
+    {
+      "word": "complicit",
+      "heard": "completeit"
+    },
+    {
+      "word": "connive",
+      "heard": "knive"
+    },
+    {
+      "word": "courier",
+      "heard": "korea"
+    },
+    {
+      "word": "cup",
+      "heard": "c"
+    },
+    {
+      "word": "curmudgeon",
+      "heard": "khumajin"
+    },
+    {
+      "word": "deduce",
+      "heard": "theduche"
+    },
+    {
+      "word": "desuetude",
+      "heard": "thiswaytoday"
+    },
+    {
+      "word": "diurnal",
+      "heard": "tyrnay"
+    },
+    {
+      "word": "eat",
+      "heard": "eight"
+    },
+    {
+      "word": "effervescent",
+      "heard": "fofessence"
+    },
+    {
+      "word": "eleven",
+      "heard": ""
+    },
+    {
+      "word": "endorse",
+      "heard": "anddoors"
+    },
+    {
+      "word": "enervation",
+      "heard": "innovation"
+    },
+    {
+      "word": "enhance",
+      "heard": "andhums"
+    },
+    {
+      "word": "ennui",
+      "heard": "henry"
+    },
+    {
+      "word": "ensconcement",
+      "heard": "onsconesmall"
+    },
+    {
+      "word": "exacerbate",
+      "heard": "exocirbat"
+    },
+    {
+      "word": "famine",
+      "heard": "salmon"
+    },
+    {
+      "word": "feign",
+      "heard": "fane"
+    },
+    {
+      "word": "fever",
+      "heard": "siva"
+    },
+    {
+      "word": "for",
+      "heard": ""
+    },
+    {
+      "word": "garrulous",
+      "heard": "garyllis"
+    },
+    {
+      "word": "giraffe",
+      "heard": "cheerup"
+    },
+    {
+      "word": "girl",
+      "heard": "go"
+    },
+    {
+      "word": "guard",
+      "heard": "god"
+    },
+    {
+      "word": "handkerchief",
+      "heard": "andkucheef"
+    },
+    {
+      "word": "harmony",
+      "heard": "hominy"
+    },
+    {
+      "word": "hop",
+      "heard": "huh"
+    },
+    {
+      "word": "hut",
+      "heard": "hoot"
+    },
+    {
+      "word": "imbroglio",
+      "heard": "inbrollo"
+    },
+    {
+      "word": "immature",
+      "heard": "inthetool"
+    },
+    {
+      "word": "inchoate",
+      "heard": "andquatty"
+    },
+    {
+      "word": "insouciant",
+      "heard": "insoucyon"
+    },
+    {
+      "word": "jejune",
+      "heard": "jaijun"
+    },
+    {
+      "word": "juxtaposition",
+      "heard": "jocksterposition"
+    },
+    {
+      "word": "lachrymose",
+      "heard": "lacrimosa"
+    },
+    {
+      "word": "lethargic",
+      "heard": "lithologic"
+    },
+    {
+      "word": "lettuce",
+      "heard": "letters"
+    },
+    {
+      "word": "limpid",
+      "heard": "limpet"
+    },
+    {
+      "word": "mop",
+      "heard": "month"
+    },
+    {
+      "word": "niece",
+      "heard": "nisa"
+    },
+    {
+      "word": "nonchalant",
+      "heard": "namshalaam"
+    },
+    {
+      "word": "nurse",
+      "heard": "noice"
+    },
+    {
+      "word": "oath",
+      "heard": "osu"
+    },
+    {
+      "word": "obdurate",
+      "heard": "operate"
+    },
+    {
+      "word": "obviate",
+      "heard": "obv"
+    },
+    {
+      "word": "panacea",
+      "heard": "bonappetit"
+    },
+    {
+      "word": "pea",
+      "heard": "p"
+    },
+    {
+      "word": "person",
+      "heard": "soon"
+    },
+    {
+      "word": "pilot",
+      "heard": "peelit"
+    },
+    {
+      "word": "poignant",
+      "heard": "bueno"
+    },
+    {
+      "word": "purse",
+      "heard": "post"
+    },
+    {
+      "word": "regurgitate",
+      "heard": "recordyoutight"
+    },
+    {
+      "word": "scold",
+      "heard": "itsgold"
+    },
+    {
+      "word": "seize",
+      "heard": "seas"
+    },
+    {
+      "word": "sequel",
+      "heard": "sql"
+    },
+    {
+      "word": "shark",
+      "heard": "shock"
+    },
+    {
+      "word": "sled",
+      "heard": "slit"
+    },
+    {
+      "word": "sob",
+      "heard": "soap"
+    },
+    {
+      "word": "start",
+      "heard": "letsstart"
+    },
+    {
+      "word": "tap",
+      "heard": "itsup"
+    },
+    {
+      "word": "vicissitude",
+      "heard": "thesissitude"
+    },
+    {
+      "word": "wall",
+      "heard": "woah"
+    },
+    {
+      "word": "walnut",
+      "heard": "vowelnotes"
+    },
+    {
+      "word": "write",
+      "heard": "right"
+    }
+  ]
+}
