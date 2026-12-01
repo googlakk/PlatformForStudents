@@ -20,10 +20,6 @@ on:
         description: 'Сколько слов озвучить (0 — все)'
         required: false
         default: '0'
-      missing:
-        description: 'Только слова, которые ещё не озвучены этим сценарием'
-        type: boolean
-        default: true
 
 permissions:
   contents: write
@@ -42,30 +38,39 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -q faster-whisper
-      - name: Generate words
+      - name: Generate words (chunks of 150, each committed and pushed)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           WORDS: ${{ inputs.words }}
           LIMIT: ${{ inputs.limit }}
-          MISSING: ${{ inputs.missing }}
           EVENT: ${{ github.event_name }}
+          PYTHONUNBUFFERED: '1'
         run: |
           if [ "$EVENT" = "push" ]; then
             req=scripts/audio-import/generate-request.json
             WORDS=$(jq -r '.words // ""' $req)
             LIMIT=$(jq -r '.limit // 0' $req)
-            MISSING=$(jq -r 'if .missing == false then "false" else "true" end' $req)
           fi
-          args=(--limit "$LIMIT")
-          [ -n "$WORDS" ] && args+=(--words "$WORDS")
-          [ "$MISSING" = "true" ] && args+=(--missing)
-          python scripts/generate-audio.py "${args[@]}"
-      - name: Commit audio
-        if: always()
-        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add public/audio scripts/audio-import
-          git diff --cached --quiet && exit 0
-          git commit -m "Generate British audio for SpellingBee words (one word per take)"
-          git pull --rebase -q && git push
+          commit() {
+            git add public/audio scripts/audio-import
+            git diff --cached --quiet && return 0
+            git commit -q -m "Generate British audio for SpellingBee words (one word per take)"
+            git pull -q --rebase --autostash && git push -q
+          }
+          if [ -n "$WORDS" ]; then
+            python scripts/generate-audio.py --missing --words "$WORDS" --limit "$LIMIT"
+            commit
+            exit 0
+          fi
+          left=$LIMIT
+          while true; do
+            chunk=150
+            if [ "$LIMIT" != "0" ]; then [ "$left" -le 0 ] && break; [ "$left" -lt 150 ] && chunk=$left; fi
+            out=$(python scripts/generate-audio.py --missing --limit "$chunk" | tee /dev/stderr)
+            commit
+            left=$((left - chunk))
+            echo "$out" | grep -q "^Слов к озвучке: 0$" && break
+            echo "$out" | grep -q "^Готово: 0 озвучено" && break
+          done

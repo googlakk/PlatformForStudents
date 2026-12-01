@@ -195,6 +195,9 @@ def main():
 
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
     report = {"ok": [], "failed": [], "retried": {}, "check": []}
+    # Список «проверить на слух» копится между запусками (скрипт гоняют порциями).
+    if REPORT.exists():
+        report["check"] = [c for c in json.loads(REPORT.read_text()).get("check", []) if c["word"].lower() not in {w.lower() for w in words}]
 
     def fetch(word):
         try:
