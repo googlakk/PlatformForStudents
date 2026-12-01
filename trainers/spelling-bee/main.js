@@ -101,8 +101,8 @@ async function setupSound() {
   const status = $('#audio-status');
   status.textContent =
     library.size > 0
-      ? `Записи голоса Mark (ElevenLabs): ${library.size} из ${total} слов. Остальные читает голос браузера.`
-      : 'Записи слов ещё не загружены — слова читает британский голос браузера.';
+      ? `Записи голоса диктора: ${library.size} из ${total} слов. Остальные читает голос браузера.`
+      : 'Записи слов ещё не загружены — слова читает голос браузера.';
 
   const select = $('#voice-select');
   if (!isSpeechSupported()) {

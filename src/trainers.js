@@ -23,7 +23,7 @@ export const trainers = [
     title: 'Spelling Bee',
     description: 'Слова олимпиады 2026–27: слушай, пиши, выступай перед жюри.',
     icon: '🐝',
-    tag: 'Британское произношение',
+    tag: 'Американское произношение',
     facts: [
       { value: '1 967', label: 'слов' },
       { value: '4', label: 'уровня' },
