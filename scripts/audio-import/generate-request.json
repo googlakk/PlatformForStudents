@@ -1,0 +1,7 @@
+{
+  "note": "Пуш этого файла в ветку запускает workflow «Generate audio». attempt — просто счётчик, чтобы можно было перезапустить.",
+  "attempt": 1,
+  "words": "dog,abandon,beautiful,argillaceous,necessary,rhythm,paramedic van,bag,day",
+  "limit": 0,
+  "missing": true
+}
