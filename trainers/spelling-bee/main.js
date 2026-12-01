@@ -3,7 +3,14 @@
 import { speak, isSpeechSupported, loadVoices, rankVoices } from '../../src/shared/speech.js';
 import { createAudioLibrary } from '../../src/shared/audio.js';
 import { levels } from './words/levels.js';
-import { loadProgress, saveProgress, markDay, markLearned } from '../../src/shared/progress.js';
+import {
+  loadProgress,
+  saveProgress,
+  markDay,
+  markLearned,
+  recordAnswer,
+} from '../../src/shared/progress.js';
+import '../../src/shared/space.js';
 import {
   collectWords,
   createRound,
@@ -37,7 +44,14 @@ const settings = {
   shuffle: true,
   voice: '',
   ...readSettings(),
+  ...modeFromLink(),
 };
+
+/** Ссылка вида ?mode=olympiad (кнопка «Режим олимпиады» на главной) сразу выбирает режим. */
+function modeFromLink() {
+  const mode = new URLSearchParams(window.location.search).get('mode');
+  return ['training', 'olympiad', 'list'].includes(mode) ? { mode } : {};
+}
 
 function readSettings() {
   try {
@@ -402,7 +416,9 @@ $('#answer-form').addEventListener('submit', (event) => {
   const { word, translation } = currentWord(round);
   const correct = isCorrect(answer, word);
   recordResult(round, correct, answer.trim());
+  recordAnswer(progress, correct);
   if (correct) rememberCorrect(word);
+  else saveProgress(progress);
   updateProgress();
   // Счётчик слов показывает уже следующее слово — оставим текущее до «Дальше».
   screens.training.querySelector('[data-progress]').textContent =

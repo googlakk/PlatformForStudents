@@ -1,9 +1,20 @@
-// Главная страница: журнал занятий, карточки тренажёров и прогресс ученика.
+// Главная страница: приветствие, карточка тренажёра, цель дня, серия и статистика.
+// Все цифры берутся из прогресса ученика в этом браузере (src/shared/progress.js).
+import './shared/space.js';
 import { trainers } from './trainers.js';
-import { loadProgress, streak, week, levelPercent } from './shared/progress.js';
+import {
+  DAILY_GOAL,
+  loadProgress,
+  streak,
+  week,
+  levelPercent,
+  wordsToday,
+  weekAccuracy,
+  learnedTotal,
+} from './shared/progress.js';
 
 const progress = loadProgress();
-const list = document.querySelector('#trainer-list');
+const $ = (selector) => document.querySelector(selector);
 
 /** Создаёт элемент с классом и текстом. */
 function el(tag, className, text) {
@@ -13,100 +24,109 @@ function el(tag, className, text) {
   return element;
 }
 
-/** «1 день», «3 дня», «5 дней» подряд. */
-function daysWord(n) {
+/** Слово в нужной форме: plural(5, ['день', 'дня', 'дней']) → «дней». */
+function plural(n, [one, few, many]) {
   const last = n % 10;
   const lastTwo = n % 100;
-  if (last === 1 && lastTwo !== 11) return 'день подряд';
-  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'дня подряд';
-  return 'дней подряд';
+  if (last === 1 && lastTwo !== 11) return one;
+  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return few;
+  return many;
 }
 
-// ---------- Журнал занятий ----------
+const words = (n) => `${n} ${plural(n, ['слово', 'слова', 'слов'])}`;
+const started = progress.days.length > 0;
+
+// ---------- Приветствие и цель дня ----------
+const today = wordsToday(progress);
+const left = Math.max(0, DAILY_GOAL - today);
+$('#hello-title').textContent = started ? 'Привет! Продолжим?' : 'Привет! Начнём?';
+$('#hello-text').textContent =
+  left > 0
+    ? `Цель на сегодня — ${words(DAILY_GOAL)}. Осталось ${left}.`
+    : 'Цель на сегодня выполнена. Так держать!';
+
+const ring = $('#goal-fill');
+const circumference = 2 * Math.PI * 42;
+const share = Math.min(1, today / DAILY_GOAL);
+ring.style.strokeDasharray = `${circumference * share} ${circumference}`;
+if (share === 0) ring.style.display = 'none';
+$('#goal-value').textContent = `${Math.min(today, DAILY_GOAL)}/${DAILY_GOAL}`;
+$('#goal-text').textContent =
+  left > 0 ? `Ещё ${words(left)} — и цель выполнена` : 'Цель выполнена — можно отдыхать';
+
+// ---------- Серия дней ----------
 const days = streak(progress);
-document.querySelector('#streak-count').textContent = String(days);
-document.querySelector('#streak-unit').textContent = daysWord(days);
-const weekList = document.querySelector('#streak-week');
+$('#streak-pill').textContent = String(days);
+$('#streak-count').textContent = String(days);
+$('#streak-unit').textContent = `${plural(days, ['день', 'дня', 'дней'])} подряд`;
+const todayDone = week(progress).some((day) => day.today && day.done);
+$('#streak-note').textContent =
+  days === 0
+    ? 'Позанимайся сегодня — начнётся серия'
+    : todayDone
+      ? 'Не прерывай серию — зайди завтра'
+      : 'Позанимайся сегодня, чтобы серия продолжилась';
+
+const checkIcon = () => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', '#check');
+  svg.append(use);
+  return svg;
+};
+
 for (const day of week(progress)) {
-  const item = el('li', 'register__day');
-  item.append(el('span', 'register__label', day.label));
-  const mark = el('span', 'register__mark', day.done ? '✓' : '');
+  const item = el('li', 'streak__day', day.label);
+  const mark = el('span', 'streak__mark');
+  if (day.done) {
+    item.classList.add('is-done');
+    mark.append(checkIcon());
+  }
   mark.setAttribute('aria-label', day.done ? 'занимался' : 'не занимался');
   item.append(mark);
   if (day.today) item.setAttribute('aria-current', 'date');
-  weekList.append(item);
+  $('#streak-week').append(item);
 }
 
-// ---------- Карточки тренажёров ----------
-const number = (n) => `№ ${String(n).padStart(2, '0')}`;
+// ---------- Главный тренажёр (первый в списке) ----------
+const [main, ...others] = trainers;
+const link = `./trainers/${main.id}/`;
+$('#hero-tag').textContent = main.tag ? `Тренажёр · ${main.tag}` : 'Тренажёр';
+$('#hero-title').textContent = main.title;
+$('#hero-text').textContent = main.description;
+const start = $('#hero-start');
+start.href = link;
+start.textContent = started ? 'Продолжить ' : 'Начать тренировку ';
+start.append(el('span', 'arrow', '→'));
+$('#hero-olympiad').href = `${link}?mode=olympiad`;
 
-trainers.forEach((trainer, index) => {
-  const card = el('a', 'volume');
+for (const level of main.levels ?? []) {
+  const learned = progress.levels[level.id]?.learned.length ?? 0;
+  const chip = el('li', `level-chip level-chip--${level.id}`);
+  if (learned > 0) chip.classList.add('is-started');
+  chip.append(el('b', '', level.title), el('span', '', `${learned} / ${level.total}`));
+  const bar = el('span', 'level-chip__bar');
+  const fill = el('i');
+  fill.style.width = `${levelPercent(progress, level.id)}%`;
+  bar.append(fill);
+  chip.append(bar);
+  $('#hero-levels').append(chip);
+}
+
+// ---------- Статистика ----------
+$('#stat-learned').textContent = String(learnedTotal(progress));
+const accuracy = weekAccuracy(progress);
+$('#stat-accuracy').textContent = accuracy === null ? '—' : `${accuracy}%`;
+
+// ---------- Остальные тренажёры (их добавляют ученики) ----------
+for (const trainer of others) {
+  const card = el('a', 'card stat trainer-card');
   card.href = `./trainers/${trainer.id}/`;
-  const frame = el('div', 'volume__frame');
-  frame.append(el('span', 'volume__number', number(index + 1)));
-  if (trainer.tag) frame.append(el('span', 'volume__tag', trainer.tag));
-  frame.append(el('h3', 'volume__title', trainer.title));
-  frame.append(el('p', 'volume__text', trainer.description));
-  if (trainer.facts) {
-    const facts = el('dl', 'volume__facts');
-    for (const fact of trainer.facts) {
-      const item = el('div');
-      item.append(el('dd', '', fact.value), el('dt', '', fact.label));
-      facts.append(item);
-    }
-    frame.append(facts);
-  }
-  const go = el('span', 'volume__go', 'Открыть тренажёр ');
-  go.append(el('span', 'arrow', '→'));
-  frame.append(go);
-  card.append(frame);
-  list.append(card);
-});
-
-// ---------- Мой прогресс ----------
-const ledger = el('section', 'ledger');
-ledger.id = 'progress';
-ledger.append(el('h3', 'ledger__title', 'Мой прогресс'));
-ledger.append(el('p', 'ledger__caption', 'Слова, написанные без ошибки'));
-const levelIds = Object.keys(progress.levels);
-if (levelIds.length === 0) {
-  ledger.append(
-    el(
-      'p',
-      'ledger__empty',
-      'Пока пусто. Пройди первую тренировку — здесь появится, сколько слов каждого уровня ты уже знаешь.',
-    ),
+  card.append(
+    el('span', 'trainer-card__icon', trainer.icon),
+    el('strong', '', trainer.title),
+    el('span', 'muted', trainer.description),
   );
-} else {
-  const table = el('ul', 'ledger__rows');
-  for (const id of levelIds) {
-    const entry = progress.levels[id];
-    const percent = levelPercent(progress, id);
-    const row = el('li', `ledger__row level-${id}`);
-    const head = el('div', 'ledger__head');
-    head.append(
-      el('span', 'ledger__name', entry.title),
-      el('span', 'ledger__value', `${entry.learned.length} / ${entry.total}`),
-    );
-    const track = el('span', 'ledger__track');
-    const fill = el('span', 'ledger__fill');
-    fill.style.width = `${percent}%`;
-    track.append(fill);
-    row.append(head, track);
-    table.append(row);
-  }
-  ledger.append(table);
+  $('#more-trainers').append(card);
 }
-list.append(ledger);
-
-// ---------- Скоро ----------
-const soon = el('section', 'volume volume--soon');
-const soonFrame = el('div', 'volume__frame');
-soonFrame.append(
-  el('span', 'volume__number', number(trainers.length + 1)),
-  el('h3', 'volume__title', 'Следующий тренажёр'),
-  el('p', 'volume__text', 'Новые тренажёры делают ученики школы. Здесь появится следующий.'),
-);
-soon.append(soonFrame);
-list.append(soon);

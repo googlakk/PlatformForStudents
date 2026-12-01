@@ -1,5 +1,6 @@
 // Логика тренажёра. Общие инструменты (например, озвучка) берём из src/shared.
 import { speak, isSpeechSupported } from '../../src/shared/speech.js';
+import '../../src/shared/space.js'; // космический фон, как на всех страницах
 
 const button = document.querySelector('#say-hello');
 

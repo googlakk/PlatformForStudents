@@ -22,3 +22,14 @@ describe('список тренажёров (src/trainers.js)', () => {
     expect(existsSync(resolve(root, 'trainers', id, 'index.html'))).toBe(true);
   });
 });
+
+describe('уровни Spelling Bee на главной', () => {
+  it('совпадают с настоящими списками слов', async () => {
+    const { levels } = await import('../trainers/spelling-bee/words/levels.js');
+    const { collectWords } = await import('../trainers/spelling-bee/logic.js');
+    const bee = trainers.find((t) => t.id === 'spelling-bee');
+    expect(bee.levels.map((l) => [l.id, l.total])).toEqual(
+      levels.map((l) => [l.id, collectWords(l).length]),
+    );
+  });
+});
