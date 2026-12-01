@@ -1,0 +1,15 @@
+{
+  "ok": [
+    "abandon",
+    "bag",
+    "beautiful",
+    "day",
+    "dog",
+    "paramedic van",
+    "argillaceous"
+  ],
+  "failed": [],
+  "retried": {
+    "argillaceous": 3
+  }
+}

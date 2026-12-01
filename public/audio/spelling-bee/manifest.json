@@ -1969,5 +1969,12 @@
     "zucchini": "zucchini.mp3"
   },
   "voice": "gZCWomFGzIIC7LfrTS2J",
-  "model": "eleven_multilingual_v2"
+  "model": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 1.0,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": false,
+    "speed": 0.9
+  }
 }
