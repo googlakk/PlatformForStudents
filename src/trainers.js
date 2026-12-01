@@ -12,6 +12,9 @@
 //   icon        — эмодзи для карточки
 //   tag         — (необязательно) короткая метка над названием
 //   facts       — (необязательно) цифры на карточке: [{ value, label }]
+//   levels      — (необязательно) уровни с полосой прогресса на главной:
+//                 [{ id, title, total }]; id и total совпадают с уровнями тренажёра
+//                 (tests/trainers.test.js проверяет это для Spelling Bee)
 export const trainers = [
   {
     id: 'spelling-bee',
@@ -23,6 +26,12 @@ export const trainers = [
       { value: '1 967', label: 'слов' },
       { value: '4', label: 'уровня' },
       { value: '3', label: 'режима' },
+    ],
+    levels: [
+      { id: 'kids', title: 'Kids', total: 537 },
+      { id: 'junior', title: 'Junior', total: 689 },
+      { id: 'senior', title: 'Senior', total: 965 },
+      { id: 'champion', title: 'Champion', total: 278 },
     ],
   },
 ];
