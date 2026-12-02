@@ -21,11 +21,10 @@
 //   levels      — (необязательно) уровни с полосой прогресса на главной:
 //                 [{ id, title, total }]; id и total совпадают с уровнями тренажёра
 //                 (tests/trainers.test.js проверяет это для Spelling Bee)
-// Разделы каталога на главной — в этом порядке. На звёздной карте каждый раздел — своя
-// звёздная система, star — цвет её звезды (bronze, blue).
+// Разделы каталога на главной — в этом порядке.
 export const subjects = [
-  { id: 'english', title: 'Английский язык', star: 'bronze' },
-  { id: 'math', title: 'Математика', star: 'blue' },
+  { id: 'english', title: 'Английский язык' },
+  { id: 'math', title: 'Математика' },
 ];
 
 export const trainers = [

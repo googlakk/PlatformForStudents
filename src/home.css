@@ -348,109 +348,52 @@
   text-transform: uppercase;
 }
 
-/* Системы стоят прямо на общем космическом фоне — без отдельной рамки */
+/* Разделы стоят прямо на общем космическом фоне — без рамок */
 .starmap {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
-  gap: 12px 28px;
+  gap: 36px;
 }
 
-.system {
-  --star-1: #fff4dc;
-  --star-2: #f1b878;
-  --star-glow: rgb(217 160 102 / 45%);
-  --orbit: rgb(217 160 102 / 30%);
-
-  min-width: 0;
-}
-
-.system--blue {
-  --star-1: #f2f6ff;
-  --star-2: #8fb4ff;
-  --star-glow: rgb(110 150 255 / 45%);
-  --orbit: rgb(143 180 255 / 30%);
-}
-
-.system__head {
+.subject__head {
   display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.system__title {
+.subject__title {
   font-size: 1.3rem;
 }
 
-.system__count {
+.subject__count {
   color: var(--muted);
   font-size: 0.85rem;
 }
 
-/* Сцена: звезда в центре, эллипсы орбит, планеты (их двигает src/solar.ts) */
-.scene {
+/* Тонкая линия-маршрут после названия раздела */
+.subject__head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(217 160 102 / 35%), transparent);
+}
+
+/* Планеты в ряд; пунктир «маршрута» проходит через их центры */
+.subject__row {
   position: relative;
-  height: 360px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 8px;
 }
 
-.scene__orbits {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.scene__orbits ellipse {
-  fill: none;
-  stroke: var(--orbit);
-  stroke-width: 1;
-  stroke-dasharray: 3 6;
-}
-
-.scene__star {
-  position: absolute;
-  z-index: 10;
-  top: 50%;
-  left: 50%;
-  width: 64px;
-  height: 64px;
-  margin: -32px 0 0 -32px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--star-1) 0 22%, var(--star-2) 55%, transparent 72%);
-  box-shadow:
-    0 0 30px 6px var(--star-glow),
-    0 0 110px 40px color-mix(in srgb, var(--star-glow) 30%, transparent);
-  animation: star-pulse 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* Корона: медленно вращающиеся лучи */
-.scene__star::before {
+.subject__row::before {
   content: '';
   position: absolute;
-  inset: -34px;
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    color-mix(in srgb, var(--star-2) 40%, transparent) 0deg 2deg,
-    transparent 2deg 15deg
-  );
-  mask: radial-gradient(circle, transparent 30%, #000 42%, transparent 70%);
-  animation: corona 40s linear infinite;
-}
-
-@keyframes star-pulse {
-  50% {
-    transform: scale(1.07);
-    filter: brightness(1.15);
-  }
-}
-
-@keyframes corona {
-  to {
-    transform: rotate(360deg);
-  }
+  z-index: 0;
+  top: 52px;
+  left: 40px;
+  right: 40px;
+  border-top: 1px dashed rgb(255 255 255 / 12%);
 }
 
 /* Планета = тренажёр */
@@ -460,17 +403,16 @@
   --p3: #6b3d17;
   --glow: rgb(224 162 92 / 45%);
 
-  position: absolute;
-  top: 50%;
-  left: 50%;
+  position: relative;
+  z-index: 1;
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 2px;
-  width: 170px;
+  width: 190px;
   color: inherit;
   text-align: center;
   text-decoration: none;
-  will-change: transform;
 }
 
 .planet--violet {
@@ -537,8 +479,6 @@
 /* Шар: свет слева сверху, тень справа снизу, атмосфера по краю, облака медленно плывут */
 .planet__sphere {
   position: relative;
-  /* Дальние планеты чуть темнее — так видна глубина */
-  filter: brightness(calc(0.7 + var(--depth, 1) * 0.3));
   display: grid;
   place-items: center;
   width: 74px;
@@ -714,30 +654,17 @@ body.is-warping .masthead {
 }
 
 @media (width <= 600px) {
-  .scene {
-    height: 300px;
+  .subject__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subject__row::before {
+    display: none;
   }
 
   .planet-link {
-    width: 120px;
-  }
-
-  .planet {
-    width: 84px;
-    height: 84px;
-  }
-
-  .planet__sphere {
-    width: 58px;
-    height: 58px;
-  }
-
-  .planet__icon {
-    font-size: 1.3rem;
-  }
-
-  .planet__note {
-    display: none;
+    width: auto;
   }
 }
 

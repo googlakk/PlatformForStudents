@@ -4,7 +4,6 @@
 export interface Subject {
   id: string;
   title: string;
-  star?: string;
 }
 
 export interface Trainer {

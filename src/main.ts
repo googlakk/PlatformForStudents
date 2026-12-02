@@ -14,7 +14,7 @@ import {
 } from './shared/progress.js';
 import { lastTrainer } from './shared/recent.ts';
 import { groupBySubject, pickContinue, tagText, type Trainer } from './catalog.ts';
-import { mountSystem } from './solar.ts';
+import { enableWarp } from './warp.ts';
 
 interface CatalogTrainer extends Trainer {
   secondary?: { text: string; query?: string };
@@ -181,9 +181,8 @@ if (current.levels?.length) {
 }
 
 // ---------- Каталог по разделам ----------
-const systemsCount = groupBySubject(trainers, subjects).length;
 $('#catalog-count').textContent =
-  `${trainers.length} ${plural(trainers.length, ['тренажёр', 'тренажёра', 'тренажёров'])} в ${systemsCount} ${plural(systemsCount, ['системе', 'системах', 'системах'])}. Круг вокруг планеты — твой прогресс.`;
+  `${trainers.length} ${plural(trainers.length, ['тренажёр', 'тренажёра', 'тренажёров'])}. Круг вокруг планеты — твой прогресс.`;
 
 const SVG = 'http://www.w3.org/2000/svg';
 const ORBIT = 2 * Math.PI * 47; // длина круга прогресса вокруг планеты (r = 47 в viewBox 100)
@@ -257,22 +256,23 @@ function futurePlanet(): HTMLElement {
 }
 
 for (const section of groupBySubject(trainers, subjects)) {
-  const system = el('section', `system system--${section.subject.star ?? 'bronze'}`);
+  const block = el('section', 'subject');
   const count = section.trainers.length;
-  const head = el('header', 'system__head');
+  const head = el('header', 'subject__head');
   head.append(
-    el('h3', 'system__title', section.subject.title),
+    el('h3', 'subject__title', section.subject.title),
     el(
       'span',
-      'system__count',
+      'subject__count',
       `${count} ${plural(count, ['тренажёр', 'тренажёра', 'тренажёров'])}`,
     ),
   );
-  const scene = el('div', 'scene');
-  system.append(head, scene);
-  $('#catalog').append(system);
-  mountSystem(scene, [...section.trainers.map(planet), futurePlanet()]);
+  const row = el('div', 'subject__row');
+  row.append(...section.trainers.map(planet), futurePlanet());
+  block.append(head, row);
+  $('#catalog').append(block);
 }
+enableWarp($('#catalog'));
 
 // ---------- Статистика ----------
 $('#stat-learned').textContent = String(learnedTotal(progress));
