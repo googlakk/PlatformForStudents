@@ -42,3 +42,8 @@ export function isTyping(event: KeyboardEvent): boolean {
   const target = event.target as HTMLElement | null;
   return !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
 }
+
+/** Открыто ли окно поверх экрана (тогда Esc и пробел относятся к окну, а не к игре). */
+export function modalOpen(): boolean {
+  return document.querySelector('dialog[open]') !== null;
+}

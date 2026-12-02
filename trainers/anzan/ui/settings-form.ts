@@ -11,7 +11,7 @@ import {
   type Digit,
   type Mode,
 } from '../logic/settings.ts';
-import { $, $$ } from './dom.ts';
+import { $$ } from './dom.ts';
 
 const MODES: { value: Mode; text: string; hint: string }[] = [
   { value: 'plus', text: '+', hint: 'Только сложение' },
@@ -45,10 +45,20 @@ function stepper(name: 'count' | 'intervalMs', label: string, text: string): str
     </div>`;
 }
 
+export interface FormOptions {
+  /** id формы: на странице может быть две формы (настройки и окно сложности игрока). */
+  id?: string;
+  /** true — только сложность (действие, разрядность, цифры), без скорости и звука. */
+  difficultyOnly?: boolean;
+}
+
 /** Разметка формы. */
-export function settingsFormHtml(s: AnzanSettings): string {
+export function settingsFormHtml(
+  s: AnzanSettings,
+  { id = 'settings', difficultyOnly = false }: FormOptions = {},
+): string {
   return `
-    <form class="settings" id="settings" data-mode="${s.mode}">
+    <form class="settings" id="${id}" data-mode="${s.mode}">
       <fieldset class="field">
         <legend>Действие</legend>
         <div class="segmented">
@@ -79,6 +89,12 @@ export function settingsFormHtml(s: AnzanSettings): string {
         <div class="chips">${digitsRow('allowedMinus', s.allowedMinus)}</div>
       </fieldset>
       <p class="muted small hint">Ноль добавляется сам — кроме первой цифры числа. Например, из цифры 5 получаются 5, 50, 55.</p>
+      ${difficultyOnly ? '</form>' : speedFieldsHtml(s)}`;
+}
+
+/** Нижняя часть формы: количество, скорость, звук. */
+function speedFieldsHtml(s: AnzanSettings): string {
+  return `
 
       <div class="field-pair">
         <div class="field">
@@ -131,18 +147,21 @@ export function bindSettingsForm(
   const update = (): void => {
     const settings = readSettings(form);
     form.dataset.mode = settings.mode;
-    $('#count-value', form).textContent = String(settings.count);
-    $('#intervalMs-value', form).textContent = formatInterval(settings.intervalMs);
+    const countValue = form.querySelector('#count-value');
+    if (countValue) countValue.textContent = String(settings.count);
+    const intervalValue = form.querySelector('#intervalMs-value');
+    if (intervalValue) intervalValue.textContent = formatInterval(settings.intervalMs);
     // Пустой набор цифр не даём: normalizeSettings вернул «все», показываем это.
     for (const name of ['allowedPlus', 'allowedMinus'] as const) {
       const boxes = $$<HTMLInputElement>(`input[name="${name}"]`, form);
       if (boxes.every((box) => !box.checked)) boxes.forEach((box) => (box.checked = true));
     }
-    const voiceNote = $('#voice-note', form);
-    voiceNote.textContent =
-      settings.voice && !canSpeak(settings)
-        ? 'Голос сейчас молчит: он включается для одного ученика, от 1,1 с на число и для чисел до трёх цифр.'
-        : '';
+    const voiceNote = form.querySelector('#voice-note');
+    if (voiceNote)
+      voiceNote.textContent =
+        settings.voice && !canSpeak(settings)
+          ? 'Голос сейчас молчит: он включается для одного ученика, от 1,1 с на число и для чисел до трёх цифр.'
+          : '';
     onChange(settings);
   };
 

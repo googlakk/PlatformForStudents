@@ -16,6 +16,13 @@ import {
   describeSettings,
   formatInterval,
   maxDigits,
+  describeDifficulty,
+  difficultyOf,
+  normalizeDifficulty,
+  sameDifficulty,
+  stepSetting,
+  withDifficulty,
+  LIMITS,
   type AnzanSettings,
   type Digit,
 } from '../trainers/anzan/logic/settings.ts';
@@ -26,7 +33,11 @@ import {
   places,
   scoreRound,
   POINTS_PER_CORRECT,
+  CLASS_PLAYERS,
+  everyoneAnswered,
 } from '../trainers/anzan/logic/round.ts';
+import { summarizeSeries, formatDuration } from '../trainers/anzan/logic/series.ts';
+import { pressKey } from '../trainers/anzan/logic/numpad.ts';
 import { buildTimeline, blankMs, COUNTDOWN_STEP_MS } from '../trainers/anzan/logic/timeline.ts';
 import { loadState, saveState, emptyState } from '../trainers/anzan/store.ts';
 import { memoryStorage } from './memory-storage.js';
@@ -253,6 +264,127 @@ describe('сохранение', () => {
     storage.setItem('platform:anzan', JSON.stringify({ stats: { rounds: -1 }, playerCount: 99 }));
     const state = loadState(storage);
     expect(state.stats.rounds).toBe(0);
-    expect(state.playerCount).toBe(6);
+    expect(state.playerCount).toBe(CLASS_PLAYERS.max);
+  });
+
+  it('сохраняет сложность игроков и длину серии, мусор отбрасывает', () => {
+    const storage = memoryStorage();
+    storage.setItem(
+      'platform:anzan',
+      JSON.stringify({
+        playerLevels: [null, { mode: 'mixed', digitsPlus: 3, count: 99 }, 'oops'],
+        seriesLength: 10,
+        playerNames: Array.from({ length: 15 }, (_, i) => `И${i}`),
+      }),
+    );
+    const state = loadState(storage);
+    expect(state.playerLevels[0]).toBeNull();
+    expect(state.playerLevels[1]).toMatchObject({ mode: 'mixed', digitsPlus: 3 });
+    expect(state.playerLevels[1]).not.toHaveProperty('count'); // скорость и количество — общие
+    expect(state.playerLevels[2]).toBeNull();
+    expect(state.seriesLength).toBe(10);
+    expect(state.playerNames).toHaveLength(CLASS_PLAYERS.max);
+    storage.setItem('platform:anzan', JSON.stringify({ seriesLength: 7 }));
+    expect(loadState(storage).seriesLength).toBe(1); // такой длины нет в списке
+  });
+});
+
+describe('режим класса: 10 игроков и своя сложность', () => {
+  it('до 10 игроков', () => {
+    expect(CLASS_PLAYERS.max).toBe(10);
+    expect(makePlayers(10)).toHaveLength(10);
+  });
+
+  it('сложность игрока меняет действие и разрядность, но не скорость и количество', () => {
+    const shared = settings({ mode: 'plus', digitsPlus: 1, count: 7, intervalMs: 600 });
+    const strong = difficultyOf(settings({ mode: 'mixed', digitsPlus: 3, digitsMinus: 2 }));
+    const merged = withDifficulty(shared, strong);
+    expect(merged).toMatchObject({
+      mode: 'mixed',
+      digitsPlus: 3,
+      digitsMinus: 2,
+      count: 7,
+      intervalMs: 600,
+    });
+    expect(withDifficulty(shared, null)).toBe(shared);
+    // пример сильного игрока — трёхзначные, той же длины
+    const example = generateExample(merged, seeded(5));
+    expect(example.numbers).toHaveLength(7);
+    expect(String(example.numbers[0])).toHaveLength(3);
+  });
+
+  it('проверка и описание сложности', () => {
+    expect(normalizeDifficulty(null)).toBeNull();
+    expect(normalizeDifficulty({ digitsPlus: 42 })?.digitsPlus).toBe(LIMITS.digits.max);
+    const a = difficultyOf(settings({ digitsPlus: 2 }));
+    expect(sameDifficulty(a, difficultyOf(settings({ digitsPlus: 2, count: 20 })))).toBe(true);
+    expect(sameDifficulty(a, difficultyOf(settings({ digitsPlus: 3 })))).toBe(false);
+    expect(
+      describeDifficulty(difficultyOf(settings({ mode: 'mixed', digitsPlus: 2, digitsMinus: 1 }))),
+    ).toBe('± · 2/1-значные');
+  });
+
+  it('ответы открываются сами, только когда подтвердили все', () => {
+    expect(everyoneAnswered([true, true, true])).toBe(true);
+    expect(everyoneAnswered([true, false, true])).toBe(false);
+    expect(everyoneAnswered([])).toBe(false);
+  });
+});
+
+describe('быстрые настройки на экране игры', () => {
+  it('шаг количества — 1, скорости — 0,1 с, не выходя за границы', () => {
+    const s = settings({ count: 5, intervalMs: 1000 });
+    expect(stepSetting(s, 'count', 1).count).toBe(6);
+    expect(stepSetting(s, 'intervalMs', -1).intervalMs).toBe(900);
+    expect(stepSetting(settings({ count: LIMITS.count.min }), 'count', -1).count).toBe(
+      LIMITS.count.min,
+    );
+    expect(
+      stepSetting(settings({ intervalMs: LIMITS.intervalMs.min }), 'intervalMs', -1).intervalMs,
+    ).toBe(LIMITS.intervalMs.min);
+    expect(s.count).toBe(5); // старые настройки не меняются
+  });
+});
+
+describe('экранная клавиатура', () => {
+  it('цифры, минус, стереть', () => {
+    let value = '';
+    for (const key of ['1', '2', '⌫', '5'] as const) value = pressKey(value, key);
+    expect(value).toBe('15');
+    expect(pressKey('15', '−')).toBe('−15');
+    expect(pressKey('−15', '−')).toBe('15');
+    expect(pressKey('0', '7')).toBe('7');
+    expect(pressKey('', '⌫')).toBe('');
+    expect(pressKey('123456789', '1')).toBe('123456789');
+    // набранное понимает проверка ответа
+    expect(parseAnswer(pressKey('3', '−'))).toBe(-3);
+  });
+});
+
+describe('серия с итогом', () => {
+  const example = { numbers: [2, 3], answer: 5 };
+  it('считает верные, процент и время', () => {
+    const summary = summarizeSeries(
+      [
+        { example, verdict: { given: 5, correct: true }, answerMs: 2000 },
+        { example, verdict: { given: 4, correct: false }, answerMs: 4000 },
+        { example, verdict: { given: 5, correct: true }, answerMs: 3000 },
+      ],
+      65_000,
+    );
+    expect(summary).toEqual({
+      total: 3,
+      correct: 2,
+      percent: 67,
+      totalMs: 65_000,
+      averageAnswerMs: 3000,
+    });
+    expect(summarizeSeries([], 0).percent).toBe(0);
+  });
+
+  it('время для людей', () => {
+    expect(formatDuration(3200)).toBe('3,2 с');
+    expect(formatDuration(42_000)).toBe('42 с');
+    expect(formatDuration(125_000)).toBe('2 мин 05 с');
   });
 });

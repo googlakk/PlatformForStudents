@@ -4,8 +4,8 @@ import type { Example } from './generator.ts';
 /** Очки за верный ответ (как в memoreMee). */
 export const POINTS_PER_CORRECT = 10;
 
-/** Игроков в режиме класса: от 2 до 6 на одном экране. */
-export const CLASS_PLAYERS = { min: 2, max: 6 } as const;
+/** Игроков в режиме класса: от 2 до 10 на одном экране. */
+export const CLASS_PLAYERS = { min: 2, max: 10 } as const;
 
 export interface Player {
   name: string;
@@ -56,4 +56,9 @@ export function places(players: readonly Player[]): number[] {
   return players.map(
     (player) => 1 + players.filter((other) => other.points > player.points).length,
   );
+}
+
+/** Все ли игроки подтвердили ответ — тогда ответы открываются сами. */
+export function everyoneAnswered(confirmed: readonly boolean[]): boolean {
+  return confirmed.length > 0 && confirmed.every(Boolean);
 }

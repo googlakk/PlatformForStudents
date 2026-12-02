@@ -147,3 +147,76 @@ export function describeSettings(settings: AnzanSettings): string {
           : `${settings.digitsPlus}/${settings.digitsMinus}`;
   return `${MODE_TEXT[settings.mode]} · ${digits}-значные · ${settings.count} ${plural(settings.count, ['число', 'числа', 'чисел'])} · ${formatInterval(settings.intervalMs)}`;
 }
+
+// ---------------------------------------------------------------------
+// Сложность игрока (режим класса) и быстрые правки прямо на экране игры
+// ---------------------------------------------------------------------
+
+/**
+ * Сложность — та часть настроек, которая может быть своей у каждого игрока.
+ * Скорость и количество чисел общие: числа вспыхивают у всех одновременно.
+ */
+export type Difficulty = Pick<
+  AnzanSettings,
+  'mode' | 'digitsPlus' | 'digitsMinus' | 'allowedPlus' | 'allowedMinus'
+>;
+
+/** Вырезает сложность из полных настроек. */
+export function difficultyOf(settings: AnzanSettings): Difficulty {
+  const { mode, digitsPlus, digitsMinus, allowedPlus, allowedMinus } = settings;
+  return {
+    mode,
+    digitsPlus,
+    digitsMinus,
+    allowedPlus: [...allowedPlus],
+    allowedMinus: [...allowedMinus],
+  };
+}
+
+/** Общие настройки, к которым применена сложность игрока (null — «как у всех»). */
+export function withDifficulty(
+  settings: AnzanSettings,
+  difficulty: Difficulty | null | undefined,
+): AnzanSettings {
+  return difficulty
+    ? normalizeSettings({ ...settings, ...difficultyOf({ ...settings, ...difficulty }) })
+    : settings;
+}
+
+/** Проверяет сохранённую сложность. Всё, что не похоже на сложность, — «как у всех» (null). */
+export function normalizeDifficulty(raw: unknown): Difficulty | null {
+  if (!raw || typeof raw !== 'object') return null;
+  return difficultyOf(
+    normalizeSettings({ ...DEFAULT_SETTINGS, ...(raw as Partial<AnzanSettings>) }),
+  );
+}
+
+/** Одинаковы ли две сложности (тогда своя сложность не нужна). */
+export function sameDifficulty(a: Difficulty, b: Difficulty): boolean {
+  return (
+    JSON.stringify(difficultyOf(a as AnzanSettings)) ===
+    JSON.stringify(difficultyOf(b as AnzanSettings))
+  );
+}
+
+/** Короткое описание сложности: «± · 2-значные». */
+export function describeDifficulty(difficulty: Difficulty): string {
+  return describeSettings({ ...DEFAULT_SETTINGS, ...difficulty })
+    .split(' · ')
+    .slice(0, 2)
+    .join(' · ');
+}
+
+/**
+ * Шаг стрелками на экране игры: count — на одно число, intervalMs — на 0,1 с.
+ * direction: +1 больше, −1 меньше. Границы те же, что в настройках.
+ */
+export function stepSetting(
+  settings: AnzanSettings,
+  key: 'count' | 'intervalMs',
+  direction: 1 | -1,
+): AnzanSettings {
+  const step = key === 'count' ? 1 : LIMITS.intervalMs.step;
+  const { min, max } = LIMITS[key];
+  return { ...settings, [key]: clamp(settings[key] + direction * step, min, max) };
+}

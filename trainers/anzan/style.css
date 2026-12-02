@@ -652,6 +652,7 @@
 }
 
 .tile__place {
+  white-space: nowrap;
   color: var(--gold);
   font-size: 0.8rem;
   font-weight: 700;
@@ -750,5 +751,438 @@
     grid-template-columns: 1fr 1fr !important;
     grid-auto-rows: 220px;
     grid-template-rows: none !important;
+  }
+}
+
+/* =====================================================================
+   Улучшения: 10 игроков, сложность игрока, полный экран, быстрые настройки,
+   экранная клавиатура, серия с итогом
+   ===================================================================== */
+
+/* ---------- 7–10 игроков: две строки по 4–5 плиток ---------- */
+.arena--7,
+.arena--8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.arena--9,
+.arena--10 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.arena--9 .tile__head,
+.arena--10 .tile__head {
+  padding: 8px 10px;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Полный экран: без шапки и подвала, игра на всю высоту ---------- */
+.is-fullscreen .masthead,
+.is-fullscreen .colophon {
+  display: none;
+}
+
+.is-fullscreen .container {
+  max-width: none;
+  padding: 16px 20px;
+}
+
+.is-fullscreen .arena {
+  height: calc(100vh - 120px);
+}
+
+.is-fullscreen .stage--solo {
+  height: calc(100vh - 100px);
+}
+
+.is-fullscreen .class-hint {
+  display: none;
+}
+
+#fullscreen[aria-pressed='true'] {
+  border-color: var(--bronze);
+}
+
+/* ---------- Быстрые настройки в полосе игры ---------- */
+.quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: 0.85rem;
+}
+
+.quick__label {
+  margin-right: 4px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.quick__value {
+  min-width: 3.2em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.quick__btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick__btn:hover:not(:disabled) {
+  background: var(--bronze);
+  color: var(--on-bronze);
+}
+
+.quick__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Серия на главном экране ---------- */
+.chip--wide {
+  min-width: 52px;
+  font-family: var(--sans);
+}
+
+.series-note {
+  margin: -4px 0 14px;
+}
+
+/* ---------- Сложность игрока ---------- */
+.name-row {
+  display: grid;
+  gap: 4px;
+}
+
+.level-btn,
+.tile__level {
+  justify-self: start;
+  max-width: 100%;
+  padding: 3px 9px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.level-btn:hover,
+.tile__level:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--bronze);
+}
+
+.level-btn.is-custom,
+.tile__level.is-custom {
+  border-color: rgb(217 160 102 / 60%);
+  color: var(--bronze);
+}
+
+.tile__level {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.tile__level:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.tile__level:disabled:not(.is-custom) {
+  visibility: hidden;
+}
+
+.level-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+  overflow: auto;
+  color: var(--text);
+  background: var(--card-solid);
+}
+
+.level-dialog::backdrop {
+  background: rgb(10 8 30 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+.level-dialog__head h2 {
+  margin: 2px 0 6px;
+  font-size: 1.6rem;
+}
+
+.level-dialog__head p {
+  margin: 0 0 16px;
+}
+
+.level-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* ---------- Ответ принят (режим класса) ---------- */
+.tile__screen.is-answer {
+  align-content: center;
+  gap: 6px;
+}
+
+.tile__accepted {
+  visibility: hidden;
+  color: var(--ok);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tile.is-locked {
+  border-color: rgb(60 207 145 / 45%);
+}
+
+.tile.is-locked .tile__input {
+  border-color: rgb(60 207 145 / 50%);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tile.is-locked .tile__accepted {
+  visibility: visible;
+}
+
+/* ---------- Экранная клавиатура ---------- */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(340px, 100%);
+}
+
+.numpad__key {
+  height: 58px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--card-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.numpad__key:active {
+  background: var(--bronze);
+  color: var(--on-bronze);
+}
+
+.numpad__key--soft {
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.numpad__key--ok {
+  grid-column: 1 / -1;
+  border-color: var(--bronze);
+  background: var(--bronze);
+  color: var(--on-bronze);
+  font-family: var(--sans);
+  font-size: 1.15rem;
+}
+
+/* Мышь и обычная клавиатура — экранная клавиатура не нужна. */
+@media (hover: hover) and (pointer: fine) {
+  .numpad,
+  .class-pad {
+    display: none !important;
+  }
+}
+
+/* С экранной клавиатурой кнопка «Проверить» и подсказка про Enter лишние. */
+.has-numpad .answer__submit,
+.has-numpad .answer__hint {
+  display: none;
+}
+
+.has-numpad .answer {
+  gap: 12px;
+}
+
+.has-numpad .answer__label {
+  font-size: 1.1rem;
+}
+
+.stage__screen.has-numpad {
+  padding: 12px;
+  overflow: auto;
+}
+
+.class-pad {
+  display: grid;
+  justify-items: center;
+  margin-top: 14px;
+}
+
+.class-pad[hidden] {
+  display: none;
+}
+
+/* ---------- Итог серии ---------- */
+.summary-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 32px clamp(16px, 4vw, 40px);
+  overflow: hidden;
+  text-align: center;
+}
+
+.summary-card > .hero__ornament {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.summary-card__score {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.summary-card__score b {
+  color: var(--bronze);
+  font-family: var(--mono);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.summary-card__score span {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.summary-card__stats {
+  width: min(560px, 100%);
+}
+
+.summary-list {
+  display: grid;
+  gap: 6px;
+  width: min(720px, 100%);
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.summary-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+}
+
+.summary-list__mark {
+  font-weight: 700;
+  text-align: center;
+}
+
+.summary-list .is-ok .summary-list__mark {
+  color: var(--ok);
+}
+
+.summary-list .is-bad {
+  border-color: rgb(255 95 86 / 35%);
+}
+
+.summary-list .is-bad .summary-list__mark,
+.summary-list__given {
+  color: var(--bad);
+}
+
+.summary-list__line {
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.summary-list__given {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.summary-list__time {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (width <= 600px) {
+  .summary-list li {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .summary-list__given {
+    grid-column: 2;
+  }
+
+  .quick__label {
+    display: none;
+  }
+}
+
+/* Телефон: экран ответа растёт по клавиатуре, чтобы кнопка «Проверить» не уходила за край. */
+.stage--solo:has(.has-numpad) {
+  height: auto;
+  min-height: 0;
+}
+
+.stage--solo .stage__screen.has-numpad {
+  container-type: inline-size;
+  height: auto;
+  padding: 20px 12px;
+}
+
+.has-numpad .answer__input {
+  padding: 8px 14px;
+  font-size: 2rem;
+}
+
+@media (width <= 600px) {
+  .numpad__key {
+    height: 52px;
   }
 }

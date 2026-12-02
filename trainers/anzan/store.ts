@@ -1,6 +1,14 @@
 // Сохранение в браузере (localStorage): последние настройки, статистика и имена игроков.
 // Аккаунтов пока нет, поэтому на другом компьютере всё начнётся с нуля.
-import { type AnzanSettings, DEFAULT_SETTINGS, normalizeSettings } from './logic/settings.ts';
+import {
+  type AnzanSettings,
+  type Difficulty,
+  DEFAULT_SETTINGS,
+  normalizeDifficulty,
+  normalizeSettings,
+} from './logic/settings.ts';
+import { CLASS_PLAYERS } from './logic/round.ts';
+import { SERIES_LENGTHS } from './logic/series.ts';
 
 const KEY = 'platform:anzan';
 
@@ -19,6 +27,10 @@ export interface AnzanState {
   /** Имена игроков режима класса, чтобы не вводить их каждый урок. */
   playerNames: string[];
   playerCount: number;
+  /** Своя сложность игроков режима класса; null — «как у всех». */
+  playerLevels: (Difficulty | null)[];
+  /** Сколько примеров в серии (1 — без серии). */
+  seriesLength: number;
 }
 
 export function emptyState(): AnzanState {
@@ -27,6 +39,8 @@ export function emptyState(): AnzanState {
     stats: { rounds: 0, correct: 0, bestStreak: 0 },
     playerNames: [],
     playerCount: 2,
+    playerLevels: [],
+    seriesLength: 1,
   };
 }
 
@@ -50,10 +64,21 @@ export function loadState(
       bestStreak: count(saved.stats?.bestStreak),
     };
     if (Array.isArray(saved.playerNames)) {
-      state.playerNames = saved.playerNames.filter((n) => typeof n === 'string').slice(0, 6);
+      state.playerNames = saved.playerNames
+        .filter((n) => typeof n === 'string')
+        .slice(0, CLASS_PLAYERS.max);
     }
     if (Number.isInteger(saved.playerCount)) {
-      state.playerCount = Math.min(6, Math.max(2, saved.playerCount as number));
+      state.playerCount = Math.min(
+        CLASS_PLAYERS.max,
+        Math.max(CLASS_PLAYERS.min, saved.playerCount as number),
+      );
+    }
+    if (Array.isArray(saved.playerLevels)) {
+      state.playerLevels = saved.playerLevels.slice(0, CLASS_PLAYERS.max).map(normalizeDifficulty);
+    }
+    if ((SERIES_LENGTHS as readonly unknown[]).includes(saved.seriesLength)) {
+      state.seriesLength = saved.seriesLength as number;
     }
   } catch {
     // Испорченная запись — начинаем с чистого листа.
