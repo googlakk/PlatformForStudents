@@ -10,7 +10,10 @@
 //   title       — название на карточке
 //   description — одно-два предложения: чему учит тренажёр
 //   icon        — эмодзи для карточки
+//   number      — порядковый номер на карточке: «Тренажёр №02»
 //   tag         — (необязательно) короткая метка над названием
+//   start       — (необязательно) главная кнопка карточки: { text, query }
+//                 query добавляется к адресу тренажёра, например '?mode=daily'
 //   facts       — (необязательно) цифры на карточке: [{ value, label }]
 //   levels      — (необязательно) уровни с полосой прогресса на главной:
 //                 [{ id, title, total }]; id и total совпадают с уровнями тренажёра
@@ -18,6 +21,7 @@
 export const trainers = [
   {
     id: 'spelling-bee',
+    number: '01',
     title: 'Spelling Bee',
     description: 'Слова олимпиады 2026–27: слушай, пиши, выступай перед жюри.',
     icon: '🐝',
@@ -33,5 +37,14 @@ export const trainers = [
       { id: 'senior', title: 'Senior', total: 965 },
       { id: 'champion', title: 'Champion', total: 278 },
     ],
+  },
+  {
+    id: 'multiplication',
+    number: '02',
+    title: 'Звёздная таблица',
+    description: 'Таблица умножения: 3 минуты в день, и звёзды загораются одна за другой.',
+    icon: '✦',
+    tag: 'Математика',
+    start: { text: 'Тренировка дня', query: '?mode=daily' },
   },
 ];
