@@ -11,6 +11,7 @@
 //   store.ts — сохранение настроек и статистики в браузере.
 // Логика перенесена из проекта memoreMee и переписана на TypeScript с тестами (tests/anzan.test.ts).
 import '../../src/shared/space.js';
+import { rememberTrainer } from '../../src/shared/recent.ts';
 import { loadProgress, saveProgress, markDay, recordAnswer } from '../../src/shared/progress.js';
 import {
   generateExample,
@@ -28,6 +29,8 @@ import { beep, canUseVoice, sayNumber, stopVoice } from './ui/sound.ts';
 import { bindSettingsForm, settingsFormHtml } from './ui/settings-form.ts';
 import { startClassroom } from './ui/classroom.ts';
 import { loadState, saveState } from './store.ts';
+
+rememberTrainer('anzan'); // для карточки «Продолжить» на главной
 
 const state = loadState();
 
