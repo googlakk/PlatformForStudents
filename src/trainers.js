@@ -47,4 +47,13 @@ export const trainers = [
     tag: 'Математика',
     start: { text: 'Тренировка дня', query: '?mode=daily' },
   },
+  {
+    id: 'anzan',
+    number: '03',
+    title: 'Анзан',
+    description: 'Числа вспыхивают одно за другим: считай в уме. Есть режим класса для проектора.',
+    icon: '⚡',
+    tag: 'Ментальная арифметика',
+    start: { text: 'Начать' },
+  },
 ];

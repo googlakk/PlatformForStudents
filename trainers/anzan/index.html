@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Анзан: тренажёр ментальной арифметики Intellect School — числа вспыхивают, считай в уме."
+    />
+    <meta name="theme-color" content="#110e29" />
+    <link rel="icon" type="image/png" href="../../favicon.png" />
+    <title>Анзан · Intellect School</title>
+    <link rel="stylesheet" href="../../src/shared/styles.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="brand" href="../../">
+          <img src="../../brand/crest-96.png" alt="" width="40" height="40" />
+          <span class="brand__name">Intellect School<small>Тренажёры</small></span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="../../" aria-current="page">Тренажёры</a>
+          <a href="../../#progress">Мой прогресс</a>
+        </nav>
+      </div>
+    </header>
+
+    <!--
+      Все экраны рисует TypeScript (main.ts и ui/classroom.ts) внутри <main id="app">.
+      Каждый экран — отдельная функция: home(), solo(), startClassroom().
+    -->
+    <main class="container anzan" id="app" aria-live="polite"></main>
+
+    <footer class="colophon">
+      <img src="../../brand/crest-96.png" alt="" width="24" height="24" />
+      <span>Intellect School · Бишкек</span>
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

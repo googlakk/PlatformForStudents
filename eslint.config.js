@@ -1,5 +1,6 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default [
   { ignores: ['dist/', 'node_modules/'] },
@@ -12,6 +13,15 @@ export default [
     },
     rules: {
       'no-unused-vars': 'warn',
+    },
+  },
+  // TypeScript-файлы (.ts): рекомендованные правила typescript-eslint.
+  ...tseslint.configs.recommended.map((config) => ({ ...config, files: ['**/*.ts'] })),
+  {
+    files: ['**/*.ts'],
+    rules: {
+      'no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': 'warn',
     },
   },
 ];
