@@ -567,8 +567,9 @@ async function report(testId) {
           )
           .join('')}</tbody></table>
         <p class="muted small no-print">Нажмите на ученика — откроются все его ответы: какие верно, какие с ошибкой, сколько секунд на каждый.</p></section>
-      <section class="card"><p class="label"><i>II.</i> Карта класса · % верных ответов</p>${heat}
-        <p class="muted small center">Пустые клетки — эти факты в тест не входили или на них ещё не отвечали.</p>
+      <section class="card"><p class="label"><i>II.</i> Какие примеры класс знает</p>
+        <p class="muted small">В клетке — сколько процентов учеников решили этот пример верно. Зелёный — почти все решили верно, красный — многие ошиблись: эти примеры стоит повторить с классом.</p>${heat}
+        <p class="muted small center">Пустые клетки — эти примеры в тест не входили или на них ещё не отвечали.</p>
         <ul class="legend"><li><span class="hc hc--ok dot"></span>90–100%</li><li><span class="hc hc--mid dot"></span>70–89%</li><li><span class="hc hc--low dot"></span>ниже 70%</li></ul></section>
     </div>`);
 

@@ -31,6 +31,7 @@ import { PATTERNS, ruleForTable } from './logic/strategies.js';
 import { $, $$, esc, plural, render } from './ui/dom.js';
 import { runSession } from './ui/session.js';
 import { legend, starMap } from './ui/star-map.js';
+import { startTour, tourSeen } from './ui/tour.js';
 import { loadState, saveState } from './store.js';
 
 const state = loadState();
@@ -78,7 +79,7 @@ function home() {
     </div>
     <div class="mult-grid">
       <section class="card mapcard">
-        <div class="mapcard__head"><p class="label"><i>I.</i> Карта фактов</p>
+        <div class="mapcard__head"><p class="label"><i>I.</i> Карта фактов <button class="help" type="button" id="open-tour" aria-label="Как работает карта">?</button></p>
           <span class="muted small">Горят «бегло» и «освоено»: <b class="hi">${counts[2] + counts[3]} из ${nums.length ** 2}</b></span></div>
         ${starMap(state, { numbers: nums })}
         <p class="fact-info muted small" id="fact-info">Наведи на звезду или нажми на неё, чтобы узнать подробности.</p>
@@ -146,6 +147,9 @@ function home() {
   });
 
   $('#start-daily').addEventListener('click', daily);
+  $('#open-tour').addEventListener('click', () => startTour({ onStart: daily }));
+  // Первый вход: коротко объясняем, как устроена карта.
+  if (!tourSeen()) startTour({ onStart: daily });
   $('#open-learn').addEventListener('click', () => learn(2));
   $('#open-check').addEventListener('click', check);
   $('#open-teacher').addEventListener('click', openTeacher);
