@@ -215,3 +215,13 @@ describe('карточка на главной', () => {
     expect(homePreview(storage).note).toBe('2 из 100 фактов горят');
   });
 });
+
+describe('знакомство с картой', () => {
+  it('показывается, пока ученик его не видел', async () => {
+    const { tourSeen } = await import('../trainers/multiplication/ui/tour.js');
+    const storage = memoryStorage();
+    expect(tourSeen(storage)).toBe(false);
+    storage.setItem('multiplication:tour-seen', '1');
+    expect(tourSeen(storage)).toBe(true);
+  });
+});

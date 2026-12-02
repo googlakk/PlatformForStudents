@@ -1524,3 +1524,200 @@ button.q:hover {
     display: none;
   }
 }
+
+/* ---------- Знакомство с картой (ui/tour.js) ---------- */
+.help {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  border: 1px solid rgb(217 160 102 / 45%);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bronze);
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.help:hover,
+.help:focus-visible {
+  background: rgb(217 160 102 / 16%);
+}
+
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(8 6 26 / 62%);
+  animation: tour-fade 0.2s ease-out;
+}
+
+/* Подсвеченная часть страницы поднимается над затемнением. */
+.is-spot {
+  position: relative;
+  z-index: 51;
+  box-shadow:
+    0 0 0 2px var(--bronze),
+    0 0 40px rgb(217 160 102 / 25%);
+}
+
+.star.is-tour-mark {
+  z-index: 2;
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  animation: tour-pulse 1.4s ease-in-out infinite;
+}
+
+/* В первом шаге в обведённых клетках показываем ответ: 3 × 4 = 12. */
+.star.is-tour-mark i {
+  display: none;
+}
+
+.star.is-tour-mark.s0::after {
+  content: '12';
+  color: var(--gold);
+}
+
+.tour {
+  position: fixed;
+  z-index: 52;
+  right: 24px;
+  bottom: 24px;
+  width: min(440px, calc(100vw - 32px));
+  background: #241f5c;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 50%);
+  animation: tour-in 0.25s ease-out;
+}
+
+.tour .label {
+  margin: 0 0 6px;
+}
+
+.tour__title {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.tour__text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.tour__demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 18px 0 4px;
+}
+
+.tour__demo .star {
+  --cell: 48px;
+
+  width: 48px;
+  font-size: 1rem;
+}
+
+.tour__demo figure {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.tour__demo figcaption {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.tour__arrow {
+  color: var(--bronze);
+  font-size: 1.4rem;
+}
+
+.tour__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 16px 0 14px;
+}
+
+.tour__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 18%);
+}
+
+.tour__dots i.on {
+  background: var(--bronze);
+}
+
+.tour__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.tour__actions .button {
+  padding-inline: 14px;
+}
+
+.tour__actions #tour-next {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@keyframes tour-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes tour-pulse {
+  50% {
+    outline-color: rgb(255 210 122 / 35%);
+  }
+}
+
+@media (width <= 600px) {
+  .tour {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .tour__actions {
+    flex-wrap: wrap;
+  }
+
+  .tour__actions #tour-next {
+    order: -1;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour,
+  .tour-backdrop,
+  .star.is-tour-mark {
+    animation: none;
+  }
+}
+
+@media print {
+  .tour,
+  .tour-backdrop {
+    display: none !important;
+  }
+}
