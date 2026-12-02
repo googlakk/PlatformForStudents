@@ -33,7 +33,8 @@ function plural(n, [one, few, many]) {
   return many;
 }
 
-const words = (n) => `${n} ${plural(n, ['слово', 'слова', 'слов'])}`;
+// Цель дня общая для всех тренажёров: считаем ответы — слова, примеры и т. д.
+const words = (n) => `${n} ${plural(n, ['задание', 'задания', 'заданий'])}`;
 const started = progress.days.length > 0;
 
 // ---------- Приветствие и цель дня ----------
@@ -91,8 +92,14 @@ for (const day of week(progress)) {
 
 // ---------- Главный тренажёр (первый в списке) ----------
 const [main, ...others] = trainers;
+
+/** «Тренажёр №02 · Математика» */
+function tagText(trainer) {
+  const number = trainer.number ? ` №${trainer.number}` : '';
+  return `Тренажёр${number}${trainer.tag ? ` · ${trainer.tag}` : ''}`;
+}
 const link = `./trainers/${main.id}/`;
-$('#hero-tag').textContent = main.tag ? `Тренажёр · ${main.tag}` : 'Тренажёр';
+$('#hero-tag').textContent = tagText(main);
 $('#hero-title').textContent = main.title;
 $('#hero-text').textContent = main.description;
 const start = $('#hero-start');
@@ -120,13 +127,39 @@ const accuracy = weekAccuracy(progress);
 $('#stat-accuracy').textContent = accuracy === null ? '—' : `${accuracy}%`;
 
 // ---------- Остальные тренажёры (их добавляют ученики) ----------
+// Маленькая картинка прогресса справа на карточке. Ключ — id тренажёра.
+// Файл загружается отдельно, чтобы главная не ждала код всех тренажёров.
+const previews = {
+  multiplication: () => import('../trainers/multiplication/preview.js'),
+};
+
 for (const trainer of others) {
-  const card = el('a', 'card stat trainer-card');
-  card.href = `./trainers/${trainer.id}/`;
-  card.append(
-    el('span', 'trainer-card__icon', trainer.icon),
-    el('strong', '', trainer.title),
-    el('span', 'muted', trainer.description),
+  const link = `./trainers/${trainer.id}/`;
+  const card = el('article', 'card hero trainer-card');
+  const body = el('div', 'trainer-card__body');
+  body.append(
+    el('span', 'tag', tagText(trainer)),
+    el('h2', 'hero__title', trainer.title),
+    el('p', 'hero__text', trainer.description),
   );
+  const note = el('p', 'trainer-card__note muted');
+  const button = el(
+    'a',
+    'button button--primary button--large',
+    `${trainer.start?.text ?? 'Открыть'} `,
+  );
+  button.href = link + (trainer.start?.query ?? '');
+  button.append(el('span', 'arrow', '→'));
+  body.append(note, button);
+  card.append(body);
   $('#more-trainers').append(card);
+
+  previews[trainer.id]?.().then(({ homePreview }) => {
+    const preview = homePreview();
+    note.textContent = preview.note;
+    const map = el('div', 'mini-map');
+    map.setAttribute('aria-hidden', 'true');
+    for (const level of preview.cells) map.append(el('i', `s${level}`));
+    card.append(map);
+  });
 }
