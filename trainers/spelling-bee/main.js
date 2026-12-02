@@ -11,6 +11,7 @@ import {
   recordAnswer,
 } from '../../src/shared/progress.js';
 import '../../src/shared/space.js';
+import { rememberTrainer } from '../../src/shared/recent.ts';
 import {
   collectWords,
   createRound,
@@ -22,6 +23,8 @@ import {
   compareLetters,
   searchWords,
 } from './logic.js';
+
+rememberTrainer('spelling-bee'); // для карточки «Продолжить» на главной
 
 // ---------- Элементы страницы ----------
 const $ = (selector) => document.querySelector(selector);

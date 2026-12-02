@@ -6,6 +6,7 @@
 //   ui/      — части экрана (звёздная карта, экран вопросов);
 //   store.js — сохранение прогресса в браузере.
 import '../../src/shared/space.js';
+import { rememberTrainer } from '../../src/shared/recent.ts';
 import { loadProgress, saveProgress, markDay, recordAnswer } from '../../src/shared/progress.js';
 import {
   BASE,
@@ -33,6 +34,8 @@ import { runSession } from './ui/session.js';
 import { legend, starMap } from './ui/star-map.js';
 import { startTour, tourSeen } from './ui/tour.js';
 import { loadState, saveState } from './store.js';
+
+rememberTrainer('multiplication'); // для карточки «Продолжить» на главной
 
 const state = loadState();
 const LEVEL_WORDS = ['новый', 'учу', 'бегло', 'освоено'];

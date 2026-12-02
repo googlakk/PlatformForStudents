@@ -14,18 +14,31 @@
 //   tag         — (необязательно) короткая метка над названием
 //   start       — (необязательно) главная кнопка карточки: { text, query }
 //                 query добавляется к адресу тренажёра, например '?mode=daily'
+//   secondary   — (необязательно) вторая кнопка в карточке «Продолжить»: { text, query }
 //   facts       — (необязательно) цифры на карточке: [{ value, label }]
+//   planet      — цвет планеты на звёздной карте каталога: amber, violet, cyan, rose, green
+//   subject     — раздел каталога: id из списка subjects ниже ("english", "math")
 //   levels      — (необязательно) уровни с полосой прогресса на главной:
 //                 [{ id, title, total }]; id и total совпадают с уровнями тренажёра
 //                 (tests/trainers.test.js проверяет это для Spelling Bee)
+// Разделы каталога на главной — в этом порядке.
+export const subjects = [
+  { id: 'english', title: 'Английский язык' },
+  { id: 'math', title: 'Математика' },
+];
+
 export const trainers = [
   {
     id: 'spelling-bee',
+    subject: 'english',
+    planet: 'amber',
     number: '01',
     title: 'Spelling Bee',
     description: 'Слова олимпиады 2026–27: слушай, пиши, выступай перед жюри.',
     icon: '🐝',
     tag: 'Британское произношение',
+    start: { text: 'Начать тренировку' },
+    secondary: { text: 'Режим олимпиады', query: '?mode=olympiad' },
     facts: [
       { value: '1 967', label: 'слов' },
       { value: '4', label: 'уровня' },
@@ -40,11 +53,24 @@ export const trainers = [
   },
   {
     id: 'multiplication',
+    subject: 'math',
+    planet: 'violet',
     number: '02',
     title: 'Звёздная таблица',
     description: 'Таблица умножения: 3 минуты в день, и звёзды загораются одна за другой.',
     icon: '✦',
     tag: 'Математика',
     start: { text: 'Тренировка дня', query: '?mode=daily' },
+  },
+  {
+    id: 'anzan',
+    subject: 'math',
+    planet: 'cyan',
+    number: '03',
+    title: 'Анзан',
+    description: 'Числа вспыхивают одно за другим: считай в уме. Есть режим класса для проектора.',
+    icon: '⚡',
+    tag: 'Ментальная арифметика',
+    start: { text: 'Начать' },
   },
 ];
