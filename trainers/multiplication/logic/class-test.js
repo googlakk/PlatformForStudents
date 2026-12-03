@@ -106,6 +106,38 @@ export function classReport(test, cls) {
   };
 }
 
+/**
+ * Кто проходит тест следующим.
+ * Учитель может выбрать любого ученика в очереди: ждущего, отсутствовавшего
+ * или уже прошедшего (тогда это повторная попытка). Иначе — первый ждущий.
+ * @template {{ id: string, status: string }} P
+ * @param {P[]} pupils
+ * @param {string | null} [pickedId]
+ * @returns {P | null}
+ */
+export function pickNext(pupils, pickedId = null) {
+  return (
+    pupils.find((pupil) => pupil.id === pickedId) ??
+    pupils.find((pupil) => pupil.status === 'waiting') ??
+    null
+  );
+}
+
+/**
+ * Результаты теста с новой попыткой ученика.
+ * Новая попытка заменяет прежнюю: в отчёте и Excel всегда последний результат.
+ */
+export function withResult(results, pupilId, answers, finishedAt) {
+  return {
+    ...results,
+    [pupilId]: {
+      status: 'done',
+      answers: answers.map((answer) => ({ ...answer, retry: undefined })),
+      finishedAt,
+    },
+  };
+}
+
 /** Секунды для отчёта: 3450 мс → «3,5». */
 export function seconds(ms) {
   return ms === null || ms === undefined ? '—' : (ms / 1000).toFixed(1).replace('.', ',');

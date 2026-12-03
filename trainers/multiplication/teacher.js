@@ -16,9 +16,11 @@ import {
   DEFAULT_CONFIG,
   buildTest,
   classReport,
+  pickNext,
   poolSize,
   score,
   seconds,
+  withResult,
 } from './logic/class-test.js';
 import { reportFileName, reportSheets } from './logic/report-excel.js';
 import { $, $$, esc, longDate, plural, render } from './ui/dom.js';
@@ -371,10 +373,8 @@ async function queue(testId, nextId = null) {
   if (!test) return;
   const cls = await backend.classes.get(test.classId);
   const data = classReport(test, cls);
-  const waiting = data.pupils.filter((p) => p.status !== 'done');
-  const next =
-    data.pupils.find((p) => p.id === nextId && p.status !== 'done') ??
-    waiting.find((p) => p.status === 'waiting');
+  const next = pickNext(data.pupils, nextId);
+  const retake = next?.status === 'done';
   const tone = (p) => (p >= 90 ? 'ok' : p >= 70 ? 'mid' : 'low');
 
   render(`
@@ -389,17 +389,26 @@ async function queue(testId, nextId = null) {
         .map((p) => {
           const cls2 = `q q--${p.status}${next && p.id === next.id ? ' q--next' : ''}`;
           if (p.status === 'done') {
-            return `<li class="${cls2}"><span class="q__n">${esc(p.name)}</span><span class="pct pct--${tone(p.percent)}">${p.percent}%</span><span class="muted small tab">${seconds(p.avgMs)} с</span></li>`;
+            return `<li><button class="${cls2}" data-pick="${esc(p.id)}" title="Пройти заново"><span class="q__n">${esc(p.name)}</span><span class="pct pct--${tone(p.percent)}">${p.percent}%</span><span class="muted small tab">${seconds(p.avgMs)} с</span></button></li>`;
           }
           const note =
             p.status === 'absent' ? 'не было' : next && p.id === next.id ? 'следующий' : 'ждёт';
           return `<li><button class="${cls2}" data-pick="${esc(p.id)}" title="Выбрать следующим"><span class="q__n">${esc(p.name)}</span><span class="muted small">${note}</span><span></span></button></li>`;
         })
-        .join('')}</ol></section>
+        .join('')}</ol>
+        <p class="muted small sp-sm">Нажмите на имя, чтобы выбрать ученика следующим. Кто уже прошёл тест, может пройти его заново.</p></section>
       <aside class="side">
         ${
           next
-            ? `<article class="card hero handoff">
+            ? retake
+              ? `<article class="card hero handoff">
+                <p class="label"><i>Пройти заново</i></p>
+                <h2 class="handoff__name">${esc(next.name)}</h2>
+                <p class="muted">Прошлый результат — ${next.percent}%. Новая попытка заменит его в отчёте и в Excel.</p>
+                <button class="button button--bronze button--large wide" id="handoff">Передать ученику <span class="arrow">→</span></button>
+                <button class="button wide sp-sm" id="cancel-retake">Отмена</button>
+              </article>`
+              : `<article class="card hero handoff">
                 <p class="label"><i>Следующий</i></p>
                 <h2 class="handoff__name">${esc(next.name)}</h2>
                 <p class="muted">Передайте устройство ученику. Тест начнётся, когда он нажмёт «Я готов». Чтобы вернуться сюда, понадобится PIN.</p>
@@ -423,7 +432,8 @@ async function queue(testId, nextId = null) {
   );
   if (next) {
     $('#handoff').addEventListener('click', () => ready(test, cls, next));
-    $('#absent').addEventListener('click', async () => {
+    $('#cancel-retake')?.addEventListener('click', () => queue(testId));
+    $('#absent')?.addEventListener('click', async () => {
       test.results = { ...test.results, [next.id]: { status: 'absent' } };
       await guard(() => backend.tests.save(test));
       queue(testId);
@@ -470,14 +480,7 @@ function ready(test, cls, pupil) {
       onFinish: async (answers) => {
         // Сохраняем сразу: если устройство выключится, результат не пропадёт.
         const fresh = await backend.tests.get(test.id);
-        fresh.results = {
-          ...fresh.results,
-          [pupil.id]: {
-            status: 'done',
-            answers: answers.map((answer) => ({ ...answer, retry: undefined })),
-            finishedAt: new Date().toISOString(),
-          },
-        };
+        fresh.results = withResult(fresh.results, pupil.id, answers, new Date().toISOString());
         await backend.tests.save(fresh);
         finished(fresh, pupil, answers);
       },
