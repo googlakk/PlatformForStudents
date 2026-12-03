@@ -111,7 +111,8 @@ body[data-level='champion'] {
   font-size: 0.92rem;
 }
 
-/* Уровни — карточки, у каждого уровня свой цвет */
+/* ---------- «Кыргыз асманы»: уровни — созвездия ---------- */
+/* Каждый уровень — звезда или созвездие кыргызского неба (данные в sky.ts). */
 .levels {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -123,14 +124,22 @@ body[data-level='champion'] {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  background: rgb(255 255 255 / 4%);
+  padding: 14px 16px 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      120% 70% at 50% 0%,
+      color-mix(in srgb, var(--tone) 7%, transparent),
+      transparent 70%
+    ),
+    rgb(255 255 255 / 3%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   cursor: pointer;
   transition:
-    border-color 0.15s ease,
-    background 0.15s ease;
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .level--junior {
@@ -147,30 +156,75 @@ body[data-level='champion'] {
 
 .level:hover {
   border-color: color-mix(in srgb, var(--tone) 50%, transparent);
+  transform: translateY(-2px);
 }
 
-.level__seal {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--tone) 16%, transparent);
-  font-size: 1.1rem;
-  font-weight: 800;
+/* Созвездие */
+.sky {
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin-bottom: 8px;
   color: var(--tone);
+  overflow: visible;
+}
+
+.sky__lines line {
+  stroke: currentcolor;
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2.5;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.sky__star {
+  fill: #fff;
+  opacity: 0.55;
+  transition:
+    opacity 0.3s ease,
+    fill 0.3s ease;
+}
+
+.sky__glow {
+  fill: currentcolor;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sky__rays {
+  fill: currentcolor;
+  opacity: 0.25;
+  transform-origin: 60px 32px;
+  transition: opacity 0.3s ease;
+}
+
+.level__tag {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .level__title {
-  margin-top: 16px;
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.15;
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.level__meaning {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--tone) 70%, var(--text));
 }
 
 .level__subtitle {
   margin: 2px 0 12px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--muted);
 }
 
@@ -182,15 +236,39 @@ body[data-level='champion'] {
   color: var(--tone);
 }
 
+/* Выбранный уровень: созвездие зажигается */
 .level:has(input:checked) {
-  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  background:
+    radial-gradient(
+      120% 80% at 50% 0%,
+      color-mix(in srgb, var(--tone) 22%, transparent),
+      transparent 75%
+    ),
+    color-mix(in srgb, var(--tone) 6%, transparent);
   border-color: var(--tone);
-  box-shadow: inset 0 0 0 1px var(--tone);
+  box-shadow:
+    inset 0 0 0 1px var(--tone),
+    0 10px 30px -12px color-mix(in srgb, var(--tone) 60%, transparent);
 }
 
-.level:has(input:checked) .level__seal {
-  background: var(--tone);
-  color: var(--on-bronze);
+.level:has(input:checked) .sky__lines line {
+  opacity: 0.9;
+  stroke-dasharray: none;
+}
+
+.level:has(input:checked) .sky__star {
+  opacity: 1;
+  animation: twinkle 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+
+.level:has(input:checked) .sky__glow {
+  opacity: 0.22;
+}
+
+.level:has(input:checked) .sky__rays {
+  opacity: 0.9;
+  animation: rays 6s linear infinite;
 }
 
 .level:has(input:focus-visible) {
@@ -198,47 +276,179 @@ body[data-level='champion'] {
   outline-offset: 3px;
 }
 
-/* Раунды — список с галочками */
+@keyframes twinkle {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(45deg);
+  }
+}
+
+/* ---------- Раунды — траектория полёта ---------- */
+/* Взлёт → Орбита → Цель, отдельно — Дальний космос. Выбранные точки горят, */
+/* участок пути между двумя выбранными раундами светится цветом уровня. */
 .rounds {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 18px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(
+      60% 100% at 50% 0%,
+      color-mix(in srgb, var(--level) 8%, transparent),
+      transparent
+    ),
+    rgb(255 255 255 / 2%);
 }
 
 .round {
+  --node: 18px;
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgb(255 255 255 / 3%);
+  gap: 2px;
+  padding: 0 6px 6px;
+  text-align: center;
   cursor: pointer;
+  border-radius: 12px;
 }
 
-.round:hover {
-  border-color: var(--line-2);
+.round--orbit {
+  --node: 24px;
 }
 
-.round::before {
+.round--target {
+  --node: 32px;
+}
+
+.round--deep {
+  --node: 18px;
+}
+
+/* Линия пути — от центра предыдущей точки к центру этой */
+.round + .round::before {
   content: '';
-  flex: none;
-  width: 20px;
-  height: 20px;
+  position: absolute;
+  top: 22px;
+  right: 50%;
+  left: -50%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 11px);
+  z-index: 0;
+}
+
+.round--deep::before {
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 2px, transparent 2px 8px) !important;
+}
+
+.round:has(input:checked) + .round:has(input:checked)::before {
+  background: linear-gradient(90deg, var(--level), color-mix(in srgb, var(--level) 60%, #fff));
+  box-shadow: 0 0 10px var(--level);
+}
+
+.round--deep:has(input:checked)::before {
+  opacity: 0.8;
+}
+
+.round__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+}
+
+.round__node::before {
+  content: '';
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
   border: 1.5px solid var(--muted);
-  border-radius: 6px;
-  background: center / 12px no-repeat;
+  background: var(--bg, #110e29);
+  transition: all 0.25s ease;
 }
 
-.round:has(input:checked) {
-  border-color: color-mix(in srgb, var(--level) 45%, transparent);
+/* Орбита — кольцо вокруг планеты */
+.round--orbit .round__node::after,
+.round--target .round__node::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--node) + 16px);
+  height: calc((var(--node) + 16px) * 0.38);
+  border: 1.5px solid var(--line-2);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  transition: border-color 0.25s ease;
 }
 
-.round:has(input:checked)::before {
+.round--target .round__node::after {
+  width: calc(var(--node) + 14px);
+  height: calc(var(--node) + 14px);
+  transform: none;
+  border-style: dashed;
+}
+
+/* Дальний космос — астероид неправильной формы */
+.round--deep .round__node::before {
+  border-radius: 46% 54% 40% 60% / 55% 42% 58% 45%;
+  border-style: dashed;
+}
+
+.round:has(input:checked) .round__node::before {
   border-color: var(--level);
-  background-color: var(--level);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%231b1838' stroke-width='2'/%3E%3C/svg%3E");
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff 0 8%,
+    var(--level) 45%,
+    color-mix(in srgb, var(--level) 40%, #000) 100%
+  );
+  box-shadow: 0 0 16px color-mix(in srgb, var(--level) 70%, transparent);
+}
+
+.round:has(input:checked) .round__node::after {
+  border-color: color-mix(in srgb, var(--level) 70%, transparent);
+}
+
+.round small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.round:has(input:checked) small {
+  color: var(--level);
+}
+
+.round span {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.round em {
+  font-style: normal;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.round:not(:has(input:checked)) span {
+  color: var(--muted);
+}
+
+.round:hover .round__node::before {
+  border-color: var(--text);
 }
 
 .round:has(input:focus-visible) {
@@ -246,16 +456,11 @@ body[data-level='champion'] {
   outline-offset: 2px;
 }
 
-.round span {
-  flex: 1;
-  font-weight: 600;
-}
-
-.round em {
-  font-style: normal;
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
+@media (prefers-reduced-motion: reduce) {
+  .level:has(input:checked) .sky__star,
+  .level:has(input:checked) .sky__rays {
+    animation: none;
+  }
 }
 
 /* Правая колонка — итог раунда и кнопка старта */
@@ -1006,7 +1211,20 @@ body.is-playing .container {
   }
 
   .rounds {
-    grid-template-columns: 1fr;
+    padding: 14px 0 10px;
+  }
+
+  .round {
+    padding: 0 2px 4px;
+  }
+
+  .round span {
+    font-size: 0.82rem;
+  }
+
+  .round small {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
   }
 
   .hud {

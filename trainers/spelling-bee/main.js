@@ -3,6 +3,7 @@
 import { speak, isSpeechSupported, loadVoices, rankVoices } from '../../src/shared/speech.js';
 import { createAudioLibrary } from '../../src/shared/audio.js';
 import { levels } from './words/levels.js';
+import { constellationSvg, skyLevels, skyRounds } from './sky.ts';
 import {
   loadProgress,
   saveProgress,
@@ -142,8 +143,10 @@ function renderLevels() {
     label.className = `level level--${level.id}`;
     label.innerHTML = `
       <input type="radio" name="level" value="${level.id}" />
-      <span class="level__seal" aria-hidden="true">${level.badge}</span>
-      <strong class="level__title">${level.title}</strong>
+      ${constellationSvg(level.id)}
+      <span class="level__tag">${level.title}</span>
+      <strong class="level__title">${skyLevels[level.id]?.name ?? level.title}</strong>
+      <span class="level__meaning">${skyLevels[level.id]?.meaning ?? ''}</span>
       <span class="level__subtitle">${level.subtitle}</span>
       <span class="level__count">${total} слов</span>
     `;
@@ -170,16 +173,22 @@ function renderRounds() {
   group.innerHTML = '';
   for (const round of level.rounds) {
     const label = document.createElement('label');
-    label.className = 'round';
+    const sky = skyRounds[round.id] ?? { stage: '', kind: 'orbit' };
+    label.className = `round round--${sky.kind}`;
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.value = round.id;
     input.checked = chosen.includes(round.id);
+    const node = document.createElement('i');
+    node.className = 'round__node';
+    node.setAttribute('aria-hidden', 'true');
+    const stage = document.createElement('small');
+    stage.textContent = sky.stage;
     const text = document.createElement('span');
     text.textContent = round.title;
     const count = document.createElement('em');
     count.textContent = String(round.words.length);
-    label.append(input, text, count);
+    label.append(input, node, stage, text, count);
     group.append(label);
   }
   updateRoundSummary();
