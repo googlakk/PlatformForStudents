@@ -51,3 +51,19 @@ describe('разделы каталога', () => {
     );
   });
 });
+
+describe('кнопки каталога', () => {
+  type Start = { start?: { text: string; query?: string } };
+  const withStart = trainers as ReadonlyArray<Start & { id: string }>;
+
+  it('«Звёздная таблица» открывает главную тренажёра, а не тренировку дня', () => {
+    const table = withStart.find((x) => x.id === 'multiplication');
+    expect(table?.start?.query).toBeUndefined();
+  });
+
+  it('ни одна главная кнопка не запускает тренировку дня сразу', () => {
+    for (const trainer of withStart) {
+      expect(trainer.start?.query ?? '').not.toContain('mode=daily');
+    }
+  });
+});
