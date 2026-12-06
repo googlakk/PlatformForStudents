@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Тренажёр Spelling Bee 2026–27: слова олимпиады с британской озвучкой."
+      content="Тренажёр Spelling Bee 2026–27: слова олимпиады с озвучкой диктора."
     />
     <meta name="theme-color" content="#110e29" />
     <link rel="icon" type="image/png" href="../../favicon.png" />
@@ -33,7 +33,7 @@
         <header class="page-head">
           <a class="back-link" href="../../">← Все тренажёры</a>
           <h1 id="setup-title" class="bee-title">Spelling Bee</h1>
-          <p class="season">Сезон 2026–27 · Слова олимпиады с британским произношением</p>
+          <p class="season">Сезон 2026–27 · Слова олимпиады с живой озвучкой</p>
         </header>
 
         <div class="setup">
@@ -111,19 +111,23 @@
                 <span>Все слова раундов</span>
                 <input id="all-words" type="checkbox" />
               </label>
+              <label class="switch" id="auto-speak-row">
+                <span>Произносить слово само</span>
+                <input id="auto-speak" type="checkbox" checked />
+              </label>
             </div>
 
             <details class="sound-settings">
               <summary>
                 <span class="sound-settings__title">Голос</span>
-                <span>Mark — британское произношение</span>
+                <span>Диктор — американское произношение</span>
               </summary>
               <p id="audio-status" class="small"></p>
               <label class="field__label small" for="voice-select">Голос браузера (запасной)</label>
               <select id="voice-select" class="input"></select>
               <p id="voice-warning" class="warning small" hidden>
-                Британский голос в этом браузере не найден. Откройте тренажёр в Microsoft Edge или
-                Chrome — там есть голоса en-GB.
+                Для части слов записи нет, а английский голос в этом браузере не найден. Откройте
+                тренажёр в Microsoft Edge или Chrome — там есть английские голоса.
               </p>
               <button id="test-voice" type="button" class="button button--secondary">
                 Проверить звук
@@ -193,29 +197,49 @@
 
         <div class="stage__body">
           <span class="level-pill" data-level-pill></span>
-          <p id="olympiad-word" class="olympiad-word"></p>
-          <p id="olympiad-translation" class="olympiad-translation" hidden></p>
 
-          <div class="stage__tools">
-            <button type="button" class="ghost-button" data-action="speak">
-              Произнести <kbd>Пробел</kbd>
-            </button>
-            <button type="button" class="ghost-button" data-action="speak-slow">Медленнее</button>
-            <button type="button" class="ghost-button" id="translation-button">
-              Перевод <kbd>T</kbd>
+          <div id="olympiad-card" class="olympiad-card">
+            <p id="olympiad-word" class="olympiad-word"></p>
+            <div class="olympiad-slot">
+              <p id="olympiad-translation" class="olympiad-translation" hidden></p>
+            </div>
+            <div class="stage__tools">
+              <button type="button" class="ghost-button" data-action="speak">
+                Произнести <kbd>Пробел</kbd>
+              </button>
+              <button type="button" class="ghost-button" data-action="speak-slow">Медленнее</button>
+              <button type="button" class="ghost-button" id="translation-button">
+                Перевод <kbd>T</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div id="olympiad-end" class="olympiad-end" hidden>
+            <p class="olympiad-end__title">Все слова пройдены</p>
+            <p class="muted">Ошиблись кнопкой? Можно отменить последний ответ.</p>
+            <button type="button" id="finish-button" class="button button--primary button--large">
+              Показать итоги <kbd>Enter</kbd>
             </button>
           </div>
-          <div class="jury-buttons">
-            <button class="button button--success button--large" data-verdict="correct">
-              Верно <kbd>1</kbd>
-            </button>
-            <button class="button button--error button--large" data-verdict="wrong">
-              Неверно <kbd>2</kbd>
-            </button>
+
+          <div class="jury">
+            <div id="jury-buttons" class="jury-buttons">
+              <button class="button button--success button--large" data-verdict="correct">
+                Верно <kbd>1</kbd>
+              </button>
+              <button class="button button--error button--large" data-verdict="wrong">
+                Неверно <kbd>2</kbd>
+              </button>
+            </div>
+            <div class="jury__last">
+              <span id="last-verdict" class="last-verdict" aria-live="polite">
+                Ответов пока нет
+              </span>
+              <button type="button" id="undo-button" class="link-button" disabled>
+                Отменить <kbd>Z</kbd>
+              </button>
+            </div>
           </div>
-          <button type="button" id="undo-button" class="link-button" disabled>
-            Отменить последний ответ <kbd>Z</kbd>
-          </button>
         </div>
       </section>
 
@@ -257,6 +281,21 @@
         </div>
       </section>
     </main>
+
+    <dialog id="stop-dialog" class="dialog" aria-labelledby="stop-title">
+      <form method="dialog">
+        <h2 id="stop-title" class="dialog__title">Завершить раунд?</h2>
+        <p id="stop-text" class="muted"></p>
+        <div class="dialog__actions">
+          <button type="submit" value="continue" class="button button--primary" autofocus>
+            Продолжить
+          </button>
+          <button type="submit" value="finish" class="button button--secondary">
+            Завершить и показать итоги
+          </button>
+        </div>
+      </form>
+    </dialog>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

@@ -10,6 +10,10 @@ import {
   loadProgress,
   saveProgress,
   recordAnswer,
+  unrecordAnswer,
+  unmarkLearned,
+  isLearned,
+  studiedOn,
   wordsToday,
   weekAccuracy,
   learnedTotal,
@@ -111,5 +115,55 @@ describe('ответы за день и точность', () => {
     markLearned(p, { id: 'kids', title: 'Kids', total: 10 }, 'apple');
     markLearned(p, { id: 'junior', title: 'Junior', total: 10 }, 'zebra');
     expect(learnedTotal(p)).toBe(2);
+  });
+});
+
+describe('серия растёт от ответа, а не от старта раунда', () => {
+  it('ответ отмечает день и продолжает серию', () => {
+    const p = emptyProgress();
+    recordAnswer(p, true, date('2026-11-29'));
+    recordAnswer(p, false, date('2026-11-30'));
+    expect(streak(p, date('2026-11-30'))).toBe(2);
+    expect(studiedOn(p, date('2026-11-30'))).toBe(true);
+  });
+
+  it('день только с ответами (без отметки) тоже считается', () => {
+    const p = { ...emptyProgress(), answers: { '2026-11-29': [1, 1], '2026-11-30': [0, 2] } };
+    expect(streak(p, date('2026-11-30'))).toBe(2);
+    expect(week(p, date('2026-11-30'))[0].done).toBe(true);
+  });
+
+  it('отмена единственного ответа дня снимает отметку дня', () => {
+    const p = recordAnswer(emptyProgress(), true, date('2026-11-30'));
+    unrecordAnswer(p, true, date('2026-11-30'));
+    expect(p.days).toEqual([]);
+    expect(wordsToday(p, date('2026-11-30'))).toBe(0);
+    expect(streak(p, date('2026-11-30'))).toBe(0);
+  });
+
+  it('отмена одного из нескольких ответов уменьшает счётчики', () => {
+    const p = emptyProgress();
+    recordAnswer(p, true, date('2026-11-30'));
+    recordAnswer(p, false, date('2026-11-30'));
+    unrecordAnswer(p, false, date('2026-11-30'));
+    expect(p.answers['2026-11-30']).toEqual([1, 1]);
+    expect(p.days).toEqual(['2026-11-30']);
+  });
+
+  it('isLearned видит выученное слово, а unmarkLearned его забывает', () => {
+    const p = emptyProgress();
+    const level = { id: 'kids', title: 'Kids', total: 4 };
+    expect(isLearned(p, 'kids', 'apple')).toBe(false);
+    markLearned(p, level, 'Apple');
+    expect(isLearned(p, 'kids', 'APPLE')).toBe(true);
+    unmarkLearned(p, 'kids', 'APPLE');
+    expect(p.levels.kids.learned).toEqual([]);
+  });
+
+  it('испорченное сохранение не ломает чтение', () => {
+    const storage = {
+      getItem: () => JSON.stringify({ days: 'oops', levels: [], answers: null }),
+    };
+    expect(loadProgress(storage)).toEqual(emptyProgress());
   });
 });
