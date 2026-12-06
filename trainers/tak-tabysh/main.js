@@ -13,6 +13,7 @@ import {
 } from '../../src/shared/progress.js';
 import '../../src/shared/space.js';
 import '../../src/shared/look.js';
+import { rememberTrainer } from '../../src/shared/recent.ts';
 import {
   collectWords,
   createRound,
@@ -26,6 +27,8 @@ import {
   freshWords,
   normalize,
 } from '../spelling-bee/logic.js';
+
+rememberTrainer('tak-tabysh'); // для карточки «Продолжить» на главной
 
 // ---------- Элементы страницы ----------
 const $ = (selector) => document.querySelector(selector);

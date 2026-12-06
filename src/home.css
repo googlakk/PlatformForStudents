@@ -240,68 +240,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-}
-
-.trainers,
-.progress {
   margin-top: 40px;
-  /* Чтобы заголовок раздела не прятался, когда на него прокручивает по ссылке из меню */
-  scroll-margin-top: 16px;
-}
-
-.section-title {
-  margin: 0 0 16px;
-  font-size: 1.4rem;
-}
-
-/* ---------- Раздел «Тренажёры» ---------- */
-.trainer-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-  gap: 20px;
-}
-
-.trainer-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.trainer-card h3 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.trainer-card p {
-  margin: 0;
-}
-
-.trainer-card__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.trainer-card__facts b {
-  color: var(--text);
-}
-
-.trainer-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 8px;
-}
-
-.trainer-card__actions .button {
-  flex: 1 1 auto;
-  padding: 11px 16px;
 }
 
 .stat strong {
@@ -339,22 +278,367 @@
   color: var(--junior);
 }
 
-.stat--soon {
-  border-style: dashed;
-  background: transparent;
+/* ---------- «Продолжить»: подпись и полоса прогресса ---------- */
+.hero__kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
   color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.stat--soon strong {
-  margin-top: 6px;
-  font-size: 1.1rem;
-  color: var(--text);
+.hero__kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bronze);
+  box-shadow: 0 0 10px var(--bronze);
 }
 
-.trainer-card__icon {
+.hero__progress {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin-top: 22px;
+}
+
+.progress-bar {
   display: block;
-  margin-bottom: 10px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.progress-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--bronze);
+}
+
+/* ---------- Каталог: звёздная карта ---------- */
+.catalog {
+  margin-top: 48px;
+}
+
+/* Чтобы раздел не прятался под краем экрана, когда на него прокручивает по ссылке из меню */
+.catalog,
+.stats {
+  scroll-margin-top: 16px;
+}
+
+.catalog__head {
+  margin-bottom: 18px;
+}
+
+.catalog__head h2 {
+  font-size: 1.9rem;
+}
+
+.catalog__head p {
+  margin: 6px 0 0;
+}
+
+.catalog__kicker {
+  margin: 0 0 6px !important;
+  color: var(--bronze);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Разделы стоят прямо на общем космическом фоне — без рамок */
+.starmap {
+  display: grid;
+  gap: 36px;
+}
+
+.subject__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.subject__title {
+  font-size: 1.3rem;
+}
+
+.subject__count {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Тонкая линия-маршрут после названия раздела */
+.subject__head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(217 160 102 / 35%), transparent);
+}
+
+/* Планеты в ряд; пунктир «маршрута» проходит через их центры */
+.subject__row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 8px;
+}
+
+.subject__row::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  top: 52px;
+  left: 40px;
+  right: 40px;
+  border-top: 1px dashed rgb(255 255 255 / 12%);
+}
+
+/* Планета = тренажёр */
+.planet-link {
+  --p1: #ffe8bf;
+  --p2: #e0a25c;
+  --p3: #6b3d17;
+  --glow: rgb(224 162 92 / 45%);
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 2px;
+  width: 190px;
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.planet--violet {
+  --p1: #e6dcff;
+  --p2: #8f6cf0;
+  --p3: #2e1a6e;
+  --glow: rgb(143 108 240 / 45%);
+}
+
+.planet--cyan {
+  --p1: #d8fbff;
+  --p2: #3fc3d9;
+  --p3: #0d4a63;
+  --glow: rgb(63 195 217 / 45%);
+}
+
+.planet--rose {
+  --p1: #ffe0e6;
+  --p2: #ee6f8d;
+  --p3: #6a1830;
+  --glow: rgb(238 111 141 / 45%);
+}
+
+.planet--green {
+  --p1: #dcffe9;
+  --p2: #3ccf91;
+  --p3: #0e5136;
+  --glow: rgb(60 207 145 / 45%);
+}
+
+.planet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+}
+
+.planet__orbit {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.planet__track,
+.planet__arc {
+  fill: none;
+  stroke-width: 2;
+}
+
+.planet__track {
+  stroke: rgb(255 255 255 / 12%);
+  stroke-dasharray: 2 4;
+}
+
+.planet__arc {
+  stroke: var(--p2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--glow));
+  transition: stroke-dasharray 0.8s ease;
+}
+
+/* Шар: свет слева сверху, тень справа снизу, атмосфера по краю, облака медленно плывут */
+.planet__sphere {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--p1), var(--p2) 45%, var(--p3) 100%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 10%) inset,
+    0 0 26px var(--glow);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.planet__sphere::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100% 0 0;
+  background: repeating-linear-gradient(
+    -8deg,
+    transparent 0 9px,
+    rgb(255 255 255 / 9%) 9px 13px,
+    transparent 13px 22px
+  );
+  animation: clouds 18s linear infinite;
+}
+
+.planet__sphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 75%, transparent 38%, rgb(0 0 0 / 45%) 78%);
+}
+
+@keyframes clouds {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.planet__icon {
+  position: relative;
+  z-index: 1;
+  font-size: 1.7rem;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 40%));
+}
+
+.planet-link:hover .planet__sphere,
+.planet-link:focus-visible .planet__sphere {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 14%) inset,
+    0 0 50px var(--glow);
+}
+
+.planet-link:focus-visible {
+  outline: none;
+}
+
+.planet-link:focus-visible .planet__title {
+  text-decoration: underline;
+}
+
+.planet__here {
+  position: absolute;
+  top: -2px;
+  right: -14px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--bronze);
+  color: var(--on-bronze);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.planet__number {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.planet__title {
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 80%);
+}
+
+.planet__note {
+  color: var(--p1);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 80%);
+}
+
+/* Будущая планета: пунктирный контур */
+.planet-link--future {
+  opacity: 0.6;
+}
+
+.planet__sphere--ghost {
+  border: 1px dashed rgb(255 255 255 / 30%);
+  background: rgb(255 255 255 / 3%);
+  box-shadow: none;
+  color: var(--muted);
   font-size: 1.6rem;
+  font-weight: 300;
+}
+
+.planet__sphere--ghost::before,
+.planet__sphere--ghost::after {
+  display: none;
+}
+
+/* «Прыжок» в тренажёр: шар планеты разрастается на весь экран */
+.warp {
+  position: fixed;
+  z-index: 100;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, var(--p1), var(--p2) 45%, var(--bg) 100%);
+  box-shadow: 0 0 80px var(--glow);
+  transform: translate(-50%, -50%);
+  animation: warp 0.75s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+  pointer-events: none;
+}
+
+@keyframes warp {
+  60% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(-50%, -50%) scale(var(--grow, 30));
+    opacity: 1;
+    filter: brightness(0.25);
+  }
+}
+
+/* Во время прыжка остальная страница уходит в «гиперпространство» */
+body.is-warping main,
+body.is-warping .masthead {
+  transition:
+    transform 0.75s ease-in,
+    opacity 0.75s ease-in;
+  transform: scale(1.06);
+  opacity: 0.35;
 }
 
 /* ---------- Подвал ---------- */
@@ -376,12 +660,26 @@
 }
 
 @media (width <= 600px) {
+  .subject__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subject__row::before {
+    display: none;
+  }
+
+  .planet-link {
+    width: auto;
+  }
+}
+
+@media (width <= 600px) {
   .hello h1 {
     font-size: 1.6rem;
   }
 
   .home-grid,
-  .trainer-list,
   .stats,
   .side {
     gap: 14px;
@@ -389,11 +687,7 @@
 
   .stats {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .trainers,
-  .progress {
-    margin-top: 28px;
+    margin-top: 14px;
   }
 
   .hero {
@@ -446,8 +740,4 @@ html {
   html {
     scroll-behavior: auto;
   }
-}
-
-.trainer-card__learned b {
-  color: var(--ok);
 }

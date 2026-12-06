@@ -190,6 +190,61 @@ html[data-look] .progress-bar span {
   background: var(--bronze);
 }
 
+/* Звёздная карта каталога на светлом фоне: без тёмных подложек под текстом */
+html[data-look] .progress-bar {
+  background: var(--track);
+}
+
+html[data-look] .progress-bar i {
+  background: var(--bronze);
+}
+
+html[data-look] .catalog__kicker {
+  color: var(--bronze);
+}
+
+html[data-look] .subject__head::after {
+  background: linear-gradient(90deg, var(--line-2), transparent);
+}
+
+html[data-look] .subject__row::before {
+  border-top-color: var(--line-2);
+}
+
+html[data-look] .planet__track {
+  stroke: var(--track);
+}
+
+html[data-look] .planet__sphere {
+  box-shadow: 0 6px 16px rgb(0 0 0 / 14%);
+}
+
+html[data-look] .planet-link:hover .planet__sphere,
+html[data-look] .planet-link:focus-visible .planet__sphere {
+  box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
+}
+
+html[data-look] .planet__arc {
+  stroke: var(--p3);
+  filter: none;
+}
+
+html[data-look] .planet__title,
+html[data-look] .planet__note {
+  text-shadow: none;
+}
+
+html[data-look] .planet__note {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+html[data-look] .planet__sphere--ghost {
+  border-color: var(--line-2);
+  background: transparent;
+  box-shadow: none;
+}
+
 html[data-look] .play-button {
   background: var(--bronze);
   box-shadow:

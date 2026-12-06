@@ -1,0 +1,25 @@
+{
+  // Настройки TypeScript. Новые тренажёры пишем на TypeScript (.ts),
+  // старые .js-файлы продолжают работать: TypeScript берёт из них типы, но не проверяет их.
+  // Проверка типов: npm run typecheck (входит в npm run check и в проверку на GitHub).
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowJs": true,
+    "checkJs": false,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["trainers/**/*.ts", "src/**/*.ts", "tests/**/*.ts"]
+}

@@ -1,8 +1,11 @@
 // Memory mee: экраны, кнопки и показ чисел. Вся логика цепочек — в logic.js.
 import '../../src/shared/space.js';
 import '../../src/shared/look.js';
+import { rememberTrainer } from '../../src/shared/recent.ts';
 import { loadProgress, saveProgress, markDay } from '../../src/shared/progress.js';
 import { MODES, buildChain, show, walk } from './logic.js';
+
+rememberTrainer('memory-mee'); // для карточки «Продолжить» на главной
 
 const $ = (selector) => document.querySelector(selector);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
