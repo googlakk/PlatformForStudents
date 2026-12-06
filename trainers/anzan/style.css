@@ -1,0 +1,1188 @@
+/*
+ * Анзан (тренажёр №03). Общие цвета, кнопки и поля — в src/shared/styles.css.
+ * Здесь только то, что нужно этому тренажёру.
+ */
+
+.hi {
+  color: var(--bronze);
+}
+
+.center {
+  text-align: center;
+}
+
+.wide {
+  width: 100%;
+}
+
+.page-title {
+  margin: 10px 0 6px;
+  font-size: 2.5rem;
+}
+
+.title-row {
+  margin-bottom: 24px;
+}
+
+.title-row p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.anzan .back-link {
+  display: table;
+}
+
+.colophon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 16px 32px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* Кнопка, которая выглядит как ссылка «назад». */
+.linklike {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Главный экран ---------- */
+.anzan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.side {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, rgb(42 36 102 / 84%), rgb(30 26 72 / 78%) 60%);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero > .hero__ornament {
+  position: absolute;
+  z-index: 0;
+  top: -36px;
+  right: -36px;
+  width: 204px;
+  height: 204px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.summary {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgb(30 26 72 / 85%);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.stats b {
+  display: block;
+  color: var(--bronze);
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.classcard p {
+  margin: 0 0 14px;
+}
+
+.players-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.names {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.input--name {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Форма настроек ---------- */
+.settings {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field legend,
+.field .legend {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Разрядность и цифры «−» не нужны в режиме «только +», и наоборот. */
+.settings[data-mode='plus'] [data-for='minus'],
+.settings[data-mode='minus'] [data-for='plus'] {
+  display: none;
+}
+
+.settings[data-mode='plus'] .field-pair:has([data-for]),
+.settings[data-mode='minus'] .field-pair:has([data-for]) {
+  grid-template-columns: 1fr;
+}
+
+.op {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-left: 4px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.op--plus {
+  background: rgb(60 207 145 / 16%);
+  color: var(--ok);
+}
+
+.op--minus {
+  background: rgb(74 168 255 / 16%);
+  color: var(--junior);
+}
+
+.hint {
+  margin: -8px 0 0;
+}
+
+/* Сегменты «+ / − / ±» */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.segmented__item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 12px 8px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  cursor: pointer;
+  text-align: center;
+}
+
+.segmented__item span {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.segmented__item small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.segmented__item:has(input:checked) {
+  border-color: var(--bronze);
+  background: rgb(217 160 102 / 12%);
+}
+
+.segmented__item:has(input:checked) span {
+  color: var(--bronze);
+}
+
+.segmented__item:has(input:focus-visible),
+.chip:has(input:focus-visible),
+.switch:has(input:focus-visible) {
+  outline: 2px solid var(--bronze);
+  outline-offset: 2px;
+}
+
+/* Чипы: цифры, разрядность, количество игроков */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--muted);
+  font: inherit;
+  font-family: var(--mono);
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip:hover {
+  color: var(--text);
+}
+
+.chip:has(input:checked) {
+  border-color: var(--bronze);
+  background: var(--bronze);
+  color: var(--on-bronze);
+}
+
+.chip--all {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+
+.segmented input,
+.chip input,
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Степпер: − значение + */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+}
+
+.stepper__btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--bronze);
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stepper__btn:hover {
+  color: var(--text);
+}
+
+.stepper__value {
+  min-width: 76px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Переключатели */
+.toggles {
+  display: grid;
+  gap: 10px;
+}
+
+.toggles p {
+  margin: 0;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.switch span {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  transition: background 0.15s ease;
+}
+
+.switch span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.switch input:checked + span {
+  background: var(--bronze);
+}
+
+.switch input:checked + span::after {
+  background: var(--on-bronze);
+  transform: translateX(18px);
+}
+
+.switch:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Экран показа ---------- */
+.playbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.playbar .back-link {
+  margin: 0 8px 0 0;
+}
+
+.playbar__spacer {
+  flex: 1;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: linear-gradient(160deg, rgb(36 31 88 / 86%), rgb(22 19 56 / 86%));
+}
+
+.stage--solo {
+  height: min(68vh, 640px);
+  min-height: 380px;
+}
+
+/* Экран, на котором вспыхивают числа. Размер шрифта считается от размера экрана (cqi/cqh). */
+.stage__screen {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  text-align: center;
+}
+
+.countdown {
+  color: var(--muted);
+  font-size: min(16cqh, 9cqi);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  animation: pop 0.25s ease-out;
+}
+
+.flash {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: min(62cqh, calc(150cqi / (var(--len) + 0.6)));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-shadow: 0 0 40px rgb(255 255 255 / 18%);
+}
+
+.flash--alt {
+  color: var(--bronze);
+  text-shadow: 0 0 40px rgb(217 160 102 / 30%);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Ответ */
+.answer {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.answer p {
+  margin: 0;
+}
+
+.answer__label {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.answer__input {
+  width: min(320px, 80cqi);
+  padding: 14px 18px;
+  font-family: var(--mono);
+  font-size: 2.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Итог */
+.result {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(640px, 100%);
+}
+
+.result p {
+  margin: 0;
+}
+
+.result__verdict {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.is-ok .result__verdict {
+  color: var(--ok);
+}
+
+.is-bad .result__verdict {
+  color: var(--bad);
+}
+
+.result__answer {
+  font-family: var(--mono);
+  font-size: min(24cqh, 7rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.result__example {
+  width: 100%;
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+.result__example summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.example-line {
+  margin: 10px 0 !important;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.chain li {
+  display: grid;
+  min-width: 48px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  font-family: var(--mono);
+}
+
+.chain span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.chain em {
+  font-style: normal;
+  font-size: 0.75rem;
+}
+
+.result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.result__actions kbd {
+  margin-left: 4px;
+}
+
+/* ---------- Режим класса ---------- */
+.arena {
+  display: grid;
+  gap: 14px;
+  height: min(70vh, 720px);
+  min-height: 420px;
+}
+
+.arena--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.arena--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.arena--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.arena--5,
+.arena--6 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.tile {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgb(36 31 88 / 86%), rgb(22 19 56 / 86%));
+  transition: border-color 0.2s ease;
+}
+
+.tile.is-ok {
+  border-color: rgb(60 207 145 / 60%);
+}
+
+.tile.is-bad {
+  border-color: rgb(255 95 86 / 50%);
+}
+
+.tile__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tile__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile__place {
+  white-space: nowrap;
+  color: var(--gold);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tile__points {
+  margin-left: auto;
+  color: var(--bronze);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tile__ready {
+  color: var(--muted);
+  font-size: min(12cqh, 8cqi);
+  font-weight: 600;
+}
+
+.tile__input {
+  width: min(240px, 80cqi);
+  font-family: var(--mono);
+  font-size: min(16cqh, 2rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.tile__screen.is-result {
+  align-content: center;
+  gap: 4px;
+}
+
+.tile__screen.is-result p {
+  margin: 0;
+}
+
+.tile__verdict {
+  font-weight: 700;
+}
+
+.tile.is-ok .tile__verdict {
+  color: var(--ok);
+}
+
+.tile.is-bad .tile__verdict {
+  color: var(--bad);
+}
+
+.tile__answer {
+  font-family: var(--mono);
+  font-size: min(30cqh, 18cqi);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.tile__example {
+  max-width: 100%;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.class-hint {
+  margin: 14px 0 0;
+}
+
+/* ---------- Телефон и планшет ---------- */
+@media (width <= 900px) {
+  .anzan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 600px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .field-pair,
+  .names {
+    grid-template-columns: 1fr;
+  }
+
+  .segmented__item small {
+    display: none;
+  }
+
+  .stage--solo {
+    height: 60vh;
+    min-height: 320px;
+  }
+
+  .arena {
+    height: auto;
+    grid-template-columns: 1fr 1fr !important;
+    grid-auto-rows: 220px;
+    grid-template-rows: none !important;
+  }
+}
+
+/* =====================================================================
+   Улучшения: 10 игроков, сложность игрока, полный экран, быстрые настройки,
+   экранная клавиатура, серия с итогом
+   ===================================================================== */
+
+/* ---------- 7–10 игроков: две строки по 4–5 плиток ---------- */
+.arena--7,
+.arena--8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.arena--9,
+.arena--10 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.arena--9 .tile__head,
+.arena--10 .tile__head {
+  padding: 8px 10px;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Полный экран: без шапки и подвала, игра на всю высоту ---------- */
+.is-fullscreen .masthead,
+.is-fullscreen .colophon {
+  display: none;
+}
+
+.is-fullscreen .container {
+  max-width: none;
+  padding: 16px 20px;
+}
+
+.is-fullscreen .arena {
+  height: calc(100vh - 120px);
+}
+
+.is-fullscreen .stage--solo {
+  height: calc(100vh - 100px);
+}
+
+.is-fullscreen .class-hint {
+  display: none;
+}
+
+#fullscreen[aria-pressed='true'] {
+  border-color: var(--bronze);
+}
+
+/* ---------- Быстрые настройки в полосе игры ---------- */
+.quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+  font-size: 0.85rem;
+}
+
+.quick__label {
+  margin-right: 4px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.quick__value {
+  min-width: 3.2em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.quick__btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick__btn:hover:not(:disabled) {
+  background: var(--bronze);
+  color: var(--on-bronze);
+}
+
+.quick__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Серия на главном экране ---------- */
+.chip--wide {
+  min-width: 52px;
+  font-family: var(--sans);
+}
+
+.series-note {
+  margin: -4px 0 14px;
+}
+
+/* ---------- Сложность игрока ---------- */
+.name-row {
+  display: grid;
+  gap: 4px;
+}
+
+.level-btn,
+.tile__level {
+  justify-self: start;
+  max-width: 100%;
+  padding: 3px 9px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.level-btn:hover,
+.tile__level:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--bronze);
+}
+
+.level-btn.is-custom,
+.tile__level.is-custom {
+  border-color: rgb(217 160 102 / 60%);
+  color: var(--bronze);
+}
+
+.tile__level {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.tile__level:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.tile__level:disabled:not(.is-custom) {
+  visibility: hidden;
+}
+
+.level-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+  overflow: auto;
+  color: var(--text);
+  background: var(--card-solid);
+}
+
+.level-dialog::backdrop {
+  background: rgb(10 8 30 / 70%);
+  backdrop-filter: blur(3px);
+}
+
+.level-dialog__head h2 {
+  margin: 2px 0 6px;
+  font-size: 1.6rem;
+}
+
+.level-dialog__head p {
+  margin: 0 0 16px;
+}
+
+.level-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+/* ---------- Ответ принят (режим класса) ---------- */
+.tile__screen.is-answer {
+  align-content: center;
+  gap: 6px;
+}
+
+.tile__accepted {
+  visibility: hidden;
+  color: var(--ok);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tile.is-locked {
+  border-color: rgb(60 207 145 / 45%);
+}
+
+.tile.is-locked .tile__input {
+  border-color: rgb(60 207 145 / 50%);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tile.is-locked .tile__accepted {
+  visibility: visible;
+}
+
+/* ---------- Экранная клавиатура ---------- */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(340px, 100%);
+}
+
+.numpad__key {
+  height: 58px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--card-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.numpad__key:active {
+  background: var(--bronze);
+  color: var(--on-bronze);
+}
+
+.numpad__key--soft {
+  background: var(--bg-2);
+  color: var(--muted);
+}
+
+.numpad__key--ok {
+  grid-column: 1 / -1;
+  border-color: var(--bronze);
+  background: var(--bronze);
+  color: var(--on-bronze);
+  font-family: var(--sans);
+  font-size: 1.15rem;
+}
+
+/* Мышь и обычная клавиатура — экранная клавиатура не нужна. */
+@media (hover: hover) and (pointer: fine) {
+  .numpad,
+  .class-pad {
+    display: none !important;
+  }
+}
+
+/* С экранной клавиатурой кнопка «Проверить» и подсказка про Enter лишние. */
+.has-numpad .answer__submit,
+.has-numpad .answer__hint {
+  display: none;
+}
+
+.has-numpad .answer {
+  gap: 12px;
+}
+
+.has-numpad .answer__label {
+  font-size: 1.1rem;
+}
+
+.stage__screen.has-numpad {
+  padding: 12px;
+  overflow: auto;
+}
+
+.class-pad {
+  display: grid;
+  justify-items: center;
+  margin-top: 14px;
+}
+
+.class-pad[hidden] {
+  display: none;
+}
+
+/* ---------- Итог серии ---------- */
+.summary-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 32px clamp(16px, 4vw, 40px);
+  overflow: hidden;
+  text-align: center;
+}
+
+.summary-card > .hero__ornament {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 180px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.summary-card__score {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.summary-card__score b {
+  color: var(--bronze);
+  font-family: var(--mono);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.summary-card__score span {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.summary-card__stats {
+  width: min(560px, 100%);
+}
+
+.summary-list {
+  display: grid;
+  gap: 6px;
+  width: min(720px, 100%);
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.summary-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+}
+
+.summary-list__mark {
+  font-weight: 700;
+  text-align: center;
+}
+
+.summary-list .is-ok .summary-list__mark {
+  color: var(--ok);
+}
+
+.summary-list .is-bad {
+  border-color: rgb(255 95 86 / 35%);
+}
+
+.summary-list .is-bad .summary-list__mark,
+.summary-list__given {
+  color: var(--bad);
+}
+
+.summary-list__line {
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.summary-list__given {
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.summary-list__time {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (width <= 600px) {
+  .summary-list li {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .summary-list__given {
+    grid-column: 2;
+  }
+
+  .quick__label {
+    display: none;
+  }
+}
+
+/* Телефон: экран ответа растёт по клавиатуре, чтобы кнопка «Проверить» не уходила за край. */
+.stage--solo:has(.has-numpad) {
+  height: auto;
+  min-height: 0;
+}
+
+.stage--solo .stage__screen.has-numpad {
+  container-type: inline-size;
+  height: auto;
+  padding: 20px 12px;
+}
+
+.has-numpad .answer__input {
+  padding: 8px 14px;
+  font-size: 2rem;
+}
+
+@media (width <= 600px) {
+  .numpad__key {
+    height: 52px;
+  }
+}
