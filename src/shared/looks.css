@@ -1,0 +1,920 @@
+/*
+ * Виды оформления. Подключается после стилей страницы, переключается кнопкой «Вид» в шапке
+ * (src/shared/look.js), выбор запоминается в браузере. Без атрибута data-look на <html>
+ * действует тёмный «Космос» из styles.css — этот файл его не трогает.
+ *
+ *   data-look="vitrina" — «Витрина»: серая страница, белые округлые листы, мягкий синий,
+ *                          контуры 1,5 px вместо теней. Взято из «Читай-города» из проекта «Слово и счёт».
+ *   data-look="tetrad"  — «Тетрадь»: белая шапка с чёрной линией, подчёркнутые ссылки, Rubik и углы 4 px
+ *                          из «Теста» + бумажные листы и списки из «Читай-города»; тренажёры — списком,
+ *                          игровой экран — лист бумаги с белым полем.
+ *
+ * Цвета и шрифты — переменные, как и в styles.css. Остальное — только то, что в тёмной теме
+ * держалось на полупрозрачном белом и 3D-кнопках.
+ */
+
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./fonts/manrope-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./fonts/manrope-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('./fonts/manrope-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/rubik-cyrillic-ext.woff2') format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/rubik-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/rubik-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ================= Общее для светлых видов ================= */
+html[data-look] {
+  color-scheme: light;
+
+  /* Акцент вместо бронзы: классический синий */
+  --bronze: #2563eb;
+  --bronze-2: #1d4ed8;
+  --bronze-deep: transparent;
+  --on-bronze: #fff;
+  --accent-soft: #e6eefd;
+  --accent-ink: #1d4ed8;
+
+  --ok: #1a9a67;
+  --bad: #e0443a;
+  --gold: #c98a12;
+  --kids: #1a9a67;
+  --junior: #2563eb;
+  --senior: #7c4ddb;
+  --champion: #c2791c;
+}
+
+html[data-look] .space {
+  display: none;
+}
+
+/* Кнопки плоские: без «объёма» снизу */
+html[data-look] .button,
+html[data-look] .button--primary,
+html[data-look] .button--bronze,
+html[data-look] .button--success,
+html[data-look] .button--error,
+html[data-look] .button--light {
+  box-shadow: none;
+}
+
+html[data-look] .button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+html[data-look] .button--primary,
+html[data-look] .button--bronze,
+html[data-look] .button--light {
+  background: var(--bronze);
+  color: #fff;
+}
+
+html[data-look] .button--primary:hover:not(:disabled),
+html[data-look] .button--bronze:hover:not(:disabled),
+html[data-look] .button--light:hover:not(:disabled) {
+  background: var(--bronze-2);
+}
+
+html[data-look] .button--secondary {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+html[data-look] .button--secondary:hover:not(:disabled) {
+  background: #d6e3fb;
+}
+
+html[data-look] .button--success {
+  background: var(--ok);
+  color: #fff;
+}
+
+html[data-look] .button--success:hover:not(:disabled) {
+  background: #158758;
+}
+
+html[data-look] .button--error {
+  background: var(--bad);
+  color: #fff;
+}
+
+html[data-look] .button--error:hover:not(:disabled) {
+  background: #c93a31;
+}
+
+html[data-look] .tag {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+html[data-look] .pill {
+  background: var(--card-solid);
+}
+
+html[data-look] .stat__icon--ok {
+  background: rgb(26 154 103 / 12%);
+}
+
+html[data-look] .stat__icon--blue {
+  background: rgb(37 99 235 / 12%);
+}
+
+/* Полоски и кольца держались на белом с прозрачностью — на светлом их не видно */
+html[data-look] .level-chip__bar,
+html[data-look] .streak__mark,
+html[data-look] .result-meter {
+  background: var(--track);
+}
+
+html[data-look] .goal__track {
+  stroke: var(--track);
+}
+
+html[data-look] .hero__ornament {
+  opacity: 0.07;
+}
+
+html[data-look] .streak__day.is-done .streak__mark {
+  background: var(--bronze);
+  color: #fff;
+}
+
+html[data-look] .streak.is-risk,
+html[data-look] .pill--streak.is-risk {
+  border-color: rgb(224 68 58 / 55%);
+}
+
+html[data-look] .progress-bar span {
+  background: var(--bronze);
+}
+
+/* Звёздная карта каталога на светлом фоне: без тёмных подложек под текстом */
+html[data-look] .progress-bar {
+  background: var(--track);
+}
+
+html[data-look] .progress-bar i {
+  background: var(--bronze);
+}
+
+html[data-look] .catalog__kicker {
+  color: var(--bronze);
+}
+
+html[data-look] .subject__head::after {
+  background: linear-gradient(90deg, var(--line-2), transparent);
+}
+
+html[data-look] .subject__row::before {
+  border-top-color: var(--line-2);
+}
+
+html[data-look] .planet__track {
+  stroke: var(--track);
+}
+
+html[data-look] .planet__sphere {
+  box-shadow: 0 6px 16px rgb(0 0 0 / 14%);
+}
+
+html[data-look] .planet-link:hover .planet__sphere,
+html[data-look] .planet-link:focus-visible .planet__sphere {
+  box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
+}
+
+html[data-look] .planet__arc {
+  stroke: var(--p3);
+  filter: none;
+}
+
+html[data-look] .planet__title,
+html[data-look] .planet__note {
+  text-shadow: none;
+}
+
+html[data-look] .planet__note {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+html[data-look] .planet__sphere--ghost {
+  border-color: var(--line-2);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-look] .play-button {
+  background: var(--bronze);
+  box-shadow:
+    0 0 0 14px var(--accent-soft),
+    0 0 0 30px rgb(37 99 235 / 5%);
+}
+
+html[data-look] .play-button svg {
+  fill: #fff;
+}
+
+html[data-look] .dialog::backdrop {
+  background: rgb(17 19 24 / 45%);
+}
+
+html[data-look] .letter {
+  background: rgb(26 154 103 / 10%);
+}
+
+html[data-look] .letter--wrong {
+  background: rgb(224 68 58 / 10%);
+}
+
+html[data-look] .verdict {
+  border-color: rgb(224 68 58 / 35%);
+  background: rgb(224 68 58 / 8%);
+}
+
+html[data-look] .feedback--ok .verdict {
+  border-color: rgb(26 154 103 / 35%);
+  background: rgb(26 154 103 / 8%);
+}
+
+html[data-look] .level:has(input:checked) .level__seal {
+  color: #fff;
+}
+
+html[data-look] .masthead {
+  backdrop-filter: none;
+}
+
+html[data-look] .masthead .brand__name small {
+  color: var(--bronze);
+}
+
+html[data-look] kbd {
+  background: var(--track);
+  color: var(--text);
+}
+
+/* ================= «Витрина» ================= */
+html[data-look='vitrina'] {
+  --bg: #f2f2f2;
+  --bg-2: #e9e9ec;
+  --card: #fff;
+  --card-solid: #fff;
+  --card-2: #f0f1f4;
+  --line: #dfdfdf;
+  --line-2: #cfcfcf;
+  --track: #e6e8ee;
+  --text: #14161a;
+  --muted: #666b75;
+  --radius: 0.9rem;
+  --radius-lg: 1.75rem;
+  --sans: 'Manrope', 'Onest Variable', system-ui, sans-serif;
+
+  font-family: var(--sans);
+}
+
+html[data-look='vitrina'] h1,
+html[data-look='vitrina'] h2,
+html[data-look='vitrina'] h3 {
+  font-weight: 800;
+}
+
+html[data-look='vitrina'] .masthead {
+  background: transparent;
+  border-bottom: 0;
+}
+
+html[data-look='vitrina'] .masthead__inner {
+  max-width: 1180px;
+  margin-top: 12px;
+  padding: 10px 14px 10px 18px;
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+html[data-look='vitrina'] .nav {
+  background: transparent;
+  padding: 0;
+}
+
+html[data-look='vitrina'] .nav a {
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+html[data-look='vitrina'] .nav a:hover {
+  background: var(--card-2);
+}
+
+html[data-look='vitrina'] .nav a[aria-current] {
+  background: var(--bronze);
+  color: #fff;
+}
+
+/* Листы: белые, с контуром 1,5 px, без теней */
+html[data-look='vitrina'] .card,
+html[data-look='vitrina'] .list-card,
+html[data-look='vitrina'] .setup__side,
+html[data-look='vitrina'] .result,
+html[data-look='vitrina'] .goal,
+html[data-look='vitrina'] .streak {
+  background: #fff;
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+html[data-look='vitrina'] .hero {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+
+html[data-look='vitrina'] .hero .tag,
+html[data-look='vitrina'] .hero .button--secondary {
+  background: #fff;
+}
+
+html[data-look='vitrina'] .stat--soon {
+  align-self: start;
+}
+
+html[data-look='vitrina'] .level-chip,
+html[data-look='vitrina'] .level,
+html[data-look='vitrina'] .round,
+html[data-look='vitrina'] .tabs,
+html[data-look='vitrina'] .stepper,
+html[data-look='vitrina'] .input,
+html[data-look='vitrina'] .ghost-button,
+html[data-look='vitrina'] .hud__close {
+  background: #fff;
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+html[data-look='vitrina'] .level:has(input:checked) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+
+html[data-look='vitrina'] .level-chip.is-started {
+  box-shadow: inset 0 0 0 2px var(--tone);
+}
+
+html[data-look='vitrina'] .stat--soon {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+}
+
+html[data-look='vitrina'] .trainer-card {
+  background: #fff;
+}
+
+html[data-look='vitrina'] .trainer-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  margin-bottom: 4px;
+  border-radius: 1.2rem;
+  background: var(--accent-soft);
+}
+
+html[data-look='vitrina'] .stage__body,
+html[data-look='vitrina'] .olympiad-card {
+  color: var(--text);
+}
+
+/* ================= «Тетрадь» ================= */
+html[data-look='tetrad'] {
+  --bg: #fff;
+  --bg-2: #f6f4ee;
+  --card: #f6f4ee;
+  --card-solid: #fff;
+  --card-2: #ece8dc;
+  --line: #e2ddd0;
+  --line-2: #111;
+  --track: #e8e3d6;
+  --text: #111;
+  --muted: #6b675c;
+  --radius: 4px;
+  --radius-lg: 4px;
+  --sans: 'Rubik', 'Onest Variable', system-ui, sans-serif;
+
+  font-family: var(--sans);
+  --paper: #f6f4ee;
+  --sun: #fff1c2;
+}
+
+html[data-look='tetrad'] h1,
+html[data-look='tetrad'] h2,
+html[data-look='tetrad'] h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Шапка: белая, одна чёрная линия, ссылки подчёркнуты — как в «Тесте» */
+html[data-look='tetrad'] .masthead {
+  background: #fff;
+  border-bottom: 1px solid #111;
+}
+
+html[data-look='tetrad'] .nav {
+  background: transparent;
+  padding: 0;
+  gap: 0;
+}
+
+html[data-look='tetrad'] .nav a {
+  padding: 6px 0;
+  margin: 0 12px;
+  border-radius: 0;
+  background: none;
+  color: #111;
+  text-decoration: underline;
+  text-decoration-color: rgb(17 17 17 / 35%);
+  text-underline-offset: 0.25em;
+}
+
+html[data-look='tetrad'] .nav a:hover {
+  text-decoration-color: #111;
+}
+
+html[data-look='tetrad'] .nav a[aria-current] {
+  background: none;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+html[data-look='tetrad'] .brand img {
+  border-radius: 4px;
+}
+
+/* Главная: карточка тренажёра — жёлтая, как карточки игр в «Тесте», с тонкой чёрной рамкой */
+html[data-look='tetrad'] .card,
+html[data-look='tetrad'] .goal,
+html[data-look='tetrad'] .streak {
+  background: #fff;
+  border: 1px solid #111;
+}
+
+html[data-look='tetrad'] .hero {
+  background: var(--sun);
+}
+
+html[data-look='tetrad'] .hero .tag {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .hero__title {
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.12em;
+}
+
+html[data-look='tetrad'] .level-chip {
+  background: #fff;
+  border: 1px solid #111;
+}
+
+html[data-look='tetrad'] .level-chip.is-started {
+  box-shadow: none;
+  border-color: #111;
+}
+
+html[data-look='tetrad'] .level-chip.is-started .level-chip__bar i {
+  background: var(--bronze);
+}
+
+html[data-look='tetrad'] .level-chip__bar {
+  border-radius: 0;
+  height: 4px;
+  background: var(--track);
+}
+
+html[data-look='tetrad'] .level-chip__bar i {
+  border-radius: 0;
+}
+
+html[data-look='tetrad'] .streak__mark {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+html[data-look='tetrad'] .streak__day.is-done .streak__mark {
+  border-color: var(--bronze);
+}
+
+html[data-look='tetrad'] .streak__day[aria-current='date'] .streak__mark {
+  outline-color: #111;
+}
+
+html[data-look='tetrad'] .streak.is-risk {
+  border-color: var(--bad);
+}
+
+html[data-look='tetrad'] .section-title {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #111;
+  font-size: 1.25rem;
+}
+
+/* Тренажёры — списком: строка на тренажёр, тонкие линии, кнопки справа */
+html[data-look='tetrad'] .trainer-list {
+  display: block;
+  background: var(--paper);
+  border: 1px solid #111;
+}
+
+html[data-look='tetrad'] .trainer-list > * + * {
+  border-top: 1px solid #cdc7b6;
+}
+
+html[data-look='tetrad'] .trainer-card,
+html[data-look='tetrad'] .stat--soon {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'icon title actions'
+    'icon text actions'
+    'icon facts actions';
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 2px;
+  padding: 18px 20px;
+  border: 0;
+  background: transparent;
+}
+
+html[data-look='tetrad'] .trainer-card__icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin: 0;
+  border: 1px solid #111;
+  border-radius: 4px;
+  background: var(--sun);
+}
+
+html[data-look='tetrad'] .trainer-card h3 {
+  grid-area: title;
+}
+
+html[data-look='tetrad'] .trainer-card p {
+  grid-area: text;
+}
+
+html[data-look='tetrad'] .trainer-card__facts {
+  grid-area: facts;
+  margin-top: 4px;
+}
+
+html[data-look='tetrad'] .trainer-card__actions {
+  grid-area: actions;
+  flex-wrap: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-look='tetrad'] .stat--soon {
+  display: block;
+  color: var(--muted);
+}
+
+html[data-look='tetrad'] .stat--soon strong {
+  color: #111;
+}
+
+html[data-look='tetrad'] .button {
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .button--secondary {
+  background: #fff;
+  color: #111;
+  box-shadow: inset 0 0 0 1px #111;
+}
+
+html[data-look='tetrad'] .button--secondary:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+html[data-look='tetrad'] .stat__icon {
+  border-radius: 4px;
+}
+
+/* Страница тренажёра: лист бумаги с белым полем */
+html[data-look='tetrad'] .setup__main,
+html[data-look='tetrad'] .setup__side,
+html[data-look='tetrad'] .list-card,
+html[data-look='tetrad'] .result {
+  background: var(--paper);
+  border: 1px solid #111;
+}
+
+html[data-look='tetrad'] .setup__main {
+  padding: 24px;
+}
+
+html[data-look='tetrad'] .level,
+html[data-look='tetrad'] .round,
+html[data-look='tetrad'] .tabs,
+html[data-look='tetrad'] .stepper,
+html[data-look='tetrad'] .input,
+html[data-look='tetrad'] .ghost-button,
+html[data-look='tetrad'] .hud__close {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .level:has(input:checked) {
+  background: #fff;
+  border-color: #111;
+  box-shadow: inset 0 0 0 1px #111;
+}
+
+html[data-look='tetrad'] .level__seal {
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .tabs span {
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .word-list__item {
+  border-bottom-color: var(--line);
+}
+
+html[data-look='tetrad'] .stage__body {
+  color: var(--text);
+}
+
+/* ================= Кнопка «Вид» в шапке (во всех видах) ================= */
+/* Шапка выше содержимого страницы, иначе выпадающее меню прячется под карточками */
+.masthead {
+  z-index: 5;
+}
+
+.look-menu {
+  position: relative;
+}
+
+.look-menu summary {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.look-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.look-menu summary:hover,
+.look-menu[open] summary {
+  background: var(--card-2);
+}
+
+.look-menu__panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 4px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--card-solid);
+  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 45%);
+}
+
+.look-opt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  padding: 10px 12px;
+  border-radius: calc(var(--radius) - 4px);
+  cursor: pointer;
+}
+
+.look-opt:hover,
+.look-opt:has(input:checked) {
+  background: var(--card-2);
+}
+
+.look-opt input {
+  grid-row: span 2;
+  align-self: center;
+  margin: 0;
+  accent-color: var(--bronze);
+}
+
+.look-opt span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+html[data-look='vitrina'] .look-menu summary {
+  border: 0;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+html[data-look='tetrad'] .look-menu summary {
+  border-color: #111;
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .look-menu__panel {
+  border-color: #111;
+  box-shadow: none;
+}
+
+@media (width <= 720px) {
+  .masthead__inner .look-menu {
+    margin-left: auto;
+  }
+
+  .pill--streak + .look-menu {
+    margin-left: 0;
+  }
+}
+
+/* ================= Игровой экран: лист ================= */
+html[data-look='vitrina'] body.is-playing .stage {
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+/* «Тетрадь»: лист бумаги, на нём белое поле с тонкой линией */
+html[data-look='tetrad'] body.is-playing .stage {
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--paper);
+  border: 1px solid #111;
+}
+
+html[data-look='tetrad'] body.is-playing .stage__body {
+  margin-top: 18px;
+  padding: 32px 16px 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+html[data-look='tetrad'] .play-button {
+  width: 112px;
+  height: 112px;
+  margin: 8px 0 4px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+html[data-look='tetrad'] .play-button svg {
+  width: 48px;
+  height: 48px;
+}
+
+html[data-look='tetrad'] .letter {
+  border-width: 1px;
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .verdict {
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .verdict__icon {
+  border-radius: 4px;
+}
+
+html[data-look='tetrad'] .olympiad-word {
+  letter-spacing: 0.02em;
+}
+
+html[data-look='tetrad'] .progress-bar,
+html[data-look='tetrad'] .progress-bar span {
+  border-radius: 0;
+  height: 6px;
+}
+
+html[data-look='tetrad'] .progress-bar {
+  background: var(--track);
+}
+
+/* На телефоне рамки вокруг игры не нужны: она занимает весь экран */
+@media (width <= 720px) {
+  html[data-look] body.is-playing .stage {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  html[data-look='tetrad'] body.is-playing .stage__body {
+    margin-top: 0;
+    padding: 28px 0 24px;
+    border: 0;
+    background: none;
+  }
+
+  html[data-look] .jury {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+  }
+
+  /* Строка списка тренажёров складывается в столбик */
+  html[data-look='tetrad'] .trainer-card {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+    grid-template-areas:
+      'icon title'
+      'text text'
+      'facts facts'
+      'actions actions';
+    row-gap: 6px;
+    padding: 16px;
+  }
+
+  html[data-look='tetrad'] .trainer-card__icon {
+    margin-bottom: 4px;
+  }
+
+  html[data-look='tetrad'] .trainer-card__actions {
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+
+  html[data-look='tetrad'] .trainer-card__actions .button {
+    flex: 1 1 auto;
+  }
+}
+
+/* Очень широкие экраны (4K): страница растёт целиком, а не тонет в узкой колонке по центру */
+@media (width >= 1900px) {
+  html[data-look] {
+    zoom: 1.25;
+  }
+}
+
+@media (width >= 2400px) {
+  html[data-look] {
+    zoom: 1.5;
+  }
+}

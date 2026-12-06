@@ -17,13 +17,14 @@
 //   secondary   — (необязательно) вторая кнопка в карточке «Продолжить»: { text, query }
 //   facts       — (необязательно) цифры на карточке: [{ value, label }]
 //   planet      — цвет планеты на звёздной карте каталога: amber, violet, cyan, rose, green
-//   subject     — раздел каталога: id из списка subjects ниже ("english", "math")
+//   subject     — раздел каталога: id из списка subjects ниже ("english", "kyrgyz", "math")
 //   levels      — (необязательно) уровни с полосой прогресса на главной:
 //                 [{ id, title, total }]; id и total совпадают с уровнями тренажёра
 //                 (tests/trainers.test.js проверяет это для Spelling Bee)
 // Разделы каталога на главной — в этом порядке.
 export const subjects = [
   { id: 'english', title: 'Английский язык' },
+  { id: 'kyrgyz', title: 'Кыргызский язык' },
   { id: 'math', title: 'Математика' },
 ];
 
@@ -36,13 +37,18 @@ export const trainers = [
     title: 'Spelling Bee',
     description: 'Слова олимпиады 2026–27: слушай, пиши, выступай перед жюри.',
     icon: '🐝',
-    tag: 'Британское произношение',
+    tag: 'Американское произношение',
     start: { text: 'Начать тренировку' },
     secondary: { text: 'Режим олимпиады', query: '?mode=olympiad' },
     facts: [
       { value: '1 967', label: 'слов' },
       { value: '4', label: 'уровня' },
       { value: '3', label: 'режима' },
+    ],
+    modes: [
+      { label: 'Тренировка', mode: 'training', primary: true },
+      { label: 'Олимпиада', mode: 'olympiad' },
+      { label: 'Список слов', mode: 'list' },
     ],
     levels: [
       { id: 'kids', title: 'Kids', total: 537 },
@@ -74,5 +80,38 @@ export const trainers = [
     icon: '⚡',
     tag: 'Ментальная арифметика',
     start: { text: 'Начать' },
+  },
+  {
+    id: 'tak-tabysh',
+    subject: 'kyrgyz',
+    planet: 'rose',
+    number: '04',
+    title: 'Так табыш',
+    description: 'Кыргызский spelling bee: слушай слово и пиши его правильно, с буквами ң, ө, ү.',
+    icon: '🏔️',
+    tag: 'Кыргызский язык',
+    start: { text: 'Начать тренировку' },
+    secondary: { text: 'Режим олимпиады', query: '?mode=olympiad' },
+    facts: [
+      { value: '36', label: 'слов' },
+      { value: '3', label: 'раунда' },
+      { value: '3', label: 'режима' },
+    ],
+    levels: [{ id: 'tabysh', title: 'Так табыш', total: 36 }],
+  },
+  {
+    id: 'memory-mee',
+    subject: 'math',
+    planet: 'green',
+    number: '05',
+    title: 'Memory mee',
+    description: 'Устный счёт: числа мелькают по одному — считай в уме и назови результат.',
+    icon: '🧠',
+    tag: 'Внимание и память',
+    start: { text: 'Начать' },
+    facts: [
+      { value: '7', label: 'режимов' },
+      { value: '2', label: 'размера чисел' },
+    ],
   },
 ];

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Так табыш: кыргызские слова на слух — слушай и пиши правильно."
+    />
+    <meta name="theme-color" content="#110e29" />
+    <link rel="icon" type="image/png" href="../../favicon.png" />
+    <title>Так табыш · Intellect School</title>
+    <link rel="stylesheet" href="../../src/shared/styles.css" />
+    <link rel="stylesheet" href="../spelling-bee/style.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../../src/shared/looks.css" />
+    <script>
+      try {
+        var look = localStorage.getItem('platform:look');
+        if (look === 'vitrina' || look === 'tetrad') document.documentElement.dataset.look = look;
+      } catch (e) {
+        /* без хранилища остаётся тёмный «Космос» */
+      }
+    </script>
+  </head>
+  <body data-level="kids">
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="brand" href="../../">
+          <img src="../../brand/crest-96.png" alt="" width="40" height="40" />
+          <span class="brand__name">Intellect School<small>Тренажёры</small></span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="../../" aria-current="page">Тренажёры</a>
+          <a href="../../#progress">Мой прогресс</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container bee">
+      <!-- Экран 1: настройки -->
+      <section id="setup-screen" aria-labelledby="setup-title">
+        <header class="page-head">
+          <a class="back-link" href="../../">← Все тренажёры</a>
+          <h1 id="setup-title" class="bee-title">Так табыш</h1>
+          <p class="season">Кыргызские слова на слух · буквы ң, ө, ү — на кнопках под полем</p>
+        </header>
+
+        <div class="setup">
+          <div class="setup__main">
+            <fieldset class="field">
+              <legend class="label"><i>I.</i> Режим</legend>
+              <div class="tabs">
+                <label>
+                  <input type="radio" name="mode" value="training" checked />
+                  <span>Тренировка</span>
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="olympiad" />
+                  <span>Олимпиада</span>
+                </label>
+                <label>
+                  <input type="radio" name="mode" value="list" />
+                  <span>Список слов</span>
+                </label>
+              </div>
+              <p id="mode-hint" class="mode-hint"></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend class="label"><i>II.</i> Уровень</legend>
+              <div id="level-group" class="levels"></div>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend class="label"><i>III.</i> Раунды</legend>
+              <div id="round-group" class="rounds"></div>
+            </fieldset>
+          </div>
+
+          <aside class="setup__side">
+            <div class="summary">
+              <span class="summary__caption" id="summary-caption">В раунде</span>
+              <strong id="summary-count" class="summary__count">20 слов</strong>
+              <span id="round-summary" class="summary__detail"></span>
+            </div>
+
+            <div id="round-options" class="side-options">
+              <div class="stepper">
+                <button
+                  type="button"
+                  class="stepper__button"
+                  data-step="-5"
+                  aria-label="Меньше слов"
+                >
+                  −
+                </button>
+                <label for="word-count" class="visually-hidden">Сколько слов</label>
+                <input
+                  id="word-count"
+                  type="number"
+                  min="1"
+                  value="20"
+                  class="stepper__input"
+                  inputmode="numeric"
+                />
+                <button
+                  type="button"
+                  class="stepper__button"
+                  data-step="5"
+                  aria-label="Больше слов"
+                >
+                  +
+                </button>
+              </div>
+              <label class="switch">
+                <span>Перемешать слова</span>
+                <input id="shuffle" type="checkbox" checked />
+              </label>
+              <label class="switch">
+                <span>Все слова раундов</span>
+                <input id="all-words" type="checkbox" />
+              </label>
+              <label class="switch" id="auto-speak-row">
+                <span>Произносить слово само</span>
+                <input id="auto-speak" type="checkbox" checked />
+              </label>
+            </div>
+
+            <details class="sound-settings">
+              <summary>
+                <span class="sound-settings__title">Голос</span>
+                <span>Диктор — кыргызский язык</span>
+              </summary>
+              <p id="audio-status" class="small"></p>
+              <button id="test-voice" type="button" class="button button--secondary">
+                Проверить звук
+              </button>
+            </details>
+
+            <button id="start-button" class="button button--primary button--large">
+              Начать тренировку
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 2: тренировка -->
+      <section id="training-screen" class="stage" hidden aria-live="polite">
+        <div class="hud">
+          <button type="button" class="hud__close" data-action="stop">← Завершить</button>
+          <div class="progress-bar"><span data-progress-bar></span></div>
+          <span class="hud__count" data-progress></span>
+          <span class="hud__combo" data-combo hidden></span>
+        </div>
+
+        <div class="stage__body">
+          <span class="level-pill" data-level-pill></span>
+          <button
+            type="button"
+            class="play-button"
+            data-action="speak"
+            aria-label="Послушать слово"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+          </button>
+          <div class="stage__tools">
+            <button type="button" class="ghost-button" data-action="speak-slow">Медленнее</button>
+            <button type="button" class="ghost-button" id="hint-button">Перевод</button>
+          </div>
+          <p id="hint" class="hint" hidden></p>
+
+          <form id="answer-form" class="answer-form">
+            <label for="answer-input" class="visually-hidden">Напечатай слово</label>
+            <input
+              id="answer-input"
+              class="answer-input"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Напечатай слово"
+            />
+            <button class="button button--bronze" type="submit">Проверить</button>
+          </form>
+          <div id="kg-keys" class="letter-keys" role="group" aria-label="Кыргызские буквы">
+            <button type="button" class="letter-key" data-letter="ң">ң</button>
+            <button type="button" class="letter-key" data-letter="ө">ө</button>
+            <button type="button" class="letter-key" data-letter="ү">ү</button>
+          </div>
+          <div id="feedback" class="feedback" hidden></div>
+          <button id="next-button" class="button button--light" hidden>
+            Следующее слово <span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Экран 3: олимпиада (экран видит жюри) -->
+      <section id="olympiad-screen" class="stage" hidden>
+        <div class="hud">
+          <button type="button" class="hud__close" data-action="stop">← Завершить</button>
+          <div class="progress-bar"><span data-progress-bar></span></div>
+          <span class="hud__count" data-progress></span>
+          <span class="hud__score"><strong id="olympiad-score">0</strong> верно</span>
+        </div>
+
+        <div class="stage__body">
+          <span class="level-pill" data-level-pill></span>
+
+          <div id="olympiad-card" class="olympiad-card">
+            <p id="olympiad-word" class="olympiad-word"></p>
+            <div class="olympiad-slot">
+              <p id="olympiad-translation" class="olympiad-translation" hidden></p>
+            </div>
+            <div class="stage__tools">
+              <button type="button" class="ghost-button" data-action="speak">
+                Произнести <kbd>Пробел</kbd>
+              </button>
+              <button type="button" class="ghost-button" data-action="speak-slow">Медленнее</button>
+              <button type="button" class="ghost-button" id="translation-button">
+                Перевод <kbd>T</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div id="olympiad-end" class="olympiad-end" hidden>
+            <p class="olympiad-end__title">Все слова пройдены</p>
+            <p class="muted">Ошиблись кнопкой? Можно отменить последний ответ.</p>
+            <button type="button" id="finish-button" class="button button--primary button--large">
+              Показать итоги <kbd>Enter</kbd>
+            </button>
+          </div>
+
+          <div class="jury">
+            <div id="jury-buttons" class="jury-buttons">
+              <button class="button button--success button--large" data-verdict="correct">
+                Верно <kbd>1</kbd>
+              </button>
+              <button class="button button--error button--large" data-verdict="wrong">
+                Неверно <kbd>2</kbd>
+              </button>
+            </div>
+            <div class="jury__last">
+              <span id="last-verdict" class="last-verdict" aria-live="polite">
+                Ответов пока нет
+              </span>
+              <button type="button" id="undo-button" class="link-button" disabled>
+                Отменить <kbd>Z</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Экран 4: список слов -->
+      <section id="list-screen" class="list-card" hidden>
+        <div class="list-card__top">
+          <div>
+            <p class="label">Список слов</p>
+            <h2 id="list-title" class="list-title"></h2>
+          </div>
+          <button type="button" class="button button--secondary" data-action="stop">
+            ← К настройкам
+          </button>
+        </div>
+        <label for="list-search" class="visually-hidden">Поиск</label>
+        <input
+          id="list-search"
+          class="input list-search"
+          type="search"
+          placeholder="Поиск по слову или переводу"
+          autocomplete="off"
+        />
+        <p id="list-count" class="muted small"></p>
+        <ol id="word-list" class="word-list"></ol>
+      </section>
+
+      <!-- Экран 5: итоги -->
+      <section id="result-screen" class="result" hidden>
+        <img class="result__crest" src="../../brand/crest-192.png" alt="" width="72" height="72" />
+        <p class="result__kicker">Итоги раунда</p>
+        <p id="result-score" class="result-score"></p>
+        <div class="result-meter"><span id="result-meter"></span></div>
+        <p id="result-percent" class="muted"></p>
+        <div id="result-mistakes"></div>
+        <div class="result__actions">
+          <button id="retry-mistakes" class="button button--primary">Повторить ошибки</button>
+          <button id="restart-button" class="button button--secondary">Ещё раунд</button>
+          <button id="settings-button" class="button button--secondary">Настройки</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="stop-dialog" class="dialog" aria-labelledby="stop-title">
+      <form method="dialog">
+        <h2 id="stop-title" class="dialog__title">Завершить раунд?</h2>
+        <p id="stop-text" class="muted"></p>
+        <div class="dialog__actions">
+          <button type="submit" value="continue" class="button button--primary" autofocus>
+            Продолжить
+          </button>
+          <button type="submit" value="finish" class="button button--secondary">
+            Завершить и показать итоги
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
