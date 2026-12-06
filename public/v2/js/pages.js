@@ -347,7 +347,6 @@
       <form class="form" id="f" autocomplete="on" style="margin-top:20px">
         <label class="field"><span>Логин</span><input class="input" name="login" autocomplete="username" required></label>
         <label class="field"><span>Пароль</span><input class="input" name="password" type="password" autocomplete="current-password" required></label>
-        <label class="switch"><input type="checkbox" name="remember" checked><i></i><span>Запомнить меня</span></label>
         <div class="form-error" id="err"></div>
         <button class="btn block big" type="submit">Войти →</button>
       </form>
@@ -356,7 +355,7 @@
       e.preventDefault();
       const f = new FormData(e.target);
       try {
-        const u = await IS.auth.login(f.get('login'), f.get('password'), !!f.get('remember'));
+        const u = await IS.auth.login(f.get('login'), f.get('password'));
         IS.fx.burstAt(e.target.querySelector('.btn'), { count: 40, speed: 1.6 });
         IS.ui.toast(`Привет, ${u.name.split(' ')[0]}!`, 'good');
         IS.go(next || '');
@@ -383,7 +382,7 @@
           <label class="field"><span>Имя и фамилия</span><input class="input" name="name" autocomplete="name" placeholder="${role === 'student' ? 'Айдана Садыкова' : 'Гульнара Асановна'}" required></label>
           <div class="grid2">
             <label class="field"><span>Логин</span><input class="input" name="login" autocomplete="username" placeholder="латиницей, от 3 букв" required></label>
-            <label class="field"><span>Пароль</span><input class="input" name="password" type="password" autocomplete="new-password" placeholder="от 4 символов" required></label>
+            <label class="field"><span>Пароль</span><input class="input" name="password" type="password" autocomplete="new-password" placeholder="от 6 символов" required></label>
           </div>
           ${
             role === 'student'
@@ -394,7 +393,7 @@
           <div class="form-error" id="err"></div>
           <button class="btn block big" type="submit">Создать аккаунт →</button>
         </form>
-        <p class="muted small center" style="margin-top:14px">Аккаунты пока хранятся на этом устройстве — удобно для общего компьютера в классе.</p>`;
+        <p class="muted small center" style="margin-top:14px">Аккаунт хранится на сервере — входи с любого компьютера или телефона.</p>`;
       body.querySelectorAll('[data-role]').forEach((b) =>
         b.addEventListener('click', () => {
           role = b.dataset.role;
