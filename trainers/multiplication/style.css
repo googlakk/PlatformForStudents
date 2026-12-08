@@ -1064,7 +1064,7 @@ select.input {
 
 .q {
   display: grid;
-  grid-template-columns: 30px 1fr 70px 60px;
+  grid-template-columns: 30px 1fr 70px 84px;
   gap: 10px;
   align-items: center;
   padding: 11px 14px;
@@ -1720,4 +1720,56 @@ button.q:hover {
   .tour-backdrop {
     display: none !important;
   }
+}
+
+/* Тест учителя: пометки в очереди, перепрохождение, удаление */
+.q__mark {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: rgb(255 210 122 / 12%);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.q__mark--retake {
+  background: rgb(217 160 102 / 18%);
+  color: var(--bronze);
+}
+
+.q__redo {
+  color: var(--bronze);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.retake-all {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-2);
+  border-radius: 12px;
+}
+
+.tests .actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.button--ghost-bad {
+  color: #ff8a80;
+}
+
+.button--bad {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: #fff;
 }

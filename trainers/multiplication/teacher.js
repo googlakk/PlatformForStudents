@@ -11,7 +11,7 @@ import { backend, AccessDeniedError } from '../../src/shared/data/backend.js';
 import { can, roleTitle } from '../../src/shared/auth/roles.js';
 import { isValidPin } from '../../src/shared/auth/session.js';
 import { newId } from '../../src/shared/data/local-store.js';
-import { BASE, EXTENDED, factKey, factsOfTables } from './logic/facts.js';
+import { BASE, EXTENDED, factKey } from './logic/facts.js';
 import {
   DEFAULT_CONFIG,
   buildTest,
@@ -22,6 +22,16 @@ import {
   seconds,
   withResult,
 } from './logic/class-test.js';
+import {
+  DEFAULT_MULTIPLIERS,
+  MULTIPLIER_CHOICES,
+  askRetake,
+  cancelRetake,
+  editTest,
+  multipliersText,
+  questionsChanged,
+  testFacts,
+} from './logic/test-settings.ts';
 import { reportFileName, reportSheets } from './logic/report-excel.js';
 import { $, $$, esc, longDate, plural, render } from './ui/dom.js';
 import { runSession } from './ui/session.js';
@@ -32,6 +42,10 @@ const HANDOFF_KEY = 'multiplication:handoff';
 
 let exitToTrainer = () => {};
 let user = null;
+
+/** «× 4, × 7 на 2–9» — что проверяет тест. */
+const testTitle = (config) =>
+  `${config.tables.map((t) => `× ${t}`).join(', ')} на ${multipliersText(config)}`;
 
 /** Вход в режим учителя. exit — вернуться к экранам ученика. */
 export async function teacherMode({ exit }) {
@@ -129,10 +143,12 @@ async function dashboard() {
   if (classes.length === 0) return setup(null);
 
   const cards = [];
+  const allTests = [];
   for (const cls of classes) {
     const tests = (await backend.tests.list({ classId: cls.id })).sort((x, y) =>
       y.createdAt.localeCompare(x.createdAt),
     );
+    allTests.push(...tests.map((test) => ({ test, cls })));
     cards.push(`
       <section class="card">
         <div class="class-card__head">
@@ -146,8 +162,13 @@ async function dashboard() {
                   const done = Object.values(test.results ?? {}).filter(
                     (r) => r.status === 'done',
                   ).length;
-                  return `<li><span><b>${longDate(test.createdAt)}</b> · ${test.config.tables.map((t) => `× ${t}`).join(', ')} · <span class="muted">прошли ${done} из ${cls.pupils.length}</span></span>
-                    <span class="actions"><button class="button button--small" data-queue="${esc(test.id)}">Очередь</button><button class="button button--small" data-report="${esc(test.id)}">Отчёт</button></span></li>`;
+                  const own = can(user, 'test:conduct', { classId: cls.id });
+                  return `<li data-test="${esc(test.id)}" data-done="${done}"><span><b>${longDate(test.createdAt)}</b> · ${testTitle(test.config)} · <span class="muted">прошли ${done} из ${cls.pupils.length}</span></span>
+                    <span class="actions"><button class="button button--small" data-queue="${esc(test.id)}">Очередь</button><button class="button button--small" data-report="${esc(test.id)}">Отчёт</button>${
+                      own
+                        ? `<button class="button button--small" data-edit="${esc(test.id)}">Изменить</button><button class="button button--small button--ghost-bad" data-delete="${esc(test.id)}">Удалить</button>`
+                        : ''
+                    }</span></li>`;
                 })
                 .join('')}</ul>`
             : '<p class="muted small">Тестов ещё не было.</p>'
@@ -185,6 +206,32 @@ async function dashboard() {
   $$('[data-report]').forEach((button) =>
     button.addEventListener('click', () => report(button.dataset.report)),
   );
+  $$('[data-edit]').forEach((button) =>
+    button.addEventListener('click', () => {
+      const found = allTests.find(({ test }) => test.id === button.dataset.edit);
+      if (found) setup(found.cls, found.test);
+    }),
+  );
+  $$('[data-delete]').forEach((button) =>
+    button.addEventListener('click', () => confirmDelete(button.closest('li'))),
+  );
+}
+
+/** Удаление теста — с подтверждением прямо в строке списка. */
+function confirmDelete(row) {
+  const done = Number(row.dataset.done);
+  const actions = $('.actions', row);
+  actions.innerHTML = `<span class="small">${
+    done
+      ? `Удалить тест и результаты ${done} ${plural(done, ['ученика', 'учеников', 'учеников'])} безвозвратно?`
+      : 'Удалить тест безвозвратно?'
+  }</span><button class="button button--small button--bad" data-yes>Да, удалить</button><button class="button button--small" data-no>Отмена</button>`;
+  $('[data-no]', actions).focus();
+  $('[data-no]', actions).addEventListener('click', () => dashboard());
+  $('[data-yes]', actions).addEventListener('click', async () => {
+    await guard(() => backend.tests.remove(row.dataset.test));
+    dashboard();
+  });
 }
 
 // =====================================================================
@@ -198,8 +245,18 @@ function loadConfig() {
   }
 }
 
-function setup(cls) {
-  const config = loadConfig();
+/**
+ * Настройка теста. cls — класс (null — новый класс).
+ * test — тест, который учитель редактирует (null — новое тестирование).
+ */
+function setup(cls, test = null) {
+  // Старые тесты без «На что умножаем» проверяли второй множитель 1–10 — так и показываем.
+  const config = test
+    ? { ...test.config, multipliers: test.config.multipliers ?? [...BASE] }
+    : loadConfig();
+  const doneBefore = test
+    ? Object.values(test.results ?? {}).filter((r) => r.status === 'done').length
+    : 0;
   const seg = (name, options, current) =>
     `<div class="seg" data-seg="${name}">${options
       .map(
@@ -211,8 +268,16 @@ function setup(cls) {
   render(`
     <a class="back-link" href="#" id="back">← Классы</a>
     <span class="tag">Для учителя</span>
-    <h1 class="page-title">Тестирование класса</h1>
-    <p class="muted">Ученики по очереди проходят тест на этом устройстве. Результаты сохраняются здесь же и выгружаются в Excel и PDF.</p>
+    <h1 class="page-title">${test ? 'Изменить тест' : 'Тестирование класса'}</h1>
+    <p class="muted">${
+      test
+        ? `Тест от ${longDate(test.createdAt)}. ${
+            doneBefore
+              ? `Его уже прошли ${doneBefore} ${plural(doneBefore, ['ученик', 'ученика', 'учеников'])}. Если поменять вопросы, их результаты сохранятся, но будут помечены «по старым настройкам» — потом их можно отправить на перепрохождение.`
+              : 'Его ещё никто не проходил.'
+          }`
+        : 'Ученики по очереди проходят тест на этом устройстве. Результаты сохраняются здесь же и выгружаются в Excel и PDF.'
+    }</p>
     <form class="tgrid" id="setup" autocomplete="off">
       <section class="card">
         <p class="label"><i>I.</i> Класс</p>
@@ -225,11 +290,17 @@ function setup(cls) {
         <p class="muted small" id="pupil-count"></p>
       </section>
       <section class="card">
-        <p class="label"><i>II.</i> Что проверяем</p>
+        <p class="label"><i>II.</i> Какие таблицы проверяем</p>
         <div class="tchips tchips--tight" id="tables">${EXTENDED.map(
           (n) =>
             `<button type="button" class="tchip${config.tables.includes(n) ? ' is-on' : ''}" data-table="${n}" aria-pressed="${config.tables.includes(n)}">× ${n}</button>`,
         ).join('')}</div>
+        <p class="label sp-sm">На что умножаем</p>
+        <div class="tchips tchips--tight" id="multipliers">${MULTIPLIER_CHOICES.map(
+          (n) =>
+            `<button type="button" class="tchip${config.multipliers.includes(n) ? ' is-on' : ''}" data-mult="${n}" aria-pressed="${config.multipliers.includes(n)}">${n}</button>`,
+        ).join('')}</div>
+        <p class="muted small">× 1 и × 10 — слишком лёгкие примеры, по умолчанию выключены. Включите, если хотите их проверить.</p>
         <p class="muted small" id="pool"></p>
         <p class="label sp"><i>III.</i> Настройки</p>
         <div class="opt"><span>Вопросов на ученика</span>${seg(
@@ -270,7 +341,7 @@ function setup(cls) {
         )}</div>
         <div class="summary"><b id="per-pupil"></b><span class="muted small" id="per-class"></span></div>
         <p class="form-error" id="setup-error"></p>
-        <button class="button button--bronze button--large wide" type="submit">Начать тестирование <span class="arrow">→</span></button>
+        <button class="button button--bronze button--large wide" type="submit">${test ? 'Сохранить изменения' : 'Начать тестирование <span class="arrow">→</span>'}</button>
       </section>
     </form>`);
 
@@ -289,14 +360,16 @@ function setup(cls) {
   // Подсчёт «сколько времени займёт» обновляется при каждом изменении.
   function update() {
     const pupils = pupilNames().length;
-    const pool = poolSize(config.tables);
+    const pool = poolSize(config);
     const count = config.count === 'all' ? pool : Math.min(config.count, pool);
     const perPupil = count * (config.seconds || 8) + 20; // + время на «Я готов» и передачу
     $('#pupil-count').textContent =
       `${pupils} ${plural(pupils, ['ученик', 'ученика', 'учеников'])} · список запомнится для следующих проверок`;
-    $('#pool').textContent = config.tables.length
-      ? `Выбрано: ${config.tables.map((t) => `× ${t}`).join(', ')} — ${pool} ${plural(pool, ['факт', 'факта', 'фактов'])} без повторов (6 × 7 и 7 × 6 считаются одним).`
-      : 'Выберите хотя бы одну таблицу.';
+    $('#pool').textContent = !config.tables.length
+      ? 'Выберите хотя бы одну таблицу.'
+      : !config.multipliers.length
+        ? 'Выберите, на что умножаем.'
+        : `Выбрано: ${testTitle(config)} — ${pool} ${plural(pool, ['пример', 'примера', 'примеров'])} без повторов (6 × 7 и 7 × 6 считаются одним).`;
     $('#per-pupil').textContent = `≈ ${Math.max(1, Math.round(perPupil / 60))} мин на ученика`;
     $('#per-class').textContent = pupils
       ? `≈ ${Math.round((perPupil * pupils) / 60)} мин на класс`
@@ -311,6 +384,17 @@ function setup(cls) {
         : [...config.tables, n].sort((a, b) => a - b);
       chip.classList.toggle('is-on');
       chip.setAttribute('aria-pressed', String(config.tables.includes(n)));
+      update();
+    }),
+  );
+  $$('#multipliers .tchip').forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const n = Number(chip.dataset.mult);
+      config.multipliers = config.multipliers.includes(n)
+        ? config.multipliers.filter((m) => m !== n)
+        : [...config.multipliers, n].sort((a, b) => a - b);
+      chip.classList.toggle('is-on');
+      chip.setAttribute('aria-pressed', String(config.multipliers.includes(n)));
       update();
     }),
   );
@@ -336,8 +420,9 @@ function setup(cls) {
     const names = pupilNames();
     const error = $('#setup-error');
     if (!config.tables.length) return (error.textContent = 'Выберите хотя бы одну таблицу.');
+    if (!config.multipliers.length) return (error.textContent = 'Выберите, на что умножаем.');
     if (!names.length) return (error.textContent = 'Добавьте учеников в список.');
-    localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+    if (!test) localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
 
     // Ученики с теми же именами сохраняют свои id — так их можно сравнить между тестами.
     const known = new Map((cls?.pupils ?? []).map((p) => [p.name, p.id]));
@@ -350,16 +435,32 @@ function setup(cls) {
       }),
     );
     if (!saved) return;
-    const test = await guard(() =>
+    if (test) {
+      // Берём свежую копию: пока форма была открыта, результаты могли измениться.
+      const fresh = await guard(() => backend.tests.get(test.id));
+      if (!fresh) return dashboard();
+      // Старый тест без «На что умножаем»: если примеры те же, поле не добавляем.
+      const edited =
+        !fresh.config.multipliers && !questionsChanged(fresh.config, config)
+          ? { ...config, multipliers: undefined }
+          : { ...config };
+      const done = await guard(() =>
+        backend.tests.save({ ...editTest(fresh, edited), editedAt: new Date().toISOString() }),
+      );
+      if (done) queue(done.id);
+      return;
+    }
+    const created = await guard(() =>
       backend.tests.save({
         classId: saved.id,
         trainer: 'multiplication',
         config: { ...config },
         createdAt: new Date().toISOString(),
+        version: 1,
         results: {},
       }),
     );
-    if (test) queue(test.id);
+    if (created) queue(created.id);
   });
   update();
 }
@@ -375,12 +476,18 @@ async function queue(testId, nextId = null) {
   const data = classReport(test, cls);
   const next = pickNext(data.pupils, nextId);
   const retake = next?.status === 'done';
+  // Ученик сам попал в очередь на перепрохождение (а не учитель только что нажал на него).
+  const queuedRetake = retake && next.retake && next.id !== nextId;
+  const doneIds = data.pupils.filter((p) => p.status === 'done' && !p.retake).map((p) => p.id);
+  const outdatedIds = data.pupils
+    .filter((p) => p.status === 'done' && p.outdated && !p.retake)
+    .map((p) => p.id);
   const tone = (p) => (p >= 90 ? 'ok' : p >= 70 ? 'mid' : 'low');
 
   render(`
     <a class="back-link" href="#" id="back">← Классы</a>
     <div class="tq-head">
-      <div><span class="tag">${esc(cls.name)} · ${test.config.tables.map((t) => `× ${t}`).join(', ')} · ${test.config.count === 'all' ? 'все' : test.config.count} вопр. · ${test.config.seconds ? `${test.config.seconds} с` : 'без лимита'}</span>
+      <div><span class="tag">${esc(cls.name)} · ${testTitle(test.config)} · ${test.config.count === 'all' ? 'все' : test.config.count} вопр. · ${test.config.seconds ? `${test.config.seconds} с` : 'без лимита'}</span>
       <h1 class="page-title">Очередь класса</h1></div>
       <div class="tq-prog"><b class="tab">${data.done} / ${cls.pupils.length}</b><span class="muted small">прошли тест</span></div>
     </div>
@@ -389,14 +496,30 @@ async function queue(testId, nextId = null) {
         .map((p) => {
           const cls2 = `q q--${p.status}${next && p.id === next.id ? ' q--next' : ''}`;
           if (p.status === 'done') {
-            return `<li><button class="${cls2}" data-pick="${esc(p.id)}" title="Пройти заново"><span class="q__n">${esc(p.name)}</span><span class="pct pct--${tone(p.percent)}">${p.percent}%</span><span class="muted small tab">${seconds(p.avgMs)} с</span></button></li>`;
+            const mark = p.retake
+              ? '<span class="q__mark q__mark--retake">пройдёт заново</span>'
+              : p.outdated
+                ? '<span class="q__mark">по старым настройкам</span>'
+                : '';
+            return `<li><button class="${cls2}" data-pick="${esc(p.id)}" title="Пройти заново"><span class="q__n">${esc(p.name)}${mark}</span><span class="pct pct--${tone(p.percent)}">${p.percent}%</span><span class="q__redo small">↻ заново</span></button></li>`;
           }
           const note =
             p.status === 'absent' ? 'не было' : next && p.id === next.id ? 'следующий' : 'ждёт';
           return `<li><button class="${cls2}" data-pick="${esc(p.id)}" title="Выбрать следующим"><span class="q__n">${esc(p.name)}</span><span class="muted small">${note}</span><span></span></button></li>`;
         })
         .join('')}</ol>
-        <p class="muted small sp-sm">Нажмите на имя, чтобы выбрать ученика следующим. Кто уже прошёл тест, может пройти его заново.</p></section>
+        <p class="muted small sp-sm">Нажмите на имя, чтобы выбрать ученика следующим. Кто уже прошёл тест, может пройти его заново — нажмите «↻ заново».</p>
+        ${
+          outdatedIds.length
+            ? `<div class="retake-all"><span class="small">${outdatedIds.length} ${plural(outdatedIds.length, ['ученик проходил', 'ученика проходили', 'учеников проходили'])} тест по старым настройкам.</span><button class="button button--small button--bronze" id="retake-outdated">Отправить их на перепрохождение</button></div>`
+            : ''
+        }
+        ${
+          doneIds.length
+            ? `<div class="retake-all"><span class="muted small">Прежние результаты останутся в отчёте, пока ученик не пройдёт тест заново.</span><button class="button button--small" id="retake-all">↻ Перепройти всем классом</button></div>`
+            : ''
+        }
+        ${data.retakes ? `<div class="retake-all"><span class="small">На перепрохождение: ${data.retakes}.</span><button class="button button--small" id="retake-none">Отменить перепрохождение</button></div>` : ''}</section>
       <aside class="side">
         ${
           next
@@ -404,9 +527,13 @@ async function queue(testId, nextId = null) {
               ? `<article class="card hero handoff">
                 <p class="label"><i>Пройти заново</i></p>
                 <h2 class="handoff__name">${esc(next.name)}</h2>
-                <p class="muted">Прошлый результат — ${next.percent}%. Новая попытка заменит его в отчёте и в Excel.</p>
+                <p class="muted">Прошлый результат — ${next.percent}%${next.outdated ? ' (по старым настройкам)' : ''}. Новая попытка заменит его в отчёте и в Excel.</p>
                 <button class="button button--bronze button--large wide" id="handoff">Передать ученику <span class="arrow">→</span></button>
-                <button class="button wide sp-sm" id="cancel-retake">Отмена</button>
+                ${
+                  queuedRetake
+                    ? '<button class="button wide sp-sm" id="skip-retake">Не перепроходить</button>'
+                    : '<button class="button wide sp-sm" id="cancel-retake">Отмена</button>'
+                }
               </article>`
               : `<article class="card hero handoff">
                 <p class="label"><i>Следующий</i></p>
@@ -433,12 +560,34 @@ async function queue(testId, nextId = null) {
   if (next) {
     $('#handoff').addEventListener('click', () => ready(test, cls, next));
     $('#cancel-retake')?.addEventListener('click', () => queue(testId));
+    $('#skip-retake')?.addEventListener('click', () =>
+      saveResults(test, cancelRetake(test.results, next.id)),
+    );
     $('#absent')?.addEventListener('click', async () => {
       test.results = { ...test.results, [next.id]: { status: 'absent' } };
       await guard(() => backend.tests.save(test));
       queue(testId);
     });
   }
+  $('#retake-outdated')?.addEventListener('click', () =>
+    saveResults(test, askRetake(test.results, outdatedIds)),
+  );
+  $('#retake-all')?.addEventListener('click', () =>
+    saveResults(test, askRetake(test.results, doneIds)),
+  );
+  $('#retake-none')?.addEventListener('click', () => {
+    let results = test.results;
+    for (const p of data.pupils.filter((pupil) => pupil.retake)) {
+      results = cancelRetake(results, p.id);
+    }
+    saveResults(test, results);
+  });
+}
+
+/** Сохранить новые результаты теста и обновить очередь. */
+async function saveResults(test, results) {
+  await guard(() => backend.tests.save({ ...test, results }));
+  queue(test.id);
 }
 
 // =====================================================================
@@ -449,7 +598,7 @@ function ready(test, cls, pupil) {
   sessionStorage.setItem(HANDOFF_KEY, test.id);
   $('#user-badge').hidden = true;
   const { config } = test;
-  const count = Math.min(config.count === 'all' ? Infinity : config.count, poolSize(config.tables));
+  const count = Math.min(config.count === 'all' ? Infinity : config.count, poolSize(config));
 
   render(`
     <div class="ready">
@@ -480,7 +629,13 @@ function ready(test, cls, pupil) {
       onFinish: async (answers) => {
         // Сохраняем сразу: если устройство выключится, результат не пропадёт.
         const fresh = await backend.tests.get(test.id);
-        fresh.results = withResult(fresh.results, pupil.id, answers, new Date().toISOString());
+        fresh.results = withResult(
+          fresh.results,
+          pupil.id,
+          answers,
+          new Date().toISOString(),
+          fresh.version ?? 1,
+        );
         await backend.tests.save(fresh);
         finished(fresh, pupil, answers);
       },
@@ -523,7 +678,7 @@ async function report(testId) {
 
   // Тепловая карта класса: % верных ответов по каждому факту.
   const numbers = test.config.tables.some((t) => t > 10) ? EXTENDED : BASE;
-  const pool = new Set(factsOfTables(test.config.tables));
+  const pool = new Set(testFacts(test.config));
   let heat = `<div class="map map--mid" style="--n:${numbers.length}"><span class="map__corner">×</span>${numbers.map((n) => `<span class="map__head">${n}</span>`).join('')}`;
   for (const a of numbers) {
     heat += `<span class="map__head">${a}</span>`;
@@ -543,7 +698,7 @@ async function report(testId) {
     <a class="back-link" href="#" id="back">← Очередь класса</a>
     <div class="tq-head">
       <div><span class="tag">Отчёт · ${esc(cls.name)} · ${longDate(test.createdAt)}</span>
-      <h1 class="page-title">Таблица умножения: ${test.config.tables.map((t) => `× ${t}`).join(', ')}</h1>
+      <h1 class="page-title">Таблица умножения: ${testTitle(test.config)}</h1>
       <p class="muted">Проверяющий: ${esc(cls.examiner || test.createdBy || '—')} · ${test.config.count === 'all' ? 'все' : test.config.count} вопр. · ${test.config.seconds ? `${test.config.seconds} с на вопрос` : 'без лимита времени'} · прошли ${data.done} из ${cls.pupils.length}${data.absent ? `, не было: ${data.absent}` : ''}</p></div>
       ${canExport ? '<div class="exp"><button class="button button--bronze" id="excel">Скачать Excel</button><button class="button" id="print">Печать / PDF</button></div>' : ''}
     </div>
@@ -559,7 +714,7 @@ async function report(testId) {
         <tbody>${pupils
           .map((p) =>
             p.status === 'done'
-              ? `<tr class="is-clickable" data-pupil="${esc(p.id)}"><td>${esc(p.name)}</td><td><span class="pct pct--${tone(p.percent)}">${p.percent}%</span></td><td class="tab">${p.right} / ${p.total}</td><td class="tab">${seconds(p.avgMs)} с</td><td>${p.weak.length ? p.weak.map((t) => `× ${t}`).join(', ') : '<span class="muted">—</span>'}</td></tr>
+              ? `<tr class="is-clickable" data-pupil="${esc(p.id)}"><td>${esc(p.name)}${p.outdated ? '<span class="q__mark">по старым настройкам</span>' : ''}</td><td><span class="pct pct--${tone(p.percent)}">${p.percent}%</span></td><td class="tab">${p.right} / ${p.total}</td><td class="tab">${seconds(p.avgMs)} с</td><td>${p.weak.length ? p.weak.map((t) => `× ${t}`).join(', ') : '<span class="muted">—</span>'}</td></tr>
                  <tr class="pupil-detail" data-detail="${esc(p.id)}" hidden><td colspan="5"><div class="answers">${p.answers
                    .map(
                      (a) =>

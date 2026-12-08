@@ -127,4 +127,16 @@ describe('backend проверяет права', () => {
     expect(saved.createdBy).toBe('Завуч');
     expect(saved.id).toBeTruthy();
   });
+
+  it('учитель удаляет тест своего класса, но не чужого', async () => {
+    const backend = await setup(teacher);
+    await expect(backend.tests.remove('t2')).rejects.toBeInstanceOf(AccessDeniedError);
+    await backend.tests.remove('t1');
+    expect(await backend.tests.list()).toEqual([]);
+  });
+
+  it('ученик не может удалить тест', async () => {
+    const backend = await setup(STUDENT);
+    await expect(backend.tests.remove('t1')).rejects.toBeInstanceOf(AccessDeniedError);
+  });
 });

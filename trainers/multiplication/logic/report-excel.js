@@ -2,6 +2,7 @@
 // Возвращает данные для библиотеки write-excel-file: [{ sheet, data, columns }].
 // Сам файл создаётся в teacher.js — здесь только таблицы, чтобы их легко было проверить.
 import { seconds } from './class-test.js';
+import { multipliersText } from './test-settings.ts';
 
 const BOLD = { fontWeight: 'bold' };
 const HEAD = { fontWeight: 'bold', backgroundColor: '#EFE6DA' };
@@ -25,7 +26,7 @@ export function reportSheets(test, cls, report) {
     [`Дата: ${date}`],
     [`Проверяющий: ${cls.examiner || test.createdBy || '—'}`],
     [
-      `Таблицы: ${tablesText(config.tables)} · вопросов: ${config.count === 'all' ? 'все' : config.count} · ` +
+      `Таблицы: ${tablesText(config.tables)} · на что умножаем: ${multipliersText(config)} · вопросов: ${config.count === 'all' ? 'все' : config.count} · ` +
         `время на вопрос: ${config.seconds ? `${config.seconds} с` : 'без лимита'}`,
     ],
     [
@@ -46,7 +47,9 @@ export function reportSheets(test, cls, report) {
     ...report.pupils.map((pupil, index) => [
       index + 1,
       pupil.name,
-      STATUS[pupil.status],
+      pupil.status === 'done' && pupil.outdated
+        ? 'прошёл по старым настройкам'
+        : STATUS[pupil.status],
       pupil.status === 'done' ? pupil.right : null,
       pupil.status === 'done' ? pupil.total : null,
       pupil.status === 'done' ? pupil.percent : null,
