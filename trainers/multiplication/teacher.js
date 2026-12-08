@@ -23,7 +23,6 @@ import {
   withResult,
 } from './logic/class-test.js';
 import {
-  DEFAULT_MULTIPLIERS,
   MULTIPLIER_CHOICES,
   askRetake,
   cancelRetake,

@@ -150,6 +150,7 @@ export function cancelRetake(
 ): Record<string, PupilResult> {
   const result = results?.[pupilId];
   if (!result?.retake) return { ...results };
-  const { retake: _drop, ...rest } = result;
-  return { ...results, [pupilId]: rest as PupilResult };
+  const rest: PupilResult = { ...result };
+  delete rest.retake;
+  return { ...results, [pupilId]: rest };
 }
