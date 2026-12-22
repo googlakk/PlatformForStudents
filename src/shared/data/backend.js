@@ -71,6 +71,13 @@ export function createBackend({ auth, store }) {
         const user = await require('test:conduct', { classId: test.classId });
         return store.tests.save({ createdBy: user.name, ...test });
       },
+      // Удалить тест вместе со всеми результатами. Удаляет тот, кто может проводить тесты этого класса.
+      async remove(id) {
+        const test = await store.tests.get(id);
+        if (!test) return;
+        await require('test:conduct', { classId: test.classId });
+        await store.tests.remove(id);
+      },
     },
   };
 }

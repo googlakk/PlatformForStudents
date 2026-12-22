@@ -1,11 +1,13 @@
 // Тестирование класса учителем: состав теста, подсчёт баллов и отчёт.
 // Здесь только расчёты, без страницы — поэтому всё легко проверить тестами
 // (tests/multiplication-class-test.test.js).
-import { factsOfTables, parseKey, shuffle, toQuestion } from './facts.js';
+import { parseKey, shuffle, toQuestion } from './facts.js';
+import { DEFAULT_MULTIPLIERS, isOutdated, testFacts } from './test-settings.ts';
 
 /** Настройки теста по умолчанию. */
 export const DEFAULT_CONFIG = {
   tables: [2, 3, 4, 5, 6, 7, 8, 9],
+  multipliers: [...DEFAULT_MULTIPLIERS], // на что умножаем: без лёгких × 1 и × 10
   count: 20, // число или 'all'
   seconds: 6, // 0 — без ограничения времени
   reversePairs: true, // показывать и 7 × 6, и 6 × 7
@@ -15,14 +17,14 @@ export const DEFAULT_CONFIG = {
 /** Ниже этого процента таблица считается «слабой». */
 export const WEAK_PERCENT = 70;
 
-/** Сколько фактов попадёт в тест с такими таблицами. */
-export function poolSize(tables) {
-  return factsOfTables(tables).length;
+/** Сколько фактов попадёт в тест с такими настройками ({ tables, multipliers }). */
+export function poolSize(config) {
+  return testFacts(config).length;
 }
 
 /** Вопросы теста для одного ученика (у каждого свой случайный порядок). */
 export function buildTest(config, random = Math.random) {
-  const keys = shuffle(factsOfTables(config.tables), random);
+  const keys = shuffle(testFacts(config), random);
   const count = config.count === 'all' ? keys.length : Math.min(config.count, keys.length);
   return keys.slice(0, count).map((key) => {
     if (config.reversePairs) return toQuestion(key, random);
@@ -67,6 +69,10 @@ export function classReport(test, cls) {
     return {
       ...pupil,
       status: 'done',
+      // Проходил по старым настройкам (учитель потом изменил тест).
+      outdated: isOutdated(test, result),
+      // Учитель отправил на перепрохождение: старый результат пока в отчёте.
+      retake: Boolean(result.retake),
       ...score(result.answers),
       weak: weakTables(result.answers, test.config.tables),
       answers: result.answers,
@@ -96,6 +102,8 @@ export function classReport(test, cls) {
     done: done.length,
     absent: pupils.filter((pupil) => pupil.status === 'absent').length,
     waiting: pupils.filter((pupil) => pupil.status === 'waiting').length,
+    retakes: done.filter((pupil) => pupil.retake).length,
+    outdated: done.filter((pupil) => pupil.outdated).length,
     average: done.length
       ? Math.round(done.reduce((sum, p) => sum + p.percent, 0) / done.length)
       : null,
@@ -109,8 +117,9 @@ export function classReport(test, cls) {
 /**
  * Кто проходит тест следующим.
  * Учитель может выбрать любого ученика в очереди: ждущего, отсутствовавшего
- * или уже прошедшего (тогда это повторная попытка). Иначе — первый ждущий.
- * @template {{ id: string, status: string }} P
+ * или уже прошедшего (тогда это повторная попытка). Иначе — первый ждущий,
+ * а когда ждущих нет — первый, кого отправили на перепрохождение.
+ * @template {{ id: string, status: string, retake?: boolean }} P
  * @param {P[]} pupils
  * @param {string | null} [pickedId]
  * @returns {P | null}
@@ -119,6 +128,7 @@ export function pickNext(pupils, pickedId = null) {
   return (
     pupils.find((pupil) => pupil.id === pickedId) ??
     pupils.find((pupil) => pupil.status === 'waiting') ??
+    pupils.find((pupil) => pupil.status === 'done' && pupil.retake) ??
     null
   );
 }
@@ -126,12 +136,14 @@ export function pickNext(pupils, pickedId = null) {
 /**
  * Результаты теста с новой попыткой ученика.
  * Новая попытка заменяет прежнюю: в отчёте и Excel всегда последний результат.
+ * version — версия настроек теста, по которой ученик прошёл тест (test.version).
  */
-export function withResult(results, pupilId, answers, finishedAt) {
+export function withResult(results, pupilId, answers, finishedAt, version = 1) {
   return {
     ...results,
     [pupilId]: {
       status: 'done',
+      version,
       answers: answers.map((answer) => ({ ...answer, retry: undefined })),
       finishedAt,
     },

@@ -71,7 +71,7 @@ if (can(user, 'report:view', { classId: '3b' })) {
    методами, что у `createLocalAuth()`: `currentUser()`, `signIn()`, `signOut()` и т. д.
 3. Написать `src/shared/data/api-store.js` — `createApiStore(url)` с теми же
    методами, что у `createLocalStore()`: `classes.list/get/save/remove`,
-   `tests.list/get/save`. Все методы уже асинхронные (`async`), так что сетевые
+   `tests.list/get/save/remove`. Все методы уже асинхронные (`async`), так что сетевые
    запросы встанут на их место без переделки страниц.
 4. В конце `src/shared/data/backend.js` заменить `createLocalStore()` и
    `createLocalAuth()` на новые функции. Страницы тренажёров не меняются.
