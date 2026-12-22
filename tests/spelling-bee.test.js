@@ -11,6 +11,7 @@ import {
   recordResult,
   undoLast,
   summary,
+  freshWords,
 } from '../trainers/spelling-bee/logic.js';
 import { levels } from '../trainers/spelling-bee/words/levels.js';
 
@@ -122,4 +123,22 @@ describe('списки слов', () => {
       });
     });
   }
+});
+
+describe('слова нового раунда', () => {
+  const pool = ['a', 'b', 'c', 'd', 'e', 'f'].map((x) => w(x));
+
+  it('не повторяет слова прошлого раунда, если хватает других', () => {
+    const result = freshWords(pool, new Set(['a', 'b']), 3);
+    expect(result.map((e) => e.word)).toEqual(['c', 'd', 'e', 'f']);
+  });
+
+  it('берёт весь набор, если свежих слов мало', () => {
+    expect(freshWords(pool, new Set(['a', 'b', 'c', 'd']), 3)).toHaveLength(6);
+  });
+
+  it('не зависит от регистра и пробелов', () => {
+    const result = freshWords([w('Apple'), w('pear'), w('plum')], new Set(['apple']), 2);
+    expect(result.map((e) => e.word)).toEqual(['pear', 'plum']);
+  });
 });

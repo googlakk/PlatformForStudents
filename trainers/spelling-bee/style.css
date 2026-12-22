@@ -784,12 +784,116 @@ body.is-playing .container {
   color: var(--bronze);
 }
 
+.olympiad-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 15rem;
+  justify-content: center;
+}
+
+.olympiad-card .olympiad-word {
+  margin: 0;
+}
+
+/* Место под перевод занято всегда, поэтому слово и кнопки не прыгают, когда перевод показывают */
+.olympiad-slot {
+  min-height: 2.2rem;
+}
+
+.olympiad-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 15rem;
+  justify-content: center;
+}
+
+.olympiad-end__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.jury {
+  display: grid;
+  gap: 12px;
+  width: min(520px, 100%);
+}
+
 .jury-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
-  width: min(520px, 100%);
+  width: 100%;
+}
+
+.jury-buttons .button {
+  min-height: 72px;
+}
+
+.jury.is-done .jury-buttons {
+  display: none;
+}
+
+.jury__last {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 2.4rem;
+  padding: 0 4px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+.last-verdict b {
+  color: var(--text);
+  font-family: var(--mono);
+}
+
+.last-verdict .is-ok {
+  color: var(--ok);
+}
+
+.last-verdict .is-bad {
+  color: var(--bad);
+}
+
+.dialog {
+  width: min(440px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--card-solid);
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: rgb(8 6 24 / 70%);
+}
+
+.dialog__title {
+  margin: 0 0 8px;
+  font-size: 1.3rem;
+}
+
+.dialog__actions {
+  display: grid;
+  gap: 10px;
   margin-top: 18px;
+}
+
+/* Подсказки про клавиши нужны только там, где есть клавиатура */
+@media (hover: none) {
+  .stage kbd,
+  .jury kbd {
+    display: none;
+  }
 }
 
 .link-button {
@@ -1015,6 +1119,39 @@ body.is-playing .container {
 
   .hud__combo {
     display: none;
+  }
+
+  .olympiad-card,
+  .olympiad-end {
+    min-height: 11rem;
+  }
+
+  /* Экран олимпиады на всю высоту, кнопки жюри — внизу, под большим пальцем */
+  #olympiad-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 150px);
+  }
+
+  #olympiad-screen[hidden] {
+    display: none;
+  }
+
+  #olympiad-screen .stage__body {
+    flex: 1;
+    padding-bottom: 0;
+  }
+
+  .jury {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    width: calc(100% + 32px);
+    margin: auto -16px 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgb(17 14 41 / 94%);
+    backdrop-filter: blur(8px);
   }
 
   .play-button {

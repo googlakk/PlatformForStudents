@@ -7,6 +7,16 @@
     <title>Новый тренажёр</title>
     <link rel="stylesheet" href="../../src/shared/styles.css" />
     <link rel="stylesheet" href="./style.css" />
+    <!-- Виды оформления «Витрина» и «Тетрадь»: подключаются после своих стилей -->
+    <link rel="stylesheet" href="../../src/shared/looks.css" />
+    <script>
+      try {
+        var look = localStorage.getItem('platform:look');
+        if (look === 'vitrina' || look === 'tetrad') document.documentElement.dataset.look = look;
+      } catch (e) {
+        /* без хранилища остаётся тёмный «Космос» */
+      }
+    </script>
   </head>
   <body>
     <header class="masthead">

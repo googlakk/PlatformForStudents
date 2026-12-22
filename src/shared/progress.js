@@ -35,12 +35,22 @@ export function markDay(progress, date = new Date()) {
   return progress;
 }
 
+/** Все дни с занятиями: отмеченные дни и дни, в которые есть ответы. */
+function studiedDays(progress) {
+  return new Set([...progress.days, ...Object.keys(progress.answers ?? {})]);
+}
+
+/** Занимался ли ученик в этот день. */
+export function studiedOn(progress, date = new Date()) {
+  return studiedDays(progress).has(dayKey(date));
+}
+
 /**
  * Сколько дней подряд ученик занимается, считая сегодня.
  * Если сегодня ещё не занимался, серия считается со вчерашнего дня.
  */
 export function streak(progress, today = new Date()) {
-  const days = new Set(progress.days);
+  const days = studiedDays(progress);
   const day = new Date(today);
   if (!days.has(dayKey(day))) day.setDate(day.getDate() - 1);
   let count = 0;
@@ -54,6 +64,7 @@ export function streak(progress, today = new Date()) {
 /** Дни текущей недели (Пн–Вс): { label, done, today }. */
 export function week(progress, today = new Date()) {
   const labels = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+  const studied = studiedDays(progress);
   const monday = new Date(today);
   monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
   return labels.map((label, i) => {
@@ -61,10 +72,15 @@ export function week(progress, today = new Date()) {
     day.setDate(monday.getDate() + i);
     return {
       label,
-      done: progress.days.includes(dayKey(day)),
+      done: studied.has(dayKey(day)),
       today: dayKey(day) === dayKey(today),
     };
   });
+}
+
+/** Выучено ли уже слово этого уровня. */
+export function isLearned(progress, levelId, word) {
+  return progress.levels[levelId]?.learned?.includes(word.toLowerCase()) ?? false;
 }
 
 /** Запоминает правильно написанное слово уровня. */
@@ -79,14 +95,45 @@ export function markLearned(progress, level, word) {
   return progress;
 }
 
-/** Запоминает ответ тренировки: верный или нет. Хранит последние 60 дней. */
+/** Забывает слово, выученное по ошибке (жюри отменило ответ). */
+export function unmarkLearned(progress, levelId, word) {
+  const entry = progress.levels[levelId];
+  if (!entry) return progress;
+  entry.learned = entry.learned.filter((w) => w !== word.toLowerCase());
+  return progress;
+}
+
+/**
+ * Запоминает ответ: верный или нет. Хранит последние 60 дней.
+ * Ответ — это и есть «занимался сегодня»: именно он продолжает серию дней.
+ * (Раньше день отмечался при старте раунда, и серия росла без единого слова.)
+ */
 export function recordAnswer(progress, correct, date = new Date()) {
+  markDay(progress, date);
   const key = dayKey(date);
   const answers = { ...progress.answers };
   const [right, total] = answers[key] ?? [0, 0];
   answers[key] = [right + (correct ? 1 : 0), total + 1];
   const keep = Object.keys(answers).sort().slice(-60);
   progress.answers = Object.fromEntries(keep.map((k) => [k, answers[k]]));
+  return progress;
+}
+
+/**
+ * Отменяет ответ, записанный recordAnswer (жюри нажало не ту кнопку).
+ * Если за день не осталось ответов, день снова становится «не занимался».
+ */
+export function unrecordAnswer(progress, correct, date = new Date()) {
+  const key = dayKey(date);
+  const [right, total] = progress.answers[key] ?? [0, 0];
+  if (total <= 1) {
+    progress.answers = Object.fromEntries(
+      Object.entries(progress.answers).filter(([day]) => day !== key),
+    );
+    progress.days = progress.days.filter((d) => d !== key);
+  } else {
+    progress.answers = { ...progress.answers, [key]: [right - (correct ? 1 : 0), total - 1] };
+  }
   return progress;
 }
 
@@ -121,12 +168,26 @@ export function levelPercent(progress, levelId) {
   return Math.min(100, Math.round((entry.learned.length / entry.total) * 100));
 }
 
+/** Приводит сохранённые данные к нужному виду: испорченное поле заменяется пустым. */
+function clean(saved) {
+  const base = emptyProgress();
+  if (!saved || typeof saved !== 'object') return base;
+  const isDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
+  const isObject = (o) => o && typeof o === 'object' && !Array.isArray(o);
+  return {
+    ...base,
+    ...saved,
+    days: Array.isArray(saved.days) ? [...new Set(saved.days.filter(isDay))].sort() : base.days,
+    levels: isObject(saved.levels) ? saved.levels : base.levels,
+    answers: isObject(saved.answers) ? saved.answers : base.answers,
+  };
+}
+
 /** Читает прогресс из браузера. */
 export function loadProgress(storage = globalThis.localStorage) {
   try {
-    const saved = JSON.parse(storage.getItem(KEY));
     // Старые сохранения без поля answers тоже читаются: пустое поле берётся из emptyProgress().
-    return { ...emptyProgress(), ...saved };
+    return clean(JSON.parse(storage.getItem(KEY)));
   } catch {
     return emptyProgress();
   }

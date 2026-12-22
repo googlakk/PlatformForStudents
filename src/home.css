@@ -2,6 +2,7 @@
 
 .pill--streak {
   color: var(--bronze);
+  text-decoration: none;
 }
 
 .hello {
@@ -327,6 +328,12 @@
   margin-top: 48px;
 }
 
+/* Чтобы раздел не прятался под краем экрана, когда на него прокручивает по ссылке из меню */
+.catalog,
+.stats {
+  scroll-margin-top: 16px;
+}
+
 .catalog__head {
   margin-bottom: 18px;
 }
@@ -647,8 +654,7 @@ body.is-warping .masthead {
 
 /* ---------- Узкие экраны ---------- */
 @media (width <= 900px) {
-  .home-grid,
-  .stats {
+  .home-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -680,6 +686,7 @@ body.is-warping .masthead {
   }
 
   .stats {
+    grid-template-columns: 1fr 1fr;
     margin-top: 14px;
   }
 
@@ -705,5 +712,32 @@ body.is-warping .masthead {
   .level-chips {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+}
+
+/* Серия под угрозой: сегодня ещё не занимался, а вчера занимался */
+.streak.is-risk {
+  border-color: rgb(255 95 86 / 45%);
+}
+
+.streak.is-risk #streak-note {
+  color: var(--bad);
+}
+
+.pill--streak.is-risk {
+  border-color: rgb(255 95 86 / 55%);
+}
+
+.pill--streak.is-risk svg {
+  color: var(--bad);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

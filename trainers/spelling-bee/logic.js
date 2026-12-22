@@ -65,6 +65,18 @@ export function collectWords(level, roundIds = []) {
   return result;
 }
 
+/**
+ * Слова для нового раунда: те, что не звучали в прошлом раунде (seen — их нормализованные написания).
+ * Если свежих слов меньше, чем нужно для раунда, берём весь набор — раунд всё равно получится полным.
+ * @param {{ word: string }[]} pool
+ * @param {Set<string>} seen
+ * @param {number} count
+ */
+export function freshWords(pool, seen, count) {
+  const fresh = pool.filter((entry) => !seen.has(normalize(entry.word)));
+  return fresh.length >= count ? fresh : pool;
+}
+
 /** Ищет слова по началу английского слова или по переводу. */
 export function searchWords(words, query) {
   const q = normalize(query);

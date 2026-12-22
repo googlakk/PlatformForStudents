@@ -1968,13 +1968,14 @@
     "zebra": "zebra.mp3",
     "zucchini": "zucchini.mp3"
   },
-  "voice": "gZCWomFGzIIC7LfrTS2J",
-  "model": "eleven_multilingual_v2",
+  "voice": "Диктор (американский английский), клон из tts/refs/en.wav проекта «Слово и счёт»",
+  "model": "k2-fsa/OmniVoice",
   "settings": {
-    "stability": 1.0,
-    "similarity_boost": 0.75,
-    "style": 0.0,
-    "use_speaker_boost": false,
-    "speed": 0.9
+    "num_step": 64,
+    "guidance_scale": 2.0,
+    "position_temperature": 1.0,
+    "speed": 0.88,
+    "lead_s": 0.25,
+    "tail_s": 0.4
   }
 }

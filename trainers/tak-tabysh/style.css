@@ -1,0 +1,39 @@
+/* Так табыш: общий вид берётся у Spelling Bee (../spelling-bee/style.css), здесь только отличия. */
+
+body[data-level='tabysh'] {
+  --level: var(--senior);
+}
+
+.level--tabysh {
+  --tone: var(--senior);
+}
+
+/* Кнопки ң, ө, ү под полем ответа */
+.letter-keys {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.letter-key {
+  min-width: 56px;
+  min-height: 52px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.letter-key:hover {
+  background: var(--card-2);
+}
+
+/* Когда поле ответа скрыто (показан результат), кнопки тоже */
+#answer-form[hidden] ~ .letter-keys {
+  display: none;
+}

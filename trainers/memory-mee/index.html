@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Memory mee: устный счёт. Числа мелькают по одному — сложи их в уме."
+    />
+    <meta name="theme-color" content="#110e29" />
+    <link rel="icon" type="image/png" href="../../favicon.png" />
+    <title>Memory mee · Intellect School</title>
+    <link rel="stylesheet" href="../../src/shared/styles.css" />
+    <link rel="stylesheet" href="../spelling-bee/style.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../../src/shared/looks.css" />
+    <script>
+      try {
+        var look = localStorage.getItem('platform:look');
+        if (look === 'vitrina' || look === 'tetrad') document.documentElement.dataset.look = look;
+      } catch (e) {
+        /* без хранилища остаётся тёмный «Космос» */
+      }
+    </script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead__inner">
+        <a class="brand" href="../../">
+          <img src="../../brand/crest-96.png" alt="" width="40" height="40" />
+          <span class="brand__name">Intellect School<small>Тренажёры</small></span>
+        </a>
+        <nav class="nav" aria-label="Разделы">
+          <a href="../../" aria-current="page">Тренажёры</a>
+          <a href="../../#progress">Мой прогресс</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container mee">
+      <header class="page-head">
+        <a class="back-link" href="../../">← Все тренажёры</a>
+        <h1 class="bee-title">Memory mee</h1>
+        <p id="mDesc" class="season"></p>
+      </header>
+
+      <div class="mee-grid">
+        <section class="card mee-controls" aria-label="Настройки">
+          <label class="mee-field" for="mOp">
+            <span class="label">Действия</span>
+            <select id="mOp" class="input">
+              <option value="plus">Только плюс</option>
+              <option value="pm">Плюс и минус</option>
+              <option value="mul">С умножением</option>
+              <option value="mulOnly">Только умножение</option>
+              <option value="div">С делением</option>
+              <option value="divOnly">Только деление</option>
+              <option value="all">Все действия</option>
+            </select>
+          </label>
+          <label class="mee-field" for="mDigits">
+            <span class="label">Числа</span>
+            <select id="mDigits" class="input">
+              <option value="1">Однозначные</option>
+              <option value="2">Двузначные</option>
+            </select>
+          </label>
+          <label class="mee-field" for="mCount">
+            <span class="label">Сколько чисел: <b id="mCountOut"></b></span>
+            <input id="mCount" type="range" min="3" max="12" step="1" />
+          </label>
+          <label class="mee-field" for="mSpeed">
+            <span class="label">Пауза между числами: <b id="mSpeedOut"></b></span>
+            <input id="mSpeed" type="range" min="0.5" max="3" step="0.1" />
+          </label>
+          <button id="mStart" class="button button--primary button--large" type="button">
+            <span id="mStartLabel">Старт</span> <kbd>Пробел</kbd>
+          </button>
+        </section>
+
+        <section class="card mee-stage" id="mStage" aria-live="polite">
+          <div class="progress-bar"><span id="mProg"></span></div>
+          <div id="mBeads" class="beads" aria-hidden="true"></div>
+          <div id="mNum" class="mee-num" role="status"></div>
+          <form id="mForm" class="mee-form" autocomplete="off">
+            <label for="mInput" class="visually-hidden">Ответ</label>
+            <input
+              id="mInput"
+              class="answer-input"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              placeholder="Ответ"
+              disabled
+            />
+            <button id="mCheck" class="button button--primary" type="submit" disabled>
+              Проверить
+            </button>
+          </form>
+          <div id="mVerdict" class="verdict" hidden></div>
+          <div id="mStats" class="mee-stats"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

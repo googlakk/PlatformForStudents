@@ -1,0 +1,266 @@
+/* Memory mee. Общие стили — в src/shared/styles.css, шапка и заголовок страницы — как у Spelling Bee. */
+
+.mee .page-head {
+  margin-bottom: 28px;
+}
+
+.mee .back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.mee .back-link:hover {
+  color: var(--text);
+}
+
+.mee .bee-title {
+  font-size: clamp(2.2rem, 6vw, 3rem);
+}
+
+.mee .season {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.mee-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.mee-controls {
+  display: grid;
+  gap: 16px;
+}
+
+.mee-field {
+  display: grid;
+  gap: 8px;
+}
+
+.mee-field .label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mee-field .label b {
+  color: var(--text);
+  letter-spacing: 0;
+}
+
+.mee-field input[type='range'] {
+  width: 100%;
+  accent-color: var(--bronze);
+}
+
+.mee-field select {
+  width: 100%;
+}
+
+#mStart {
+  width: 100%;
+}
+
+.mee-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  justify-items: center;
+  min-height: 26rem;
+  align-content: start;
+  text-align: center;
+}
+
+.mee-stage .progress-bar {
+  width: 100%;
+}
+
+.beads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 12px;
+}
+
+.beads i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line-2);
+}
+
+.beads i.on {
+  background: var(--bronze);
+}
+
+/* Большое число по центру: видно, что происходит прямо сейчас */
+.mee-num {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 12rem;
+  font-family: var(--mono);
+  font-size: clamp(4rem, 14vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.mee-num.msg {
+  font-family: var(--sans);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mee-num.res small {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mee-num.res.ok {
+  color: var(--ok);
+}
+
+.mee-num.res.bad {
+  color: var(--bad);
+}
+
+.mee-num.pop {
+  animation: mee-pop 0.18s ease-out;
+}
+
+@keyframes mee-pop {
+  from {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+}
+
+/* Три лампы перед стартом: красные, потом зелёная. Цифр нет, чтобы не спутать с числами */
+.mee-num.lights {
+  gap: 18px;
+  align-content: center;
+}
+
+.lamps {
+  display: flex;
+  gap: 16px;
+}
+
+.lamps i {
+  width: clamp(36px, 8vw, 56px);
+  height: clamp(36px, 8vw, 56px);
+  border-radius: 50%;
+  background: var(--line-2);
+  transition: background 0.1s ease;
+}
+
+.lamps i.red {
+  background: var(--bad);
+}
+
+.lamps i.go {
+  background: var(--ok);
+}
+
+.lights-label {
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.mee-form {
+  display: flex;
+  gap: 12px;
+  width: min(420px, 100%);
+}
+
+.mee-form .answer-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.mee .verdict {
+  display: grid;
+  gap: 10px;
+  width: min(640px, 100%);
+}
+
+.mee .verdict.miss strong {
+  color: var(--bad);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.steps .st {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+
+.steps .st i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.mee-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mee-stats .stat {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.mee-stats .stat b {
+  color: var(--text);
+}
+
+.mee-grid > * {
+  min-width: 0;
+}
+
+@media (width <= 900px) {
+  .mee-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mee-stage {
+    min-height: 0;
+  }
+}
+
+/* Шаги разбора: в ряд, а не столбиком (общий .verdict div делает их сеткой) */
+.mee .verdict .steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

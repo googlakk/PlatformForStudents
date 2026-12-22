@@ -33,3 +33,24 @@ describe('уровни Spelling Bee на главной', () => {
     );
   });
 });
+
+describe('Так табыш', () => {
+  it('уровень на главной совпадает со словами, и у каждого слова есть озвучка', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { levels } = await import('../trainers/tak-tabysh/words/levels.js');
+    const { collectWords } = await import('../trainers/spelling-bee/logic.js');
+    const tabysh = trainers.find((t) => t.id === 'tak-tabysh');
+    expect(tabysh.levels.map((l) => [l.id, l.total])).toEqual(
+      levels.map((l) => [l.id, collectWords(l).length]),
+    );
+    const manifest = JSON.parse(
+      readFileSync(resolve(root, 'public/audio/tak-tabysh/manifest.json'), 'utf8'),
+    );
+    for (const { word, translation } of levels.flatMap((l) => collectWords(l))) {
+      expect(translation, word).toBeTruthy();
+      const file = manifest.files[word.toLowerCase()];
+      expect(file, `нет озвучки для «${word}»`).toBeTruthy();
+      expect(existsSync(resolve(root, 'public/audio/tak-tabysh', file))).toBe(true);
+    }
+  });
+});
