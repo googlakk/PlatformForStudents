@@ -176,7 +176,7 @@ main,
   color: var(--text);
 }
 
-.nav a[aria-current='page'] {
+.nav a[aria-current] {
   background: var(--card-2);
   color: var(--text);
 }
@@ -205,8 +205,20 @@ main,
     padding: 12px 16px;
   }
 
+  /* На телефоне меню не прячем: оно уходит во вторую строку шапки */
+  .masthead__inner {
+    flex-wrap: wrap;
+  }
+
   .nav {
-    display: none;
+    order: 3;
+    width: 100%;
+  }
+
+  .nav a {
+    flex: 1;
+    padding: 9px 8px;
+    text-align: center;
   }
 }
 

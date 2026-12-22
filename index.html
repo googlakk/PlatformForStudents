@@ -53,18 +53,23 @@
           <span class="brand__name">Intellect School<small>Тренажёры</small></span>
         </a>
         <nav class="nav" aria-label="Разделы">
-          <a href="./" aria-current="page">Главная</a>
-          <a href="#trainers">Тренажёры</a>
-          <a href="#progress">Прогресс</a>
+          <a href="#top" data-nav="top" aria-current="true">Главная</a>
+          <a href="#trainers" data-nav="trainers">Тренажёры</a>
+          <a href="#progress" data-nav="progress">Прогресс</a>
         </nav>
-        <span class="pill pill--streak" title="Дней подряд с занятиями">
+        <a
+          class="pill pill--streak"
+          id="streak-link"
+          href="#streak-title"
+          title="Дней подряд с занятиями"
+        >
           <svg aria-hidden="true"><use href="#flame" /></svg>
           <span id="streak-pill">0</span>
-        </span>
+        </a>
       </div>
     </header>
 
-    <main class="container home">
+    <main class="container home" id="top">
       <div class="hello">
         <h1 id="hello-title">Привет! Начнём?</h1>
         <p id="hello-text" class="muted"></p>
@@ -108,7 +113,7 @@
             </div>
           </section>
 
-          <section class="card streak" aria-labelledby="streak-title">
+          <section class="card streak" id="streak" aria-labelledby="streak-title">
             <h3 id="streak-title" class="streak__title">
               <svg aria-hidden="true"><use href="#flame" /></svg>
               <span
