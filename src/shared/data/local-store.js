@@ -6,8 +6,9 @@
 //
 // Форматы:
 //   класс: { id, name, examiner, pupils: [{ id, name }] }
-//   тест:  { id, classId, trainer, config, createdAt, createdBy,
-//            results: { [pupilId]: { status: 'done' | 'absent', answers: [...], finishedAt } } }
+//   тест:  { id, classId, trainer, config, createdAt, createdBy, version, editedAt,
+//            results: { [pupilId]: { status: 'done' | 'absent', answers: [...], finishedAt,
+//                                    version, retake } } }
 
 const CLASSES_KEY = 'platform:classes';
 const TESTS_KEY = 'platform:tests';
@@ -68,6 +69,12 @@ export function createLocalStore(storage = globalThis.localStorage) {
       },
       async save(item) {
         return upsert(TESTS_KEY, { ...item, id: item.id ?? newId('t') });
+      },
+      async remove(id) {
+        write(
+          TESTS_KEY,
+          read(TESTS_KEY).filter((item) => item.id !== id),
+        );
       },
     },
   };

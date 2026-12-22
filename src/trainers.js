@@ -45,11 +45,6 @@ export const trainers = [
       { value: '4', label: 'уровня' },
       { value: '3', label: 'режима' },
     ],
-    modes: [
-      { label: 'Тренировка', mode: 'training', primary: true },
-      { label: 'Олимпиада', mode: 'olympiad' },
-      { label: 'Список слов', mode: 'list' },
-    ],
     levels: [
       { id: 'kids', title: 'Kids', total: 537 },
       { id: 'junior', title: 'Junior', total: 689 },

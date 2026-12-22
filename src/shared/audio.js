@@ -36,7 +36,7 @@ export async function createAudioLibrary(baseUrl) {
 
     /** Есть ли готовый файл для слова. */
     has(word) {
-      return word.toLowerCase() in files;
+      return Object.hasOwn(files, word.toLowerCase());
     },
 
     /**
@@ -46,14 +46,19 @@ export async function createAudioLibrary(baseUrl) {
      * @returns {Promise<void>} завершается, когда слово прозвучало
      */
     play(word, { rate = 1 } = {}) {
-      const file = files[word.toLowerCase()];
+      const file = this.has(word) && files[word.toLowerCase()];
       if (!file) return Promise.reject(new Error(`Нет аудио для слова «${word}»`));
       this.stop();
       const audio = new Audio(new URL(file, baseUrl));
       audio.playbackRate = rate;
       audio.preservesPitch = true;
-      current = audio;
+
       return new Promise((resolve, reject) => {
+        // При быстрой смене слова play() может отклониться раньше события pause.
+        current = () => {
+          resolve();
+          audio.pause();
+        };
         audio.onended = () => resolve();
         audio.onpause = () => resolve();
         audio.onerror = () => reject(new Error(`Не удалось загрузить ${file}`));
@@ -64,7 +69,7 @@ export async function createAudioLibrary(baseUrl) {
     /** Остановить текущее слово. */
     stop() {
       if (current) {
-        current.pause();
+        current();
         current = null;
       }
     },
